@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বিল সিস্টেম - SILVERSHADE</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');}</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f5f8;color:#1b2430}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:#667;font-size:13px;margin-bottom:12px}
+label{display:block;font-size:13px;margin:10px 0 4px;color:#445}
+input,select{width:100%;padding:11px;border:1px solid #c8d0da;border-radius:8px;font-size:16px;background:#fff}
+button{padding:11px 16px;border:0;border-radius:8px;background:#0b6b3a;color:#fff;font-size:16px;margin-top:12px;width:100%}
+button.sec{background:#e3e8ee;color:#223}
+.msg{margin-top:10px;font-size:14px;padding:8px;border-radius:6px}
+.err{background:#fde8e8;color:#9b1c1c}.ok{background:#e3f6ea;color:#14633a}
+.u{border-top:1px solid #eef0f3;padding:10px 0}
+.u b{display:block}.u small{color:#667}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top button{width:auto;margin:0;padding:8px 12px;font-size:14px}
+.log{font-size:13px;border-top:1px solid #eef0f3;padding:6px 0}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div id="loginView" class="card">
+  <h1>বিল সিস্টেম</h1>
+  <div class="sub">SILVERSHADE প্রজেক্ট</div>
+  <label>আইডি</label>
+  <input id="lid" autocapitalize="none" autocomplete="username" placeholder="যেমন: admin">
+  <label>পাসওয়ার্ড</label>
+  <input id="lpw" type="password" autocomplete="current-password">
+  <button id="loginBtn">লগইন</button>
+  <div id="lmsg"></div>
+</div>
+
+<div id="appView" class="hide">
+  <div class="card top">
+    <div><b id="who"></b><div class="sub" id="whoRole" style="margin:0"></div></div>
+    <button class="sec" id="logoutBtn">বের হন</button>
+  </div>
+  <div id="noRole" class="card hide">আপনার আইডিতে এখনো কোনো রোল দেওয়া হয়নি। অ্যাডমিনকে জানান।</div>
+  <div id="roleHome" class="card hide"></div>
+
+  <div id="adminView" class="hide">
+    <div class="card">
+      <h2>নতুন আইডি খুলুন</h2>
+      <label>আইডি (ইংরেজি, ছোট হাতের)</label>
+      <input id="nid" autocapitalize="none" placeholder="যেমন: rahim">
+      <label>পুরো নাম</label>
+      <input id="nname">
+      <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+      <input id="npw" type="text">
+      <button id="addBtn">আইডি তৈরি করুন</button>
+      <div id="amsg"></div>
+    </div>
+    <div class="card">
+      <h2>সব আইডি ও রোল</h2>
+      <div id="users"></div>
+    </div>
+    <div class="card">
+      <h2>রোল পরিবর্তনের লগ</h2>
+      <div id="logs"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+<script>
+const URL_ = "https://lrhwdvbsrjmlktyaiajx.supabase.co";
+const KEY_ = "sb_publishable_-4T4iLhA9CmwcRIOff77bA_MNATGlPj";
+const DOMAIN = "@billsystem.app";
+const ROLES = {
+  admin:"অ্যাডমিন", est:"এস্টিমেট প্রস্তুতকারী", wo:"W/O প্রস্তুতকারী",
+  rate:"রেট চেকার", bill:"বিল প্রস্তুতকারী ইঞ্জিনিয়ার", inch:"ইন-চার্জ",
+  con:"ঠিকাদার", chk:"চেকিং অফিসার", apr:"হেড অফিস (অনুমোদন)"
+};
+if(!window.supabase){ document.addEventListener("DOMContentLoaded",()=>{ document.getElementById("lmsg").innerHTML='<div class="msg err">ইন্টারনেট থেকে প্রয়োজনীয় লাইব্রেরি লোড হয়নি। নেট চালু আছে কিনা দেখে পেজ রিফ্রেশ করুন।</div>'; }); }
+const sb = window.supabase ? window.supabase.createClient(URL_, KEY_) : null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function show(el, on){ el.classList.toggle("hide", !on); }
+function note(el, text, ok){ el.innerHTML = '<div class="msg '+(ok?'ok':'err')+'">'+esc(text)+'</div>'; }
+
+let me = null, names = {};
+
+async function login(){
+  const id = $("lid").value.trim().toLowerCase();
+  const pw = $("lpw").value;
+  if(!sb){ note($("lmsg"), "লাইব্রেরি লোড হয়নি, পেজ রিফ্রেশ করুন", false); return; }
+  if(!id || !pw){ note($("lmsg"), "আইডি আর পাসওয়ার্ড দিন", false); return; }
+  $("loginBtn").disabled = true;
+  note($("lmsg"), "লগইন হচ্ছে...", true);
+  try{
+    const { error } = await sb.auth.signInWithPassword({ email: id + DOMAIN, password: pw });
+    if(error){ note($("lmsg"), "ধাপ ১ (পাসওয়ার্ড যাচাই) ব্যর্থ: " + error.message, false); return; }
+    $("lpw").value = "";
+    await enter();
+  }catch(e){
+    note($("lmsg"), "সংযোগ সমস্যা: " + (e && e.message ? e.message : e), false);
+  }finally{
+    $("loginBtn").disabled = false;
+  }
+}
+
+async function enter(){
+  const { data: { user } } = await sb.auth.getUser();
+  if(!user){ show($("loginView"), true); show($("appView"), false); return; }
+  const { data, error } = await sb.from("profiles").select("*").eq("id", user.id).single();
+  if(error || !data){ note($("lmsg"), "ধাপ ২ (প্রোফাইল পড়া) ব্যর্থ: " + (error ? error.message : "কোনো সারি পাওয়া যায়নি"), false); await sb.auth.signOut(); return; }
+  me = data;
+  show($("loginView"), false); show($("appView"), true);
+  $("who").textContent = me.full_name + " (" + me.login_id + ")";
+  $("whoRole").textContent = me.role ? ROLES[me.role] : "রোল দেওয়া হয়নি";
+  show($("noRole"), !me.role);
+  show($("adminView"), me.role === "admin");
+  const home = $("roleHome");
+  if(me.role && me.role !== "admin"){
+    home.innerHTML = "<b>" + esc(ROLES[me.role]) + "</b> হিসেবে লগইন হয়েছে। আপনার কাজের পেজ পরের ধাপে যুক্ত হবে।";
+    show(home, true);
+  } else show(home, false);
+  if(me.role === "admin") await loadAdmin();
+}
+
+async function loadAdmin(){
+  const { data: users, error } = await sb.from("profiles").select("*").order("created_at");
+  if(error){ $("users").textContent = "লোড হয়নি: " + error.message; return; }
+  names = {}; users.forEach(u => names[u.id] = u.login_id);
+  $("users").innerHTML = users.map(u => {
+    const opts = '<option value="">— রোল নেই —</option>' + Object.entries(ROLES).map(([k,v]) =>
+      '<option value="'+k+'"'+(u.role===k?' selected':'')+'>'+esc(v)+'</option>').join("");
+    const self = (me && u.id === me.id);
+    return '<div class="u"><b>'+esc(u.full_name)+'</b><small>আইডি: '+esc(u.login_id)+(self?' (আপনি, রোল বদলানো যাবে না)':'')+'</small>' +
+      '<select data-id="'+u.id+'"'+(self?' disabled':'')+'>'+opts+'</select></div>';
+  }).join("");
+  document.querySelectorAll("#users select").forEach(s => s.onchange = async () => {
+    const role = s.value || null;
+    const { error } = await sb.from("profiles").update({ role }).eq("id", s.dataset.id);
+    if(error){ alert("রোল বদল হয়নি: " + error.message); await loadAdmin(); return; }
+    await loadAdmin();
+  });
+  const { data: logs } = await sb.from("role_log").select("*").order("at", { ascending:false }).limit(20);
+  $("logs").innerHTML = (logs && logs.length) ? logs.map(l =>
+    '<div class="log">'+new Date(l.at).toLocaleString("bn-BD")+' — '+esc(names[l.target]||"?")+': '+
+    esc(l.old_role?ROLES[l.old_role]:"নেই")+' → '+esc(l.new_role?ROLES[l.new_role]:"নেই")+
+    ' (করেছেন: '+esc(names[l.actor]||"?")+')</div>').join("") : '<div class="sub">এখনো কোনো পরিবর্তন নেই</div>';
+}
+
+async function addUser(){
+  const id = $("nid").value.trim().toLowerCase();
+  const nm = $("nname").value.trim();
+  const pw = $("npw").value;
+  if(!/^[a-z0-9._-]{3,}$/.test(id)){ note($("amsg"), "আইডি ইংরেজি ছোট হাতের অক্ষর/সংখ্যা দিয়ে, কমপক্ষে ৩ অক্ষর", false); return; }
+  if(!nm){ note($("amsg"), "নাম দিন", false); return; }
+  if(pw.length < 6){ note($("amsg"), "পাসওয়ার্ড কমপক্ষে ৬ অক্ষর", false); return; }
+  $("addBtn").disabled = true;
+  // আলাদা ক্লায়েন্ট, যাতে অ্যাডমিনের লগইন বদলে না যায়
+  const tmp = supabase.createClient(URL_, KEY_, { auth: { persistSession:false, autoRefreshToken:false, storageKey:"tmp-signup" } });
+  const { error } = await tmp.auth.signUp({ email: id + DOMAIN, password: pw, options: { data: { full_name: nm } } });
+  $("addBtn").disabled = false;
+  if(error){ note($("amsg"), "তৈরি হয়নি: " + error.message, false); return; }
+  note($("amsg"), "আইডি তৈরি হয়েছে। নিচের তালিকা থেকে রোল দিন।", true);
+  $("nid").value = ""; $("nname").value = ""; $("npw").value = "";
+  setTimeout(loadAdmin, 800);
+}
+
+$("loginBtn").onclick = login;
+$("lpw").addEventListener("keydown", e => { if(e.key === "Enter") login(); });
+$("addBtn").onclick = addUser;
+$("logoutBtn").onclick = async () => { await sb.auth.signOut(); me = null; show($("appView"), false); show($("loginView"), true); };
+if(sb) enter().catch(e => note($("lmsg"), "শুরুতে সমস্যা: " + e.message, false));
+</script>
+</body>
+</html>
