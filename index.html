@@ -5833,6 +5833,7 @@ function codeSuggestion(typed, r){
 }
 function bestMatch(list, typed, nUsed){
   const low = typed.toLowerCase();
+  if(list.some(v => v.toLowerCase() === low.trim())) return null;   // the full name is typed: nothing to suggest
   // values already used in this sheet come first; among the standard list the shortest match wins
   const preAll = list.map((v, i) => ({ v, i })).filter(o => o.v.toLowerCase().startsWith(low) && o.v.length > typed.length);
   preAll.sort((a, b) => (a.i < (nUsed || 0) ? 0 : 1) - (b.i < (nUsed || 0) ? 0 : 1) || (a.i < (nUsed || 0) ? a.i - b.i : a.v.length - b.v.length));
@@ -5845,7 +5846,7 @@ function bestMatch(list, typed, nUsed){
 }
 function updateGhost(el){
   const td = el.parentElement, g = td.querySelector(".ghost"); if(!g) return;
-  el._sug = null; el._sugEmpty = false; g.innerHTML = "";
+  el._sug = null; el._sugEmpty = false; el._sugAlt = false; g.innerHTML = "";
   if(eLocked || el.readOnly || document.activeElement !== el || el._noSug) return;
   const typed = el.value, k = el.dataset.k, r = Number(el.dataset.r);
   if(!typed){                                               // empty cell: suggest from the pattern above
@@ -5860,7 +5861,7 @@ function updateGhost(el){
   if(k === "code"){ const v = codeSuggestion(typed.trim(), r); if(v && v.toLowerCase().startsWith(typed.toLowerCase())) s = { value: v, inline: true }; }
   else { const list = acCandidates(k, r); s = bestMatch(list, typed, list.nUsed); }
   if(!s) return;
-  el._sug = s.value;
+  el._sug = s.value; el._sugAlt = !s.inline;               // "→ other name": only Tab / Enter / Next accepts it
   g.innerHTML = esc(typed) + (s.inline ? '<i>' + esc(s.value.slice(typed.length)) + '</i>' : '<i class="alt">  \u2192 ' + esc(s.value) + '</i>');
 }
 function acceptGhost(el){
@@ -5876,7 +5877,7 @@ function acceptGhost(el){
 $("eRows").addEventListener("input", e => { if(e.target.dataset && e.target.dataset.k){ e.target._noSug = false; updateGhost(e.target); } });
 const isNextCell = (el, t) => { if(!t || !t.dataset || t.dataset.r == null) return false; const r = Number(el.dataset.r), c = Number(el.dataset.c), tr = Number(t.dataset.r), tc = Number(t.dataset.c); return (tr === r && tc === c + 1) || (c === LASTC && tr === r + 1 && tc === 0); };
 /* mobile "Next" button or tapping away: the focus leaves without a key press, so commit the suggestion first (capture phase runs before other handlers) */
-$("eRows").addEventListener("focusout", e => { const el = e.target; if(!el || !el._sug || el._noSug || eLocked) return; if(el._sugEmpty && !isNextCell(el, e.relatedTarget)) return; acceptGhost(el); }, true);
+$("eRows").addEventListener("focusout", e => { const el = e.target; if(!el || !el._sug || el._noSug || eLocked) return; if((el._sugEmpty || el._sugAlt) && !isNextCell(el, e.relatedTarget)) return; acceptGhost(el); }, true);
 $("eRows").addEventListener("focusout", e => { const g = e.target.parentElement && e.target.parentElement.querySelector(".ghost"); if(g) g.innerHTML = ""; if(e.target) e.target._sug = null; });
 $("eRows").addEventListener("keyup", e => { if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key) && e.target.dataset && !NUMK(e.target.dataset.k) && e.target.value) updateGhost(e.target); });
 
@@ -10330,7 +10331,7 @@ function fillTradeSelects(){
   const opts = TRADES.map(x => '<option>' + esc(x) + '</option>').join("");
   [["strade", "Select trade type"], ["conTrade", "Select trade first"]].forEach(([id, first]) => { const el = $(id), v = el.value; el.innerHTML = '<option value="">' + first + '</option>' + opts; el.value = TRADES.includes(v) ? v : ""; });
 }
-function fillZoneSelect(v){ $("pzone").innerHTML = ZONES.map(([k,n]) => '<option value="' + esc(k) + '">' + esc(n) + '</option>').join(""); if(v) $("pzone").value = v; }
+function fillZoneSelect(v, ask){ $("pzone").innerHTML = (ask ? '<option value="">Select zone</option>' : '') + ZONES.map(([k,n]) => '<option value="' + esc(k) + '">' + esc(n) + '</option>').join(""); if(v) $("pzone").value = v; }
 
 /* ---------- popup menu and undo toast ---------- */
 function popMenu(x, y, items){
@@ -10366,6 +10367,8 @@ function groupedHtml(rows, card, { admin = false, searching = false } = {}){
     if(!g.length && !(admin && !searching)) return;
     h += '<div class="zgrp" data-zg="' + esc(k) + '"><span>' + esc(n) + ' <i>' + g.length + '</i></span>' + (admin ? '<button type="button" data-zmenu="' + esc(k) + '" aria-label="' + esc(n) + ' options">&#8943;</button>' : '') + '</div>' + g.map(card).join("");
   });
+  const noZ = prjView === "zone" && !searching ? run.filter(p => !ZONES.some(z => z[0] === p.zone)) : [];
+  if(noZ.length) h += '<div class="zgrp"><span>No zone <i>' + noZ.length + '</i></span></div>' + noZ.map(card).join("");
   const hoRows = prjView === "one" && !searching ? ho.filter(p => p.zone === prjZone) : ho;
   if(hoRows.length) h += '<button type="button" class="zgrp hohead" data-ho aria-expanded="' + (hoOpen || searching) + '"><span>Handed Over <i>' + hoRows.length + '</i></span><b>' + (hoOpen || searching ? "&#9662;" : "&#9656;") + '</b></button>' + (hoOpen || searching ? hoRows.map(card).join("") : "");
   return h;
@@ -10483,7 +10486,7 @@ function zoneMenu(key, x, y){
 let projEdit = null, projDup = null;
 function openProjForm(mode, p){
   projEdit = mode === "edit" ? p : null; projDup = mode === "dup" ? p : null;
-  closeMenu(); $("pmsg").innerHTML = ""; $("projForm").reset(); fillZoneSelect(p ? p.zone : (prjView === "one" ? prjZone : ""));
+  closeMenu(); $("pmsg").innerHTML = ""; $("projForm").reset(); if(p && !ZONES.some(z => z[0] === p.zone)) fillZoneSelect("", true); else fillZoneSelect(p ? p.zone : (prjView === "one" ? prjZone : ""));
   if(p){
     $("pplot").value = mode === "edit" ? p.plot_no || "" : ""; $("proad").value = p.road_no || ""; $("pblock").value = p.block || "";
     $("punit").value = p.land_unit || "Katha";
@@ -10506,6 +10509,7 @@ async function addProject(e){
   const bad = t => note($("pmsg"), t, false);
   if(name.length < 2) return bad("Please enter the Name of Project.");
   if(code && code !== (ed && ed.code) && !/^[A-Z]{4}$/.test(code)) return bad("Project Code must be exactly 4 letters (e.g. SVSH), or leave it empty.");
+  if(!zone) return bad("Please select the Zone.");
   if(!plot && !(ed && !ed.plot_no)) return bad("Please enter the Plot No.");
   if(!road && !(ed && !ed.road_no)) return bad("Please enter the Road No.");
   if(!(area > 0)) return bad("Please enter a valid Land Area.");
