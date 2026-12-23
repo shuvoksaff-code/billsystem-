@@ -22,9 +22,12 @@ if(/^https?:$/.test(location.protocol)){
   addEventListener("appinstalled", () => { pwaAsk = null; pwaBtn(false); });
   addEventListener("click", e => { if(!pwaAsk || !e.target.closest || !e.target.closest("#pwaInst button")) return; const a = pwaAsk; pwaAsk = null; pwaBtn(false); a.prompt(); });
 }</script>
+<script>/* Go-live P7: already signed in on this device: no flash of the login card while the app opens */
+try{ if(Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))){ const h = document.documentElement; h.classList.add("resume"); setTimeout(() => h.classList.remove("resume"), 15000); } }catch(_){}</script>
 <script>addEventListener("load",()=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css";document.head.appendChild(l);});</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\/script>');}</script>
+<!-- Go-live P7: one fixed version, checked by its fingerprint; a changed file is refused -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha256-TsO36HseQcOxHmL/OloGa7jzXMGKnwbql+A+1YlSt4I=" crossorigin="anonymous"></script>
+<script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha256-TsO36HseQcOxHmL/OloGa7jzXMGKnwbql+A+1YlSt4I=" crossorigin="anonymous"><\/script>');}</script>
 <style>
 :root{--red:#ed1c24;--grey:#939598;--ink:#10151f;--navy:#0a1830;--line:#e3e7ee;--bg:#f2f4f8}
 *{box-sizing:border-box}
@@ -1926,6 +1929,9 @@ table.sumt input.dcq:disabled{background:transparent;border-color:transparent}
 /* Go-live P6: login page */
 .glass .foot .proto{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.6px;color:rgba(255,255,255,.55)}
 .glass #pwaInst{margin-top:10px}
+/* Go-live P7: opening while already signed in */
+.resume #loginView .glass{visibility:hidden}
+.resume #loginView::after{content:"Loading\2026";position:absolute;left:0;right:0;top:46%;text-align:center;color:#fff;font-size:16px;font-weight:600}
 
 </style>
 </head>
@@ -10917,8 +10923,23 @@ function liveDb(){
   const fix = r => { const d = r && r.data; (Array.isArray(d) ? d : d ? [d] : []).forEach(row => { for(const k in row) if(typeof row[k] === "string" && LIVE_TS.test(row[k])) row[k] = new Date(row[k]).toISOString(); }); return r; };
   sb.from = table => {
     const q = orig(table === "bills" && me && (me.role === "con" || /^c-/.test(me.login_id)) ? "con_bills" : table);
-    ["select","insert","update","delete"].forEach(op => { const f = q[op] && q[op].bind(q); if(f) q[op] = (...a) => { const b = f(...a), th = b.then.bind(b); b.then = (ok, bad) => th(fix).then(ok, bad); return b; }; });
+    ["select","insert","update","delete"].forEach(op => { const f = q[op] && q[op].bind(q); if(f) q[op] = (...a) => { const b = f(...a), th = b.then.bind(b), all = op === "select" ? liveAll(b, th) : () => th(r => r); b.then = (ok, bad) => all().then(fix).then(ok, bad); return b; }; });
     return q;
+  };
+}
+/* Go-live P7: the server gives at most 1000 rows per read. When a list comes back full, it is read again page by page (in id order after its own order), so no row is silently missing.
+   Reads that ask for a part themselves (limit / range / single) stay as they are. */
+const LIVE_MAX = 1000;
+function liveAll(b, th){
+  let part = false; ["limit","range","single","maybeSingle"].forEach(m => { const g = b[m]; if(g) b[m] = (...x) => { part = true; return g.apply(b, x); }; });
+  const send = () => new Promise(th);
+  return async () => {
+    const r = await send(); if(part || r.error || !Array.isArray(r.data) || r.data.length < LIVE_MAX) return r;
+    const got = new Map(); b.order("id");
+    for(let at = 0; ; at += LIVE_MAX){
+      b.range(at, at + LIVE_MAX - 1); const p = await send(); if(p.error) return p;
+      p.data.forEach(x => got.set(x.id, x)); if(p.data.length < LIVE_MAX) return { ...p, data:[...got.values()] };
+    }
   };
 }
 /* one choke point: the owner is view-only while transferred; a reliever cannot check or approve his own bill */
@@ -11331,7 +11352,43 @@ async function woGrid(box, R){
 wireProjects(); wireAccounts(); wireNotify(); wireGeneral();
 applyIdType();
 if(sb) loadLists().catch(() => {});
-if(sb) enter().catch(e => note($("lmsg"),"Startup problem: " + e.message,false));
+const resumed = () => document.documentElement.classList.remove("resume");
+if(sb) enter().catch(e => note($("lmsg"),"Startup problem: " + e.message,false)).finally(resumed); else resumed();
+/* ================= Go-live P7: the device's Back button = one step back in the app =================
+   It only presses the button that is already on the screen (Cancel / Close / the page's own back arrow), so every "unsaved changes" question still comes.
+   BK_N history entries are laid down at a tap (browsers ignore entries made without one); at Home the first Back says so, the next one leaves. */
+const BK_N = 12; let bkAt = (history.state && history.state.bk) || 0, bkSkip = false;
+const seen = e => !!e && e.getClientRects().length > 0;
+function bkArm(){ try{ while(bkAt < BK_N) history.pushState({ bk:++bkAt }, ""); }catch(_){} }
+function stepBack(){   /* true = something was closed or a page was left (or the question on the screen must be answered) */
+  const tap = e => { e.click(); return true; };
+  if($("dueMenu")){ dueMenuClose(); return true; }
+  if(seen($("hotPop"))){ hotClose(); return true; }
+  if($("popMenu")){ closeMenu(); return true; }
+  if(seen($("mdl"))){
+    const bs = [...$("mdl").querySelectorAll(".mbtns button")].filter(b => seen(b) && !b.disabled), no = bs.find(b => /^(cancel|close|stay here|no, go back)/i.test(b.textContent.trim()));
+    if(no) no.click(); else if(bs.length === 1) bs[0].click();
+    return true;
+  }
+  const x = [["pnModal","pnClose"], ["cartModal","cartX"], ["fdModal","fdCancel"]].find(([m]) => seen($(m))); if(x) return tap($(x[1]));
+  const f = [...document.querySelectorAll(".fdlg")].pop();
+  if(f){ if(f.id === "gsearch"){ f.remove(); return true; } const c = f.querySelector("[data-x],#xfX,#ncX") || [...f.querySelectorAll("button")].find(b => /^(cancel|close)/i.test(b.textContent.trim())); if(c) c.click(); return true; }
+  if($("ubNewMenu").classList.contains("open")){ nbMenu(false); return true; }
+  if(seen($("drawer"))){ show($("drawer"), false); return true; }
+  if(!me || seen($("loginView"))){ if(seen($("loginForm"))) return false; showForm("in"); return true; }
+  const b = [...document.querySelectorAll("#appView .back,#teamBack")].filter(seen).pop(); if(b) return tap(b);
+  if(isStaff()){ if(seen($("adHome"))) return false; return tap($("navHome")); }
+  const t = document.querySelector("#roleTabs .tab.on"); if(seen(t) && t.dataset.rt !== "projects") return tap(document.querySelector('#roleTabs [data-rt="projects"]'));
+  return false;
+}
+addEventListener("click", e => { if(e.isTrusted) bkArm(); }, true);
+addEventListener("popstate", e => {
+  const at = (e.state && e.state.bk) || 0, back = at < bkAt; bkAt = at;
+  if(bkSkip){ bkSkip = false; return; }
+  if(!back || stepBack()) return;
+  toast("Press Back again to leave");
+  if(at){ bkSkip = true; history.go(-at); }
+});
 </script>
 </body>
 </html>
