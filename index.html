@@ -731,26 +731,15 @@ table.xlv tr:not(.colh) td.addc{padding:2px 4px}
 .frp .frrow{display:flex;gap:18px}
 .frp .frchq{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:4px 6px;margin:3px 0}
 .frp input[type=text]{width:100%;margin:2px 0}
+.frp .fred{position:sticky;top:0;z-index:3;background:#fff;color:#111;border:2px solid #1f3b8a;border-radius:8px;padding:8px;margin:0 0 6px}
+.frs .frhit{fill:rgba(31,59,138,.07);stroke:none!important;cursor:pointer}.frs .frhit.fred2{fill:rgba(245,158,11,.22)}
+.frs .frneed .frhit{fill:rgba(220,38,38,.35);animation:frhitb 1.1s ease-in-out infinite}
+@keyframes frhitb{0%,100%{fill-opacity:.25}50%{fill-opacity:1}}
 .froff{opacity:.45;filter:grayscale(1)}
 .frwrap{overflow:hidden;background:#e5e7eb;border-radius:8px;padding:6px;width:100%;box-sizing:border-box;contain:inline-size}
-.frs .frcols{display:flex;gap:6px;align-items:flex-start}.frs .frcols>table{flex:1;margin-top:5px}
-.frs{width:794px;box-sizing:border-box;padding:28px 34px;background:#fff;color:#000;font:10.5px/1.3 Arial,Helvetica,sans-serif;margin:0 auto}
-.frs .frhd{display:flex;align-items:flex-start;gap:12px;margin-bottom:6px}
-.frs .frhd img{height:46px;width:auto}
-.frs .frco{flex:1;text-align:center;display:flex;flex-direction:column}
-.frs .frco b{font-size:14px}.frs .frco h3{margin:4px 0 0;font-size:14px;text-decoration:underline}
-.frs table{width:100%;border-collapse:collapse;margin-top:-1px}
-.frs .frno{width:210px}
-.frs td{border:1px solid #000;padding:3px 5px;vertical-align:top;color:#000}
-.frs .frl{font-weight:700;background:#f3f4f6;width:1%;white-space:nowrap}
-.frs .frg .frl{white-space:normal;width:22%}
-.frs .frref .frl:first-child{width:34%}
-.frs .frsig td{width:25%;text-align:center}.frs .frbig{height:26px;font-size:12px;font-weight:700}
-.frs .frt{font-weight:700;margin-top:6px;border:1px solid #000;border-bottom:0;padding:3px 5px;background:#f3f4f6}
-.frs .frnat span{display:inline-block;margin:1px 12px 1px 0}
-.frs .frbx{display:inline-block;width:11px;height:11px;border:1px solid #000;text-align:center;line-height:11px;font-size:10px;vertical-align:-2px}
-.frs .frbud .frv{width:60%}
-@media print{#printArea.frprint .frs{width:210mm;padding:8mm 10mm;font-size:8pt;line-height:1.2;zoom:1!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printArea.frprint .frs td{padding:1.5px 4px}#printArea.frprint .frs .frbig{height:20px}}
+.frs{width:100%;max-width:1080px;margin:0 auto;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18)}.frs svg{display:block;width:100%;height:auto}
+.frs .frf{font-family:Arial,Helvetica,"Liberation Sans",sans-serif;fill:#000}.frs .frf rect,.frs .frf line{stroke:#000;stroke-width:1.5}.frs .frf .fd{stroke-width:1.3;stroke-dasharray:1.3 2.4;stroke-linecap:round}.frs .frf .ftk{fill:none;stroke:#1f3b8a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media print{#printArea.frprint .frs{max-width:none;width:8.5in;box-shadow:none}#printArea.frprint svg{width:8.5in;height:13.98in;page-break-after:auto;break-after:auto}}
 #xlTable td.rcbad{animation:rcblink 1.1s ease-in-out infinite;box-shadow:inset 0 0 0 2px #dc2626}
 #xlTable td.rcbad input{font-weight:700}
 #xlTable td.rcfix{background:#fff7ed;box-shadow:inset 0 0 0 2px #f59e0b}
@@ -8063,42 +8052,131 @@ const frWords = n => takaWords(n).replace(/^Taka /, "").replace(/ Only$/, "");
 function frFundDate(d0){ const d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + 1); if(d.getDay() === 5) d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }   // send day + 1; Friday is closed
 function frBuild(b, d, inp){
   const now = new Date(), h = d.h || {}, id = cleanId(me.login_id), tr = String(b.trade || "").trim();
-  return { v:1, date: todayStr(), sent_at: now.toISOString(), code: pcode(wsProject),
+  const fr = { v:1, date: todayStr(), sent_at: now.toISOString(), code: pcode(wsProject),
     by: { name: me.full_name, id, desg: me.designation || "" }, dept: "PBD", party: d.firm || "",
     desc: [/works$/i.test(tr) ? tr : tr + " Works", wsProject.name, dmy(h.period_from) + " to " + dmy(h.period_to)],
     more: !!inp.more, fund_date: frFundDate(now), submit: "Enclosed", wo_no: h.wo_no || "", wo_date: h.wo_date || "",
-    docs: inp.docs, amount: d.say, pages: { n: inp.pages, words: frWords(inp.pages) }, nature: inp.nature, chq: inp.chq, ra: b.ra_no, is_final: !!b.is_final };
+    docs: inp.docs, amount: d.say, pages: { n: inp.pages, words: inp.pages ? frWords(inp.pages) : "" }, ra: b.ra_no, is_final: !!b.is_final };
+  /* Nature / CHQ ticks: "y" tick, "x" cross, "" blank (nature + chq kept for older readers) */
+  const nat = (inp.nat || []).slice(0, 7), cq = (inp.cq || []).slice(0, 6), y = i => cq[i] === "y";
+  fr.nat = nat; fr.cq = cq; fr.nature = (FR_NATURE[nat.indexOf("y")] || [""])[0]; fr.chq = [0, 1, 2].map(i => y(2 * i) ? "cash" : y(2 * i + 1) ? "acp" : "");
+  /* the checker's own changes (kept over a Reopen); Requested Amount is never editable */
+  const E = fr.ed = Object.assign({}, inp.ed || {}); fr.desc.push("");
+  const set = { code: v => fr.code = v, name: v => fr.by.name = v, id: v => fr.by.id = v, desg: v => fr.by.desg = v, dept: v => fr.dept = v, party: v => fr.party = v,
+    desc0: v => fr.desc[0] = v, desc1: v => fr.desc[1] = v, desc2: v => fr.desc[2] = v, desc3: v => fr.desc[3] = v, submit: v => fr.submit = v, wo_no: v => fr.wo_no = v,
+    date: v => fr.date = frIso(v), fund_date: v => fr.fund_date = frIso(v), wo_date: v => fr.wo_date = frIso(v) };
+  Object.keys(E).forEach(k => { if(set[k]) set[k](E[k]); });
+  return fr;
 }
+const frIso = s => { const m = /^(\d{1,2})[-./](\d{1,2})[-./](\d{4})$/.exec(String(s || "").trim()); return m ? m[3] + "-" + p2(+m[2]) + "-" + p2(+m[1]) : ""; };
+const FR_AUTO = ["code", "name", "id", "desg", "dept", "party", "desc0", "desc1", "desc2", "submit", "wo_no", "date", "fund_date", "wo_date"];
+/* ticks: the first tick crosses the rest; then each tap swaps tick / cross; no tick left = all blank again */
+function frTap(a, i, n){ a = (a || []).slice(0, n); while(a.length < n) a.push("");
+  if(!a.includes("y")){ a = a.map(() => "x"); a[i] = "y"; return a; }
+  a[i] = a[i] === "y" ? "x" : "y"; return a.includes("y") ? a : a.map(() => ""); }
 /* Batch 6 A correction: Complete Check only finishes the check (chk.ready); the checker then opens View FR, fills the hand-given items and sends from there */
 const chkReady = b => !!(((b && b.chk) || {}).ready);
 const frDraft = {};
-const frChk = (on, t) => '<span class="frbx' + (on ? ' on' : '') + '">' + (on ? '&#10003;' : '') + '</span> ' + esc(t);
-function frSheet(fr){
-  const L = (t, v, cls) => '<td class="frl' + (cls ? ' ' + cls : '') + '">' + t + '</td><td class="frv">' + (v == null ? '' : v) + '</td>', s = fr.by || {}, chq = fr.chq || [];
-  const logo = (document.querySelector(".logo img") || {}).src || "";
-  const ref = (t, r, d) => '<tr><td class="frl">' + t + '</td><td class="frv">' + (r || '') + '</td><td class="frv">' + (d || '') + '</td></tr>';
-  return '<div class="frs">' +
-    '<div class="frhd">' + (logo ? '<img src="' + logo + '" alt="ASSET">' : '') + '<div class="frco"><b>Asset Developments &amp; Holdings Ltd.</b><span>91 Gulshan Avenue, Gulshan, Dhaka</span><h3>Fund Requisition Form (FR Form)</h3><span>D-Series</span></div>' +
-    '<table class="frno"><tr>' + L("FR No.", "") + '</tr><tr>' + L("Date", esc(dmy(fr.date))) + '</tr><tr>' + L("Requisition Code", esc(fr.code)) + '</tr></table></div>' +
-    '<div class="frt">Requisition made by applicant officer</div><table class="frg"><tr>' + L("Name", esc(s.name)) + L("ID No.", esc(s.id)) + '</tr><tr>' + L("Designation", esc(s.desg)) + L("Project / Dept", esc(fr.dept)) + '</tr></table>' +
-    '<table class="frg"><tr>' + L("Party / Manufacturer / Supplier / Contractor / Agency / Consultant (to whom payment is made)", esc(fr.party)) + '</tr>' +
-    '<tr>' + L("Description of materials or service", (fr.desc || []).map(esc).join("<br>")) + '</tr>' +
-    '<tr><td class="frl">More details / note on reverse</td><td class="frv">' + frChk(fr.more, "Yes") + ' &nbsp; ' + frChk(!fr.more, "No") + '</td></tr></table>' +
-    '<table class="frg"><tr>' + L("Fund Required Date", esc(dmy(fr.fund_date))) + L("Scheduled Work Completion Date", "") + L("Proposed Bill Submission Date", esc(fr.submit)) + '</tr>' +
-    '<tr><td class="frl">Pages stamped &amp; enclosed with this FR</td><td class="frv" colspan="3">' + esc(String((fr.pages || {}).n || "")) + ((fr.pages || {}).words ? ' (' + esc(fr.pages.words) + ')' : '') + '</td><td class="frl">Signed (Applicant Officer) / Dated</td><td class="frv">' + esc(s.name) + '<br>ID ' + esc(s.id) + ' · ' + esc(dmy(fr.date)) + '</td></tr></table>' +
-    '<div class="frcols"><table class="frg frbud"><tr><td class="frl" colspan="2">Budget Head</td></tr>' + ["A. Total Sanctioned", "B. Expenditure till date", "C. Balance (A-B)", "D. Requested in this FR", "E. Balance to remain (C-D)", "Verified by Budget Section (signature / date)"].map(t => '<tr>' + L(t, "") + '</tr>').join("") + '</table>' +
-    '<table class="frg frref"><tr><td class="frl"></td><td class="frl">Ref / No.</td><td class="frl">Date</td></tr>' + ref("FR Breakdown Sheets") + ref("MPR Nos.") + ref("Rate Approval") + ref("Purchase Order / Work Order", esc(fr.wo_no), esc(dmy(fr.wo_date))) + ref("Agreement / Contract") + ref("MRR Nos.") + ref("Contd MRR") + ref("Party's Challan Nos.") + ref("Contd Challan") + ref("Party's Bills Nos.") +
-    (fr.docs || ["", "", "", ""]).map((x, i) => ref("Other Supporting Documents " + (i + 1), esc(x || ""))).join("") + '</table></div>' +
-    '<table class="frg frsig"><tr><td class="frl">Requested Amount Tk</td><td class="frl">Request Forwarded</td><td class="frl">Request Checked</td><td class="frl">Fund Approved</td></tr><tr><td class="frv frbig">' + (fr.amount == null ? "" : esc(n2(fr.amount))) + '</td><td class="frv frbig"></td><td class="frv frbig"></td><td class="frv frbig"></td></tr>' +
-    '<tr><td class="frv">' + esc(s.name) + '<br>' + esc(dmy(fr.date)) + '</td><td class="frv"></td><td class="frv"></td><td class="frv"></td></tr><tr><td class="frl">Applicant Officer</td><td class="frl">Dept Head</td><td class="frl">Accounts Dept</td><td class="frl">Mgmt</td></tr></table>' +
-    '<table class="frg"><tr><td class="frl">Nature of Payment</td><td class="frv frnat">' + FR_NATURE.map(x => '<span>' + frChk(fr.nature === x[0], x[1]) + '</span>').join("") + '</td></tr><tr>' + L("State remaining details / status of transaction", "") + '</tr>' +
-    '<tr>' + L("Approved (in words) Taka", "") + '</tr><tr>' + L("Comments by Corporate Accounts &amp; Finance Dept", "") + '</tr><tr>' + L("Comments by Management", "") + '</tr><tr>' + L("Signed", "") + '</tr></table>' +
-    '<table class="frg"><tr><td class="frl">CHQ No.</td><td class="frl">Cash</td><td class="frl">A/C Payee</td></tr>' + [0, 1, 2].map(i => '<tr><td class="frv"></td><td class="frv">' + frChk(chq[i] === "cash", "") + '</td><td class="frv">' + frChk(chq[i] === "acp", "") + '</td></tr>').join("") +
-    '<tr>' + L("Cheque includes other FRs No.", "") + '<td class="frv"></td></tr><tr>' + L("Authorising signature / date for cheque issue", "") + '<td class="frv"></td></tr></table></div>';
+/* FR form edit areas: [key, x1, y1, x2, y2, label, date?] in form units */
+const FR_HIT = [["code", 614, 60, 806, 88, "Requisition Code"], ["date", 896, 62, 1041, 89, "Date", 1], ["name", 393, 106, 765, 131, "Applicant officer name"], ["id", 855, 106, 1033, 131, "ID No."],
+  ["desg", 142, 134, 515, 158, "Designation"], ["dept", 607, 134, 1033, 158, "Project/Dept"], ["party", 46, 198, 1034, 222, "Party"],
+  ["desc0", 43, 262, 627, 282, "Description line 1"], ["desc1", 43, 289, 627, 309, "Description line 2"], ["desc2", 43, 316, 627, 336, "Description line 3"], ["desc3", 43, 344, 627, 364, "Description line 4"],
+  ["fund_date", 184, 463, 316, 484, "Fund Required Date", 1], ["sched", 549, 463, 681, 484, "Scheduled Work Completion Date", 1], ["submit", 893, 461, 1026, 484, "Proposed Bill Submission Date"],
+  ["frb_n", 271, 547, 408, 568, "FR Breakdown Sheets No."], ["frb_d", 468, 547, 613, 568, "FR Breakdown Sheets Date", 1], ["frb_n2", 688, 547, 801, 568, "FR Breakdown No."], ["frb_d2", 880, 547, 1026, 568, "FR Breakdown Date", 1],
+  ["state", 779, 1226, 1034, 1246, "State Remaining Details / Status of Transaction"]];
+const FR_GRID = [["mpr", 578, 37, [[165, 286], [290, 411], [415, 534], [539, 659], [664, 783], [788, 909], [914, 1036]], "MPR"], ["mrr", 725, 42, [[133, 249], [254, 370], [374, 489], [494, 610], [614, 730], [734, 850], [855, 972]], "MRR"],
+  ["cmrr", 774, 42, [[167, 286], [291, 411], [416, 535], [541, 660], [665, 785], [790, 910], [915, 1036]], "Contd MRR"], ["chl", 825, 41, [[133, 249], [254, 370], [374, 489], [494, 610], [614, 730], [734, 850], [855, 972]], "Party's Challan"],
+  ["cchl", 873, 41, [[167, 286], [291, 411], [416, 535], [541, 660], [665, 785], [790, 910], [915, 1036]], "Contd Challan"], ["bil", 922, 43, [[133, 249], [254, 370], [374, 489], [494, 610], [614, 730], [734, 850], [855, 972]], "Party's Bills"]];
+const FR_REF = [["ra", 624, 643, 28, "Rate Approval"], ["po", 657, 676, 29, "Purchase Order / Work Order"], ["ag", 690, 709, 27, "Agreement / Contract"]];
+function frLabel(k){
+  const h = FR_HIT.find(x => x[0] === k); if(h) return [h[5], !!h[6]];
+  if(k === "wo_no") return ["Purchase Order / Work Order Ref (1)", false]; if(k === "wo_date") return ["Purchase Order / Work Order Date (1)", true];
+  let m = /^([a-z]+)(\d)([nd])$/.exec(k), g = m && FR_GRID.find(x => x[0] === m[1]); if(g) return [g[4] + " " + (+m[2] + 1) + (m[3] === "n" ? " No." : " Date"), false];
+  m = /^([a-z]+)(\d)([rd])$/.exec(k); g = m && FR_REF.find(x => x[0] === m[1]); if(g) return [g[4] + " " + (m[3] === "r" ? "Ref" : "Date") + " (" + (+m[2] + 1) + ")", false];
+  return [k, false];
 }
-function frPrint(fr){
+/* FR form: exact copy of the paper "Fund Requisition Form (FR Form) D-Series" (Legal portrait). Drawn as SVG in form units (1080 x 1776); auto-filled values in blue */
+const FR_T = [["Asset Developments & Holdings Ltd",40,45,21.2,365,1],["91, Gulshan Avenue, Dhaka-1212",42,66,16.3,254,1],["FUND REQUISITION FORM (FR FORM) D-Series",42,84,15.4,348,1],["Note : Fill in all spaces applicable and",496,48,11.5,252,1],["cross out vacant spaces not applicable.",540,59,11.5,263,1],["Requisition Code :",494,86,12.9,114,1],["FR No.",841,49,13.7,44,1],["Date :",853,87,13.7,38,1],["REQUISITION MADE BY APPLICANT OFFICER (NAME) :",48,126,12.8,340,1],["ID No.:",809,126,13.0,42,1],["Designation :",50,152,13.9,88,1],["Project/Dept:",520,158,13.7,85,1],["PARTY/MANUFACTURER/SUPPLIER/CONTRACTOR/AGENCY/CONSULTANT : (To whom payment will be made, Give full address) :",50,194,13.0,804,1],["DESCRIPTION (of Materials or Service obtained , or to be obtained)",54,256,12.9,411,1],["Budget Head (Refer Budget & Code Book)",645,249,12.0,240,1],["Amount",953,245,12.2,46,1],["A. Total Sanctioned Amount",643,287,11.4,152,1],["under this Budget Head",657,299,11.4,129,1],["B. Expenditure till date",644,314,11.4,123,1],["C. Balance of Sanction (A-B)",644,340,11.4,154,1],["D. Requested Amount in this FR",644,371,10.6,162,1],["E. Balance to Remain (C-D)",644,400,11.1,143,1],["Verified By Budget Section :",659,416,10.6,142,1],["Signature:",777,437,12.3,61,1],["MORE DETAILS/ NOTE ON REVERSE OF THIS PAGE",52,419,13.1,326,1],["Yes",451,421,11.6,20,1],["No",510,421,10.5,14,1],["Tick Mark ( ✓ ) as applicable",391,442,12.1,162,1],["Fund Required Date :",53,474,12.1,122,1],["Scheduled Work Completion Date :",344,477,12.0,199,1],["Proposed Bill Submission Date:",706,478,12.0,182,1],["PAGES STAMPED & ENCLOSED WITH THIS FR (AS MENTIONED BELOW) TOTAL",54,510,11.5,444,1],["In words",54,530,12.4,51,1],["No. Pages",677,512,12.2,59,1],["Pages",701,531,11.9,35,1],["Verified by :",809,511,12.2,69,1],["(Signature) Dept/Section Head",809,530,12.8,184,1],["FR Breakdown Sheets (if any) No:",52,561,12.6,203,1],["Date",423,562,11.5,25,1],["No:",655,565,12.0,20,1],["Date",837,561,11.5,25,1],["MPR Nos.",50,591,13.5,63,1],["Date",133,605,11.1,24,1],["Rate Approval",53,641,13.8,93,1],["Purchase Order /",53,668,13.5,109,1],["Work Order",53,680,13.5,74,1],["Agreement /",53,699,13.8,80,1],["Contract :",53,711,13.8,65,1],["MRR Nos.",53,742,13.3,63,1],["Date",94,763,10.6,23,1],["Contd MRR Nos.",53,791,11.3,89,1],["Date",125,810,10.6,23,1],["Party's",52,829,12.1,40,1],["Challan Nos.",52,843,12.1,73,1],["Date",98,858,11.1,24,1],["Contd Challan Nos.",53,888,11.4,105,1],["Date",131,905,11.1,24,1],["Party's",52,927,12.7,42,1],["Bills Nos.",52,940,12.5,57,1],["Date",97,957,11.1,24,1],["Other",48,1010,13.5,36,1],["Supporting",48,1031,13.3,71,1],["Documents :",48,1051,13.2,80,1],["Nature of Payment",839,995,16.3,144,1],["Tick Mark If Applicable",804,1027,13.2,142,1],["Cross Mark If Not Applicable",804,1047,13.3,180,1],["Full Advance (Work not Completed)",803,1067,13.3,224,1],["Part Advance (Work Not Completed)",803,1087,13.3,228,1],["Full Payment (Work Completed)",803,1106,13.3,201,1],["Part Payment (Work Completed)",803,1126,13.2,202,1],["Refundable Advance/Loan",804,1146,13.2,165,1],["Repayment of Loan to Bank etc.",804,1166,13.3,202,1],["Transfer to another Account",804,1186,13.3,177,1],["State Remaining Details/Status of",782,1210,13.2,211,1],["Transaction made and/or to be made:",782,1222,13.1,233,1],["Signed (Applicant Officer):",783,1300,13.0,165,1],["Requested",50,1144,11.5,59,1],["Amount",50,1159,11.4,43,1],[": Tk.",107,1158,12.2,25,1],["Request",50,1203,11.4,45,1],["Forwarded: Tk.",50,1218,10.7,77,1],["Request",50,1252,11.4,45,1],["Checked",50,1268,11.3,47,1],[": Tk.",107,1268,11.7,24,1],["Fund",50,1302,11.1,27,1],["Approved: Tk.",50,1317,11.2,75,1],["By :",455,1145,10.1,19,1],["Signed Applicant Officer/Dated",455,1166,11.8,173,1],["By :",455,1201,10.1,19,1],["Signed Dept Head/Dated",455,1222,11.7,136,1],["By :",455,1250,10.1,19,1],["Signed Accounts Dept/Dated",455,1271,11.8,162,1],["By :",455,1303,10.1,19,1],["Signed Mgmt/Dated",455,1322,11.6,108,1],["Approved (in words) Taka:",48,1358,13.6,170,1],["Only.",1006,1359,13.6,33,1],["Comments / Remarks by Corporate Accounts & Finance Dept :",48,1380,15.5,460,1],["Comments / Remarks by Management :",535,1380,14.4,269,1],["Signed",318,1493,12.6,42,1],["Signed",830,1493,12.6,42,1],["CHQ No",47,1552,13.5,48,1],["CHQ No",47,1592,13.5,48,1],["CHQ No",47,1632,13.5,48,1],["Cheque includes other FRs No.",494,1545,12.9,191,1],["Authorising Signature / Dated for Cheque Issue",731,1547,12.1,273,1],["USE REVERSE OF THIS PAGE FOR MORE DETAILS I NOTES",40,1663,11.1,321,3],["Printed by : Trimpack August-2026",40,1673,7.6,125,3],["FR FORMS RECEIVED FROM",776,1666,11.3,156,1],["PRINTERS & CHECKED BY :",776,1679,11.3,153,1],["Cash",290,1547,12.3,30,1],["Cash",290,1590,12.3,30,1],["Cash",290,1635,12.3,30,1],["A/C Payee",378,1548,12.3,60,1],["A/C Payee",378,1591,12.3,60,1],["A/C Payee",378,1636,12.3,60,1]];
+function frSheet(fr, sg, em){
+  const OY = 40, BL = "#1f3b8a", s = fr.by || {}, chq = fr.chq || [], o = [], f = n => Math.round(n * 10) / 10;
+  const t = (str, x, y, sz, len, fl, col, anc) => o.push('<text x="' + x + '" y="' + f(y + OY) + '" font-size="' + sz + '"' + (fl & 1 ? ' font-weight="700"' : '') + (fl & 2 ? ' font-style="italic"' : '') + (col ? ' fill="' + col + '"' : '') + (anc ? ' text-anchor="' + anc + '"' : '') + (len ? ' textLength="' + len + '" lengthAdjust="spacingAndGlyphs"' : '') + '>' + esc(String(str)) + '</text>');
+  const r = (x, y, w, h, fill) => o.push('<rect x="' + x + '" y="' + (y + OY) + '" width="' + w + '" height="' + h + '"' + (fill ? ' fill="' + fill + '"' : ' fill="none"') + '/>');
+  const l = (x1, y1, x2, y2) => o.push('<line x1="' + x1 + '" y1="' + (y1 + OY) + '" x2="' + x2 + '" y2="' + (y2 + OY) + '"/>');
+  const d = (x1, x2, y) => o.push('<line class="fd" x1="' + x1 + '" y1="' + (y + OY) + '" x2="' + x2 + '" y2="' + (y + OY) + '"/>');
+  const cells = (x1, x2, y, h, n, fill) => { r(x1, y, x2 - x1, h, fill); const w = (x2 - x1) / n; for(let i = 1; i < n; i++) l(f(x1 + w * i), y, f(x1 + w * i), y + h); return w; };
+  const boxes = (xs, y, h, dot) => xs.forEach(b => { r(b[0], y, b[1] - b[0], h); if(dot) d(b[0] + 6, b[1] - 6, y + h / 2 + 1); });
+  const tick = (cx, cy) => o.push('<path class="ftk" d="M' + (cx - 7) + ' ' + (cy + OY) + 'l5 6l11 -13"/>');
+  /* blue value; shrinks (textLength) only when it would pass max */
+  const v = (str, x, y, sz, max, anc, fl) => { str = String(str == null ? "" : str); if(!str) return; t(str, x, y, sz, max && str.length * sz * (fl ? 0.6 : 0.56) > max ? max : 0, fl || 0, BL, anc); };
+  const digs = (str, x1, x2, y, n) => { const w = (x2 - x1) / n; String(str).slice(0, n).split("").forEach((c, i) => v(c, f(x1 + w * i + w / 2), y, 16, 0, "middle")); };
+  const ymd = (iso, y4) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? m[3] + m[2] + (y4 ? m[1] : m[1].slice(2)) : ""; };
+  const E = fr.ed || {}, cross = (cx, cy) => o.push('<path class="ftk" d="M' + (cx - 6) + ' ' + (cy - 6 + OY) + 'l12 12m0 -12l-12 12"/>');
+  const sig = (x, y, w, h) => { if(sg) o.push('<image href="' + esc(sg) + '" x="' + x + '" y="' + (y + OY) + '" width="' + w + '" height="' + h + '" preserveAspectRatio="xMidYMid meet"/>'); };
+  /* ---- printed form ---- */
+  r(40, 92, 1000, 70, "#e4e4e4");
+  FR_T.forEach(a => t(a[0], a[1], a[2], a[3], a[4], a[5]));
+  l(42, 89, 390, 89); l(839, 999, 983, 999);
+  r(894, 9, 147, 44); r(614, 60, 192, 28); { const w = cells(896, 1041, 62, 27, 8); "DDMMYYYY".split("").forEach((c, i) => t(c, f(896 + w * i + w / 2), 58, 8, 0, 1, 0, "middle")); } d(393, 765, 128); d(855, 1033, 128); d(142, 515, 156); d(607, 1033, 156);
+  r(43, 167, 994, 56); [280, 307, 334, 362].forEach(y => d(43, 627, y));
+  r(637, 227, 399, 219); l(637, 262, 1036, 262); l(904, 227, 904, 262);
+  [287, 313, 339, 370, 400].forEach((y, i) => { t("Tk.", 816, y, 11.5, 18, 1); l(840, [289, 311, 337, 368, 398][i], 1025, [289, 311, 337, 368, 398][i]); });
+  r(477, 410, 21, 19); r(534, 410, 21, 19);
+  r(46, 449, 990, 39); l(330, 449, 330, 488); l(692, 449, 692, 488);
+  [[184, 316, 463], [549, 681, 463], [893, 1026, 461]].forEach(c => { const w = cells(c[0], c[1], c[2], 484 - c[2], 6); ["DD", "MM", "YY"].forEach((k, i) => t(k, f(c[0] + w * (2 * i + 1)), 458, 8, 0, 1, 0, "middle")); });
+  r(46, 491, 990, 46); r(505, 500, 107, 18); l(539.5, 500, 539.5, 518); l(574, 500, 574, 518); d(108, 695, 531);
+  r(46, 541, 990, 29); cells(271, 408, 547, 21, 5); cells(468, 613, 547, 21, 6); cells(688, 801, 547, 21, 5); cells(880, 1026, 547, 21, 6);
+  const B7a = [[165, 286], [290, 411], [415, 534], [539, 659], [664, 783], [788, 909], [914, 1036]], B7b = [[133, 249], [254, 370], [374, 489], [494, 610], [614, 730], [734, 850], [855, 972]], B7c = [[167, 286], [291, 411], [416, 535], [541, 660], [665, 785], [790, 910], [915, 1036]];
+  boxes(B7a, 578, 37, 1);
+  [[624, 28, 643], [657, 29, 676], [690, 27, 709]].forEach(rw => { boxes([[166, 446], [463, 742], [753, 1036]], rw[0], rw[1]); [166, 463, 753].forEach(x => { t("Ref :", x + 12, rw[2], 11.5, 28, 1); t("Date :", x + 154, rw[2], 11.5, 36, 1); }); });
+  boxes(B7b, 725, 42, 1); boxes(B7c, 774, 42, 1); boxes(B7b, 825, 41, 1); boxes(B7c, 873, 41, 1); boxes(B7b, 922, 43, 1);
+  r(166, 974, 595, 127); [1003, 1030, 1058, 1086].forEach((y, i) => { t((i + 1) + ".", 183, y + 1, 10, 0, 1); d(192, 721, y); });
+  r(773, 974, 265, 337); t("(\u2713)", 780, 1026, 11, 0, 1); t("(x)", 780, 1045, 11, 0, 1);
+  [1067, 1087, 1106, 1126, 1146, 1166, 1186].forEach(y => r(781, y - 13, 16, 18));
+  [1132, 1192, 1241, 1291].forEach(y => cells(138, 441, y, 32, 9, "#dcdcdc"));
+  [1153, 1210, 1258, 1310].forEach(y => l(455, y, 762, y));
+  d(222, 1002, 1358); r(40, 1362, 477, 140); r(528, 1362, 512, 140);
+  [1392, 1416, 1441, 1465].forEach(y => { d(47, 510, y); d(534, 1033, y); }); d(365, 512, 1494); d(878, 1037, 1494);
+  r(39, 1510, 1004, 138); l(487, 1510, 487, 1648); l(693, 1510, 693, 1648);
+  [[1532, 1552], [1575, 1592], [1620, 1632]].forEach(rw => { r(278, rw[0], 83, 21); l(330, rw[0], 330, rw[0] + 21); r(368, rw[0], 110, 21); l(448, rw[0], 448, rw[0] + 21); d(98, 274, rw[1]); });
+  d(493, 689, 1587); d(493, 689, 1631); d(698, 1036, 1634);
+  /* ---- filled values (blue) ---- */
+  digs(ymd(fr.date, 1), 896, 1041, 84, 8); v(fr.code, 710, 82, 18, 180, "middle", 1);
+  v(s.name, 400, 123, 16, 360); v(s.id, 862, 123, 16, 170); v(s.desg, 150, 151, 16, 360); v(fr.dept, 615, 151, 16, 410);
+  v(fr.party, 60, 216, 17, 960);
+  (fr.desc || []).slice(0, 4).forEach((x, i) => v(x, 60, [277, 304, 331, 359][i], 16, 560));
+  tick(fr.more ? 487 : 544, 421);
+  digs(ymd(fr.fund_date), 184, 316, 481, 6); digs(ymd(frIso(E.sched)), 549, 681, 481, 6); v(fr.submit, 959.5, 480, 16, 128, "middle", 1);
+  const pn = String((fr.pages || {}).n || "").slice(-3); pn.split("").reverse().forEach((c, i) => v(c, [593, 556.75, 522.25][i], 516, 15, 0, "middle"));
+  v((fr.pages || {}).words, 116, 527, 15, 570);
+  digs(E.frb_n || "", 271, 408, 563, 5); digs(ymd(frIso(E.frb_d)), 468, 613, 563, 6); digs(E.frb_n2 || "", 688, 801, 563, 5); digs(ymd(frIso(E.frb_d2)), 880, 1026, 563, 6);
+  FR_GRID.forEach(g => g[3].forEach((bx, i) => { const cx = (bx[0] + bx[1]) / 2, mw = bx[1] - bx[0] - 8; v(E[g[0] + i + "n"], cx, g[1] + g[2] / 2 - 4, 12, mw, "middle"); v(E[g[0] + i + "d"], cx, g[1] + g[2] - 5, 11, mw, "middle"); }));
+  FR_REF.forEach(g => [166, 463, 753].forEach((x, j) => { const po = g[0] === "po" && j === 0;
+    v(po ? fr.wo_no : E[g[0] + j + "r"], x + 42, g[2] - 2, 14, 108); v(po ? dmy(fr.wo_date) : E[g[0] + j + "d"], x + 192, g[2] - 2, 14, (j === 2 ? 283 : 280) - 194); }));
+  (fr.docs || []).slice(0, 4).forEach((x, i) => v(x, 200, [1000, 1027, 1055, 1083][i], 15, 520));
+  if(fr.amount != null && fr.amount !== ""){ const a = String(Math.trunc(Number(fr.amount))); if(a.length <= 9) digs(a, 138 + (9 - a.length) * (303 / 9), 441, 1155, a.length); v(frWords(Math.trunc(Number(fr.amount))), 612, 1354, 14, 770, "middle"); }
+  const who = (s.name || "") + (s.id ? " (" + s.id + ")" : "");
+  sig(490, 1114, 105, 35); v(who, 600, 1134, 12, 160); v(dmy(fr.date), 600, 1149, 13, 0);
+  const NY = [1067, 1087, 1106, 1126, 1146, 1166, 1186], nat = fr.nat || FR_NATURE.map(x => x[0] === fr.nature ? "y" : "");
+  nat.forEach((m, i) => m === "y" ? tick(789, NY[i] - 4) : m === "x" ? cross(789, NY[i] - 4) : 0);
+  v(E.state, 782, 1240, 12, 250);
+  sig(790, 1246, 100, 32); v(who, 1030, 1270, 12, 130, "end"); v(dmy(fr.date), 1030, 1286, 13, 0, "end");
+  const CY = [1543, 1586, 1631], cq = fr.cq || [].concat(...(fr.chq || []).map(c => [c === "cash" ? "y" : "", c === "acp" ? "y" : ""]));
+  cq.forEach((m, i) => { const cx = i % 2 ? 463 : 345, cy = CY[i >> 1]; if(m === "y") tick(cx, cy); else if(m === "x") cross(cx, cy + 4); });
+  /* edit mode (checker, before Send): tap areas on the form */
+  if(em){
+    const hit = (k, x1, y1, x2, y2, at) => o.push('<rect class="frhit' + (k in E ? " fred2" : "") + '" ' + at + '="' + k + '" x="' + x1 + '" y="' + (y1 + OY) + '" width="' + (x2 - x1) + '" height="' + (y2 - y1) + '"/>');
+    FR_HIT.forEach(h => hit(h[0], h[1], h[2], h[3], h[4], "data-k"));
+    FR_GRID.forEach(g => g[3].forEach((bx, i) => { hit(g[0] + i + "n", bx[0], g[1], bx[1], g[1] + g[2] / 2, "data-k"); hit(g[0] + i + "d", bx[0], g[1] + g[2] / 2, bx[1], g[1] + g[2], "data-k"); }));
+    FR_REF.forEach(g => [[166, 446], [463, 742], [753, 1036]].forEach((bx, j) => { const po = g[0] === "po" && j === 0; hit(po ? "wo_no" : g[0] + j + "r", bx[0] + 40, g[1], bx[0] + 152, g[1] + g[3], "data-k"); hit(po ? "wo_date" : g[0] + j + "d", bx[0] + 190, g[1], bx[1], g[1] + g[3], "data-k"); }));
+    o.push('<g' + (em.nat ? ' class="frneed"' : '') + '>'); NY.forEach((y, i) => hit(i, 777, y - 16, 1034, y + 5, "data-n")); o.push('</g><g' + (em.cq ? ' class="frneed"' : '') + '>');
+    CY.forEach((y, r) => { hit(2 * r, 278, y - 11, 361, y + 10, "data-c"); hit(2 * r + 1, 368, y - 11, 478, y + 10, "data-c"); }); o.push('</g>');
+  }
+  return '<div class="frs"><svg viewBox="0 0 1080 1776" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fund Requisition Form"><rect width="1080" height="1776" fill="#fff"/><g class="frf">' + o.join("") + '</g></svg></div>';
+}
+function frPrint(fr, sg){
   let pa = $("printArea"); if(!pa){ pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa); }
-  pa.innerHTML = frSheet(fr); pa.classList.add("frprint"); try{ window.print(); }catch(_){} setTimeout(() => { pa.classList.remove("frprint"); pa.innerHTML = ""; }, 500);
+  const pg = document.createElement("style"); pg.textContent = "@page{size:8.5in 14in;margin:0}"; document.head.appendChild(pg);   // the paper FR is Legal size
+  pa.innerHTML = frSheet(fr, sg); pa.classList.add("frprint"); try{ window.print(); }catch(_){} setTimeout(() => { pa.classList.remove("frprint"); pa.innerHTML = ""; pg.remove(); }, 500);
 }
 /* View FR button: hidden for Bill Preparer, In-Charge, Contractor, Sectional In-Charge; grey until the check is complete */
 function frBtnState(b){
@@ -8117,40 +8195,55 @@ function frBtnUI(){
 function openFR(edit){
   const b = bwBill, d = lbData; if(!b) return;
   if(!edit){ const fr = (b.chk || {}).fr; if(!fr) return;
-    openPanel("FR form · " + billName(b), '<div class="dgf frp"><div class="frwrap">' + frSheet(fr) + '</div><div class="dgrow" style="margin-top:10px"><button type="button" class="pnbtn" id="frClose">Close</button><button type="button" class="pnbtn pri" id="frPrintB">&#128424; Print (A4)</button></div></div>');
-    $("frClose").onclick = closePanel; $("frPrintB").onclick = () => frPrint(fr); frFit(); return; }
-  const old = frDraft[b.id] || (b.chk || {}).fr || {}, oc = old.chq || [], od = old.docs || [];
+    openPanel("FR form · " + billName(b), '<div class="dgf frp"><div class="frwrap">' + frSheet(fr, (b.chk_sign || {}).img) + '</div><div class="dgrow" style="margin-top:10px"><button type="button" class="pnbtn" id="frClose">Close</button><button type="button" class="pnbtn pri" id="frPrintB">&#128424; Print (Legal)</button></div></div>');
+    $("frClose").onclick = closePanel; $("frPrintB").onclick = () => frPrint(fr, (b.chk_sign || {}).img); frFit(); return; }
+  const old = frDraft[b.id] || (b.chk || {}).fr || {}, od = old.docs || [];
+  const st = { ed: Object.assign({}, old.ed || {}), nat: old.nat || (old.nature ? FR_NATURE.map(x => x[0] === old.nature ? "y" : "x") : []),
+    cq: old.cq || (old.chq && old.chq[0] ? [].concat(...old.chq.map(c => [c === "cash" ? "y" : "x", c === "acp" ? "y" : "x"])) : []), need: {} };
   const rad = (n, v, t, on) => '<label class="frrad"><input type="radio" name="' + n + '" value="' + v + '"' + (on ? ' checked' : '') + '> ' + esc(t) + '</label>';
-  const chq = i => '<div class="frchq" id="frChq' + i + '"><b>CHQ ' + (i + 1) + (i ? ' (optional)' : '') + '</b>' + rad("frChq" + i, "cash", "Cash", oc[i] === "cash") + rad("frChq" + i, "acp", "A/C Payee", oc[i] === "acp") + (i ? rad("frChq" + i, "", "None", !oc[i]) : "") + '</div>';
   const pg0 = (old.pages || {}).n || "";
   openPanel("FR form · " + billName(b), '<div class="dgf frp">' +
     '<div class="frsec">More details / note on reverse</div><div class="frrow">' + rad("frMore", "0", "No", !old.more) + rad("frMore", "1", "Yes", !!old.more) + '</div>' +
     '<div class="frsec">Other Supporting Documents <small>(1 is required)</small></div>' + [1, 2, 3, 4].map(i => '<input type="text" id="frDoc' + i + '" placeholder="' + i + '" maxlength="80" value="' + esc(od[i - 1] || "") + '">').join("") +
     '<div class="frsec">Pages stamped &amp; enclosed with this FR</div><input type="text" id="frPages" inputmode="numeric" placeholder="Number of pages" value="' + esc(String(pg0)) + '"><div class="muted" id="frPw"></div>' +
-    '<div class="frsec">Nature of Payment <small>(choose one)</small></div><div id="frNat">' + FR_NATURE.map(x => rad("frNat", x[0], x[1], old.nature === x[0])).join("") + '</div>' +
-    '<div class="frsec">Cheque</div>' + chq(0) + chq(1) + chq(2) +
-    '<div class="frsec">FR form</div><div class="frwrap" id="frPrev"></div>' +
-    '<div class="st2" id="frMsg"></div><div class="dgrow" style="margin-top:10px"><button type="button" class="pnbtn" id="frClose">Close</button><button type="button" class="pnbtn" id="frPrintB">&#128424; Print (A4)</button><button type="button" class="pnbtn pri" id="frOk">Send to Rate Checker</button></div></div>');
+    '<div class="frsec">FR form</div><div class="fred" id="frEd" hidden><b id="frEdL"></b><input type="text" id="frEdI" maxlength="120"><div class="dgrow"><button type="button" class="pnbtn" id="frEdX">Cancel</button><button type="button" class="pnbtn" id="frEdR">&#8634; Auto</button><button type="button" class="pnbtn pri" id="frEdOk">OK</button></div><div class="st2" id="frEdM"></div></div>' +
+    '<div class="frwrap" id="frPrev"></div>' +
+    '<div class="st2" id="frMsg"></div><div class="dgrow" style="margin-top:10px"><button type="button" class="pnbtn" id="frClose">Close</button><button type="button" class="pnbtn" id="frPrintB">&#128424; Print (Legal)</button><button type="button" class="pnbtn pri" id="frOk">Send to Rate Checker</button></div></div>');
   const val = n => { const r = $("pnBody").querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
-  const inp = () => { const pv = $("frPages").value.trim(), ok = /^[1-9]\d{0,3}$/.test(pv); return { more: val("frMore") === "1", docs: [1, 2, 3, 4].map(i => $("frDoc" + i).value.trim()), pages: ok ? Number(pv) : "", nature: val("frNat"), chq: [val("frChq0"), val("frChq1"), val("frChq2")] }; };
-  const draw = () => { const x = inp(); frDraft[b.id] = { more: x.more, docs: x.docs, pages: { n: x.pages }, nature: x.nature, chq: x.chq }; $("frPw").textContent = x.pages ? frWords(x.pages) : ""; $("frPrev").innerHTML = frSheet(frBuild(b, d, x)); frFit(); };
-  $("pnBody").onchange = $("pnBody").oninput = e => { if(!$("frPrev")){ $("pnBody").onchange = $("pnBody").oninput = null; return; } for(let el = e.target; el && el !== $("pnBody"); el = el.parentElement) el.classList.remove("frneed"); draw(); };
+  const inp = () => { const pv = $("frPages").value.trim(), ok = /^[1-9]\d{0,2}$/.test(pv); return { more: val("frMore") === "1", docs: [1, 2, 3, 4].map(i => $("frDoc" + i).value.trim()), pages: ok ? Number(pv) : "", nat: st.nat, cq: st.cq, ed: st.ed }; };
+  const draw = () => { const x = inp(); frDraft[b.id] = { more: x.more, docs: x.docs, pages: { n: x.pages }, nat: st.nat, cq: st.cq, ed: st.ed }; $("frPw").textContent = x.pages ? frWords(x.pages) : ""; $("frPrev").innerHTML = frSheet(frBuild(b, d, x), mySignImg(), st.need); };
+  let ek = null;
+  const edClose = () => { ek = null; $("frEd").hidden = true; };
+  $("frPrev").onclick = e => { const h = e.target.closest("[data-k],[data-n],[data-c]"); if(!h) return;
+    if(h.dataset.n != null){ st.nat = frTap(st.nat, +h.dataset.n, 7); st.need.nat = false; draw(); return; }
+    if(h.dataset.c != null){ st.cq = frTap(st.cq, +h.dataset.c, 6); st.need.cq = false; draw(); return; }
+    ek = h.dataset.k; const lb = frLabel(ek), fr = frBuild(b, d, inp()), cur = { code: fr.code, name: fr.by.name, id: fr.by.id, desg: fr.by.desg, dept: fr.dept, party: fr.party, desc0: fr.desc[0], desc1: fr.desc[1], desc2: fr.desc[2], desc3: fr.desc[3], submit: fr.submit, wo_no: fr.wo_no, date: dmy(fr.date), fund_date: dmy(fr.fund_date), wo_date: dmy(fr.wo_date) };
+    $("frEdL").textContent = lb[0] + (lb[1] ? " (DD-MM-YYYY)" : ""); $("frEdI").value = ek in st.ed ? st.ed[ek] : (cur[ek] || ""); $("frEdM").textContent = "";
+    show($("frEdR"), FR_AUTO.includes(ek) || ek === "desc3"); $("frEd").hidden = false; try{ $("frEd").scrollIntoView({ block: "nearest", behavior: "smooth" }); }catch(_){} $("frEdI").focus(); };
+  $("frEdX").onclick = edClose;
+  $("frEdR").onclick = () => { if(ek) delete st.ed[ek]; edClose(); draw(); };
+  $("frEdOk").onclick = () => { if(!ek) return; const vv = $("frEdI").value.trim(), lb = frLabel(ek);
+    if(lb[1] && vv && !frIso(vv)){ $("frEdM").textContent = "Write the date as DD-MM-YYYY."; return; }
+    if(vv === "" && !FR_AUTO.includes(ek)) delete st.ed[ek]; else st.ed[ek] = vv; edClose(); draw(); };
+  $("frEdI").onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); $("frEdOk").click(); } else if(e.key === "Escape") edClose(); };
+  $("pnBody").onchange = null;   // redraw on input only: a redraw on "change" (blur) would swallow the next tap on the form
+  $("pnBody").oninput = e => { if(!$("frPrev")){ $("pnBody").oninput = null; return; } if(e.target.id === "frEdI") return; for(let el = e.target; el && el !== $("pnBody"); el = el.parentElement) el.classList.remove("frneed"); draw(); };
   draw();
   $("frClose").onclick = closePanel;
-  $("frPrintB").onclick = () => frPrint(frBuild(b, d, inp()));
+  $("frPrintB").onclick = () => frPrint(frBuild(b, d, inp()), mySignImg());
   $("frOk").onclick = async () => {
     $("pnBody").querySelectorAll(".frneed").forEach(x => x.classList.remove("frneed"));
     const x = inp(), bad = [];
     if(!x.docs[0]) bad.push($("frDoc1"));
     if(!x.pages) bad.push($("frPages"));
-    if(!x.nature) bad.push($("frNat"));
-    if(!x.chq[0]) bad.push($("frChq0"));
-    if(bad.length){ bad.forEach(e => e.classList.add("frneed")); $("frMsg").textContent = bad.length + (bad.length === 1 ? " required item is" : " required items are") + " missing (red).";
-      try{ bad[0].scrollIntoView({ block: "center", behavior: "smooth" }); }catch(e){} return; }
+    st.need = { nat: !st.nat.includes("y"), cq: !st.cq.includes("y") }; draw();
+    const nb = bad.length + (st.need.nat ? 1 : 0) + (st.need.cq ? 1 : 0);
+    if(nb){ bad.forEach(e => e.classList.add("frneed")); $("frMsg").textContent = nb + (nb === 1 ? " required item is" : " required items are") + " missing (red)" + (st.need.nat || st.need.cq ? ": tick " + [st.need.nat ? "Nature of Payment" : "", st.need.cq ? "Cash / A/C Payee" : ""].filter(Boolean).join(" and ") + " on the form." : ".");
+      try{ (bad[0] || $("pnBody").querySelector("#frPrev .frneed")).scrollIntoView({ block: "center", behavior: "smooth" }); }catch(e){} return; }
     if(await chkSendFR(x)) closePanel();
   };
 }
-function frFit(){ $("pnBody").querySelectorAll(".frwrap").forEach(w => { const s = w.querySelector(".frs"); if(s) s.style.zoom = Math.min(1, Math.max(0.2, (w.clientWidth - 12) / 794)); }); }
+function frFit(){}   /* the FR sheet is an SVG that fits its box by itself */
 window.addEventListener("resize", () => { if($("pnBody") && $("pnBody").querySelector(".frwrap")) frFit(); });
 async function chkComplete(){
   const b = bwBill, d = lbData, ck = b.chk || {}, n = Object.keys(ck.orig || {}).length, eng = (ck.eng_calc || b.calc || {}).say;
