@@ -4975,8 +4975,8 @@ function sumFilter(){
 }
 function sumLiveInfo(){
   const el = $("sumLive"); if(!el || !bwBill) return;
-  const sum = bwBill.summary || [], { amt, filled } = sumLiveAmt(sum, bwWO.items);
-  el.innerHTML = '<span><b>' + filled + '</b> of ' + sum.length + ' items filled</span><span>This bill <b>Tk ' + n2(c2(amt)) + '</b></span>' + (bsDirty ? '<span class="unsv">Unsaved</span>' : '<span class="svd">&#10003; Saved</span>');
+  const sum = bwBill.summary || [], { filled } = sumLiveAmt(sum, bwWO.items);
+  el.innerHTML = '<span><b>' + filled + '</b> of ' + sum.length + ' items filled</span>' + (bsDirty ? '<span class="unsv">Unsaved</span>' : '<span class="svd">&#10003; Saved</span>');
 }
 let sumAutoT = null;
 const sumAutoPref = () => { try{ return localStorage.getItem("bms_sumAuto") !== "0"; }catch(_){ return true; } };
