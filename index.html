@@ -2391,6 +2391,12 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
 .xbt.froff{color:#5A5E65;background:#F1F2F4;border-color:#E6E8EC;cursor:help}
 .lvc{margin:0}.lvc .xtl.amb{background:#FBF0DC;color:#7A5200}.lvc .xhd{flex-wrap:wrap;gap:8px}.lvc .xrw .xbt{flex:none}.lvd{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.lvd>div{min-width:0}.lvd label{display:block}#lvW:not(:empty){margin-top:12px}
 @media (max-width:480px){.lvd{grid-template-columns:1fr}}
+/* own details: request, waiting box, before / after */
+.pfl select{width:100%;min-height:46px;border:1px solid #C9CDD3;border-radius:11px;background:#fff;color:#25272B;font:500 15px/1.2 var(--font);padding:0 12px}.pfedit .pfgrid .pfl input:disabled{background:#F1F2F4!important;color:#5A5E65!important;-webkit-text-fill-color:#5A5E65}.pfedit .pfgrid+.pfgrid{margin-top:10px}.pfedit .pfgrid .pfl{align-content:start}
+.dtw{border:1px solid #EBD9B0;background:#FBF0DC;border-radius:14px;padding:12px 14px;margin:8px 0 12px;font-size:14px;color:#25272B}.dtw>b{display:flex;align-items:center;gap:8px;color:#7A5200}.dtw p{margin:6px 0 0;overflow-wrap:anywhere}.dtw.bad{border-color:#F3C9CB;background:#FDECEC}.dtw.bad>b{color:#B3141B}.dtw>button{margin-top:10px}
+.dtc{display:grid;margin:6px 0}.dtc>div{display:grid;grid-template-columns:minmax(90px,130px) 1fr 1fr;gap:4px 12px;padding:9px 0;border-bottom:1px solid #EDEEF1;font-size:14px;align-items:baseline}.dtc>div:last-child{border:0}.dtc span{font-size:12px;color:#5A5E65}.dtc s{color:#5A5E65}.dtc b{font-weight:600;color:#25272B}.dtc :is(s,b){overflow-wrap:anywhere;min-width:0}.dtw .dtc>div{border-color:rgba(122,82,0,.15)}
+@media (max-width:560px){.dtc>div{grid-template-columns:1fr 1fr}.dtc span{grid-column:1/-1}}
+@media (min-width:700px){.fbox.dted{width:min(620px,100%)}}
 
 </style>
 </head>
@@ -3820,6 +3826,20 @@ function demoClient(loginId){
       signOut: async () => { DEMO = false; ssSet(DEMO_K, null); sb = window.supabase ? window.supabase.createClient(URL_, KEY_) : null; return {}; }
     },
     from: q,
+    /* same checks as db/a1_delete_account.sql */
+    rpc: async (name, { target, check_only }) => {
+      const no = message => ({ data:null, error:{ message } }), T = t => db[t] || [], p = db.profiles.find(x => x.id === target), has = r => { const s = JSON.stringify(r).toLowerCase(); return s.includes('"' + target + '"') || s.includes('"' + p.login_id + '"'); };
+      if(name !== "delete_account") return no("Unknown function."); if((db.profiles.find(x => x.id === demoUid) || {}).role !== "admin") return no("Only an Administrator can delete an account.");
+      if(target === demoUid) return no("You cannot delete your own account."); if(!p) return no("Account not found."); if(["admin","moderator"].includes(p.role)) return no("Remove the Admin or Moderator access first.");
+      if(T("project_members").some(m => m.user_id === target && !m.removed_at)) return no("Remove or reassign this person's roles first.");
+      if(["bills","bill_events","work_orders","work_order_versions","estimates","estimate_versions","wo_requests","rate_checks"].some(t => T(t).some(has)) || T("delegations").some(x => [x.owner, x.reliever].includes(target) && ["accepted","ended"].includes(x.status))
+        || T("project_members").some(m => m.user_id === target && m.role === "con" && T("bills").some(b => b.project_id === m.project_id && b.trade === m.trade && b.status !== "draft"))) return no("This account has work history (bills, Work Orders or duty transfers), so it cannot be deleted.");
+      if(check_only !== false) return { data:null, error:null };
+      const cut = (t, f) => { if(db[t]) db[t] = db[t].filter(r => !f(r)); }, a = db.profiles.find(x => x.id === demoUid);
+      ["notices","sign_requests","leave_days","project_members"].forEach(t => cut(t, r => r.user_id === target)); cut("delegations", r => [r.owner, r.reliever].includes(target)); cut("access_requests", r => r.login_id === p.login_id && r.status === "pending");
+      (db.activity_log || (db.activity_log = [])).push({ id:nextId++, at:now(), actor:a.id, actor_name:a.full_name, actor_role:a.role, text:"Deleted account " + p.login_id.toUpperCase() + " (" + p.full_name + ")", alert:false, seen_by:[] });
+      cut("profiles", r => r.id === target); if(db.demo_pw) delete db.demo_pw[p.login_id]; demoSave(); return { data:null, error:null };
+    },
     functions: { invoke: async (name, { body }) => { setTimeout(demoSave, 0);
       const a = body.action;
       if(a === "set_password" || a === "own_password"){
@@ -3873,10 +3893,10 @@ function fmtD(s){ if(!s) return ""; if(isoDay(s)){ const [y, m, d] = String(s).s
 function fmtDT(s){ if(!s) return ""; const d = s instanceof Date ? s : new Date(s); return isNaN(d) ? String(s) : fmtD(d) + ", " + p2(d.getHours()) + ":" + p2(d.getMinutes()); }
 /* dd-mm-yyyy date box: the real <input type=date> stays (hidden) and keeps yyyy-mm-dd for the code; people type dd-mm-yyyy or use the calendar button */
 const _valD = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value"), _disD = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "disabled");
-function parseDMY(s){
+function parseDMY(s, from = 1990){
   const m = String(s || "").trim().match(/^(\d{1,2})[-/. ](\d{1,2})[-/. ](\d{4})$/) || String(s || "").trim().match(/^(\d{2})(\d{2})(\d{4})$/); if(!m) return null;
   const d = Number(m[1]), mo = Number(m[2]), y = Number(m[3]), dt = new Date(Date.UTC(y, mo - 1, d));
-  if(y < 1990 || y > 2100 || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  if(y < from || y > 2100 || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
   return y + "-" + p2(mo) + "-" + p2(d);
 }
 function ddField(nat){
@@ -4170,7 +4190,7 @@ async function loadRequests(){
   const nNew = reqs.filter(r => r.kind === "signup").length, nRst = reqs.filter(r => r.kind === "reset").length;
   const setDot = (el, n) => { el.textContent = n > 99 ? "99+" : String(n); show(el, n > 0); };
   const nSig = (await loadSignReqs()).length;
-  setDot($("reqDot"), nNew + nRst + nSig); setDot($("dotNew"), nNew); setDot($("dotRst"), nRst); setDot($("dotSig"), nSig);
+  setDot($("reqDot"), nNew + nRst + nSig + infoReqs.length); setDot($("dotNew"), nNew); setDot($("dotRst"), nRst); setDot($("dotSig"), nSig);
   if(reqKind) renderReqList();
 }
 function toggleReqNav(force){
@@ -10506,7 +10526,7 @@ async function openProfile(idOrLogin){
   const rows = PF_FIELDS.filter(([k]) => String(p[k] || "").trim()).map(([k, l]) => '<div class="pfr"><span>' + l + '</span><b>' + esc(k === "dob" ? dmy(p[k]) : p[k]) + '</b></div>').join("");
   openPanel(self ? "My profile" : "Profile",
     '<div class="pfhero"><div class="pfav">' + avIn(p) + '</div><div><h3>' + esc(p.full_name || upId(p.login_id)) + '</h3><p>' + esc(emp ? [p.designation, p.department].filter(Boolean).join(" · ") : [p.firm_name, p.trade_type].filter(Boolean).join(" · ")) + '</p><span class="pfid">' + esc(upId(p.login_id)) + '</span></div></div>' +
-    (rows ? '<div class="pfrows">' + rows + '</div>' : '<p class="muted" style="margin:14px 2px">' + (self ? "Add your details so people know who you are." : "No details added yet.") + '</p>') +
+    (self ? detState(p).replace(/<button.*?<\/button>/, "") : '') + (rows ? '<div class="pfrows">' + rows + '</div>' : '<p class="muted" style="margin:14px 2px">' + (self ? "Add your details so people know who you are." : "No details added yet.") + '</p>') +
     '<div class="pnsec">Digital signature</div>' + (signOk(p) ? '<div class="pfsig"><img src="' + esc(p.sign_img) + '" alt="Signature"></div><p class="muted" style="font-size:12.5px;margin:6px 2px 0">Approved' + (p.sign_at ? " on " + esc(dmy(String(p.sign_at).slice(0, 10))) : "") + '. It appears on the bills this person signs.</p>'
       : '<p class="muted" style="margin:6px 2px">' + (p.sign_status === "pending" ? "A signature is waiting for the Administrator's approval." : "No approved signature yet.") + '</p>') +
     (self ? '<div class="pnbar" style="margin-top:16px"><button type="button" class="pri" id="pfEdit">Edit profile</button></div>' : ''));
@@ -10514,24 +10534,25 @@ async function openProfile(idOrLogin){
 }
 
 /* ---------- edit profile (own) ---------- */
-let pfPhoto = undefined, pfSign = null;
+let pfPhoto = undefined, pfSign = null; const MAIL_OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 function openEditProfile(){
-  const p = me; pfPhoto = undefined; pfSign = null;
-  const f = (k, l, ph, type) => '<label class="pfl">' + l + '<input id="pf_' + k + '" type="' + (type || "text") + '" value="' + esc(k === "dob" ? dmy(p[k] || "") : (p[k] || "")) + '" placeholder="' + ph + '" autocomplete="off"></label>';
+  const p = me, inf = infoWait(p) ? p.info_pending : {}; pfPhoto = undefined; pfSign = null;
+  const f = (k, l, ph, type) => '<label class="pfl">' + l + '<input id="pf_' + k + '" type="' + (type || "text") + '" value="' + esc(k === "dob" ? dmy(k in inf ? inf[k] : p[k] || "") : k in inf ? inf[k] : (p[k] || "")) + '" placeholder="' + ph + '" autocomplete="off"></label>';
   openPanel("Edit profile",
     '<div class="pfedit">' +
     '<div class="pfphoto"><div class="pfav big" id="pfAv">' + avIn(p) + '</div><div><b>Profile picture</b><p class="muted">A clear photo of your face helps everyone know who signed.</p>' +
       '<div class="pnbar"><label class="pnbtn pri" for="pfFile">Choose photo</label><input id="pfFile" type="file" accept="image/*" hidden>' + (p.photo ? '<button type="button" class="pnbtn" id="pfRm">Remove</button>' : '') + '</div></div></div>' +
+    '<div class="pnsec">My details</div>' + (isSuper() ? "" : '<p class="muted" style="font-size:13px;margin:0 0 8px">A change is used after the Administrator approves it.</p>') + detState(p) + detForm(p) +
     '<div class="pfgrid">' + f("dob", "Date of birth", "dd-mm-yyyy") + f("phone", "Phone", "e.g. 01711-000000", "tel") + f("email", "Email", "name@example.com", "email") + f("city", "Lives in", "e.g. Dhaka") + f("hometown", "Hometown", "e.g. Cumilla") + f("education", "Education", "e.g. Diploma in Civil Engineering, DPI") + '</div>' +
-    '<label class="pfl">About<textarea id="pf_about" rows="2" placeholder="A line about your work (optional)">' + esc(p.about || "") + '</textarea></label>' +
+    '<label class="pfl">About<textarea id="pf_about" rows="2" placeholder="A line about your work (optional)">' + esc("about" in inf ? inf.about : p.about || "") + '</textarea></label>' +
     '<div class="pnsec">Digital signature</div>' +
     '<p class="muted" style="font-size:13px;margin:0 0 8px">Sign with your finger or mouse, or upload a photo of your signature on white paper. The Administrator approves it before it is used on bills.</p>' +
     '<div class="sigstate" id="sigState">' + (signOk(p) ? '<span class="ok">&#10003; Approved</span><img src="' + esc(p.sign_img) + '" alt="">' : p.sign_status === "pending" ? '<span class="wait">Waiting for approval</span><img src="' + esc(p.sign_pending || "") + '" alt="">' : p.sign_status === "rejected" ? '<span class="bad">Rejected' + (p.sign_note ? ": " + esc(p.sign_note) : "") + '. Add a new one.</span>' : '<span>No signature yet</span>') + '</div>' +
     '<div class="sigpad"><canvas id="sigCv" width="600" height="200" aria-label="Signature pad"></canvas><span class="sigline">Sign above this line</span></div>' +
     '<div class="pnbar"><button type="button" class="pnbtn" id="sigClr">Clear</button><label class="pnbtn" for="sigFile">Upload signature photo</label><input id="sigFile" type="file" accept="image/*" hidden><button type="button" class="pnbtn pri" id="sigSend">Send signature for approval</button></div>' +
     '<div id="pfMsg" class="pfmsg"></div>' +
-    '<div class="pnbar pfsave"><button type="button" class="pnbtn" id="pfCancel">Cancel</button><button type="button" class="pnbtn pri" id="pfSave">Save profile</button></div></div>');
-  const ddl = $("pf_dob"); ddl.addEventListener("blur", () => { const v = ddl.value.trim(); if(v && !parseDMY(v)) ddl.classList.add("bad"); else ddl.classList.remove("bad"); });
+    '<div class="pnbar pfsave"><button type="button" class="pnbtn" id="pfCancel">Cancel</button><button type="button" class="pnbtn pri" id="pfSave">Save profile</button></div></div>'); detWire();
+  const ddl = $("pf_dob"); ddl.addEventListener("blur", () => { const v = ddl.value.trim(); if(v && !parseDMY(v, 1920)) ddl.classList.add("bad"); else ddl.classList.remove("bad"); });
   $("pfFile").onchange = async e => { const fl = e.target.files[0]; if(!fl) return; try{ const im = await fileToImg(fl); pfPhoto = squareJpeg(im, 320); $("pfAv").innerHTML = '<img src="' + pfPhoto + '" alt="">'; $("pfMsg").textContent = "Photo ready. Press Save profile."; }catch(err){ $("pfMsg").textContent = err.message; } };
   if($("pfRm")) $("pfRm").onclick = () => { pfPhoto = null; $("pfAv").textContent = initialsOf(p.full_name); $("pfMsg").textContent = "Photo will be removed when you press Save profile."; };
   // signature pad
@@ -10558,14 +10579,15 @@ function openEditProfile(){
   };
   $("pfCancel").onclick = closePanel;
   $("pfSave").onclick = async () => {
-    const upd = {}; let bad = "";
-    PF_FIELDS.forEach(([k]) => { const el = $("pf_" + k); if(!el) return; let v = el.value.trim(); if(k === "dob" && v){ const iso = parseDMY(v); if(!iso){ bad = "Write the date of birth as dd-mm-yyyy, for example 15-08-1995."; return; } v = iso; } upd[k] = v; });
+    const upd = {}, ph = {}; let bad = ""; ["full_name", "department", "designation"].forEach(k => { if($("pf_" + k)) upd[k] = $("pf_" + k).value.trim(); });
+    PF_FIELDS.forEach(([k]) => { const el = $("pf_" + k); if(!el) return; let v = el.value.trim(); if(k === "dob" && v){ const iso = parseDMY(v, 1920); if(!iso){ bad = "Write the date of birth as dd-mm-yyyy, for example 15-08-1995."; return; } v = iso; } upd[k] = v; });
     if(bad){ $("pfMsg").textContent = bad; return; }
-    if(upd.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(upd.email)){ $("pfMsg").textContent = "Check the email address."; return; }
-    if(pfPhoto !== undefined) upd.photo = pfPhoto;
-    const res = await sb.from("profiles").update(upd).eq("id", me.id);
-    if(res && res.error){ $("pfMsg").textContent = "Could not save: " + res.error.message; return; }
-    Object.assign(me, upd); paintMe(); closePanel(); toast("Profile saved");
+    if(upd.email && !MAIL_OK.test(upd.email)){ $("pfMsg").textContent = "Check the email address."; return; }
+    $("pfSave").disabled = true; const d = await detSave(upd); if($("pfSave")) $("pfSave").disabled = false;
+    if(d.e){ $("pfMsg").textContent = d.e; return; }
+    if(pfPhoto !== undefined){ ph.photo = pfPhoto; const res = await sb.from("profiles").update(ph).eq("id", me.id);
+      if(res && res.error){ $("pfMsg").textContent = "Could not save the photo: " + res.error.message; return; } }
+    Object.assign(me, ph); paintMe(); closePanel(); toast(d.t || "Profile saved");
   };
 }
 
@@ -10574,6 +10596,8 @@ let sigReqs = [];
 async function loadSignReqs(){
   const { data } = await sb.from("profiles").select("*");
   sigReqs = (data || []).filter(p => p.sign_status === "pending" && p.sign_pending).sort((a, b) => String(a.sign_req_at).localeCompare(String(b.sign_req_at)));
+  infoReqs = (data || []).filter(infoMine).sort((a, b) => String(a.info_req_at).localeCompare(String(b.info_req_at)));
+  const di = $("dotInf"); if(di){ di.textContent = String(infoReqs.length); show(di, infoReqs.length > 0); }
   const el = $("dotSig"); if(el){ el.textContent = String(sigReqs.length); show(el, sigReqs.length > 0); }
   return sigReqs;
 }
@@ -11034,10 +11058,11 @@ function hiWords(el, words){
 }
 function accMenu(uid, x, y){
   const p = people.find(q => q.id === uid); if(!p) return;
-  const items = [{ label:"Open account", run:() => openAccount(uid) }, { label:"View profile", run:() => openProfile(uid) }];
+  const items = [{ label:"Open account", run:() => openAccount(uid) }, { label:"View profile", run:() => openProfile(uid) }]; if(canEditP(p)) items.push({ label:"Edit details", run:() => { openAccount(uid); editDetails(p); } });
   if(isEmp(p) && !isOff(p)) items.push({ label:"Add role", run:() => { accSel = "__add"; accPending = []; openAccount(uid, true); } });
   if(!isEmp(p) && rolesOf(p).length) items.push({ label:"Extend access", run:() => extendAccess([uid]) });
   if(isEmp(p) && rolesOf(p).length && !isOff(p)) items.push({ label:"Transfer duty", run:async () => { await transferForm(p); admRefresh(); } });
+  items.push(...accOffItems(p));
   popMenu(x, y, items);
 }
 function accDecorate(){
@@ -11131,24 +11156,13 @@ function accExtras(p){
     const items = [{ label:"Transfer history", run:() => typeof transferHistory === "function" ? transferHistory(p) : uiAlert("No transfers yet.") }];
     if(isEmp(p) && !isOff(p) && rolesOf(p).length) items.unshift({ label:"Transfer duty", run:async () => { await transferForm(p); openAccount(p.id, true); } }, { label:"Move all roles to another ID", run:() => moveRoles(p) });
     if(!isEmp(p) && rolesOf(p).length) items.unshift({ label:"Extend access", run:() => extendAccess([p.id]) });
-    if(!staffLock) items.unshift({ label:"Edit details", run:() => editDetails(p) }, { label:"Reset password", run:() => resetPw(p) });
-    if(!staffLock && p.id !== me.id && !isStaffP(p)) items.push(isOff(p) ? { label:"Activate account", run:() => setActive(p, true) } : { label:"Deactivate account", danger:true, run:() => setActive(p, false) });
+    if(canEditP(p)) items.unshift({ label:"Edit details", run:() => editDetails(p) });
+    if(!staffLock) items.splice(canEditP(p) ? 1 : 0, 0, { label:"Reset password", run:() => resetPw(p) });
+    items.push(...accOffItems(p));
     popMenu(r.left, r.bottom, items); };
   $("accInfo").insertAdjacentHTML("beforeend", '<div class="log" style="display:flex;justify-content:space-between"><span class="muted">Last login</span><b>' + (p.last_login ? fmtDT(p.last_login) : "-") + '</b></div>' +
     (isOff(p) ? '<p class="note"><i class="bdg off">Deactivated</i> since ' + fmtDate(p.deactivated_at) + '</p>' : ''));
   if(isOff(p)) $("accPrj").querySelectorAll(".rtog,.pchip.add").forEach(x => x.classList.add("hide"));
-}
-async function editDetails(p){
-  const emp = isEmp(p);
-  const f = [{ k:"full_name", label:emp ? "Full Name" : "Contractor Name", value:p.full_name }];
-  if(emp) f.push({ k:"department", label:"Department", type:"select", value:p.department, options:Object.keys(DESIGNATIONS).map(d => [d,d]) }, { k:"designation", label:"Designation", type:"select", value:p.designation, options:[...new Set(Object.values(DESIGNATIONS).flat())].map(d => [d,d]) });
-  else f.push({ k:"firm_name", label:"Firm Name", value:p.firm_name }, { k:"trade_type", label:"Trade", type:"select", value:p.trade_type, options:TRADES.map(t => [t,t]) });
-  const v = await uiForm("Edit " + upId(p.login_id), f); if(!v) return;
-  if(v.full_name.length < 2) return uiAlert("Please enter the name.");
-  if(emp && !(DESIGNATIONS[v.department] || []).includes(v.designation)) return uiAlert("That designation does not belong to " + v.department + ".");
-  const r = await sb.from("profiles").update(v).eq("id", p.id); if(r.error) return uiAlert("Could not save: " + r.error.message);
-  logAct("Edited details of " + v.full_name); if(typeof notifyUser === "function") notifyUser(p.id, "Your account details were changed by the Administrator.");
-  await loadAccData(); openAccount(p.id, true);
 }
 async function resetPw(p){
   const v = await uiForm("Temporary password for " + p.full_name, [{ k:"pw", label:"Temporary password (at least 6 characters)" }], "Reset");
@@ -11159,9 +11173,9 @@ async function resetPw(p){
   logAct("Reset the password of " + p.full_name);
   await uiAlert("Done. Tell them the temporary password. They must change it at the next sign-in.");
 }
-async function setActive(p, on){
+async function setActive(p, on, asked){
   if(!on && rolesOf(p).length) return uiAlert("Remove or reassign this person's " + rolesOf(p).length + " role(s) first.");
-  if(!on && !(await uiConfirm("Deactivate " + p.full_name + "? They cannot sign in. All history is kept.", "Deactivate"))) return;
+  if(!on && !asked && !(await uiConfirm("Deactivate " + p.full_name + "? They cannot sign in. All history is kept.", "Deactivate"))) return;
   const r = await sb.from("profiles").update({ deactivated_at:on ? null : new Date().toISOString() }).eq("id", p.id); if(r.error) return uiAlert("Could not save: " + r.error.message);
   logAct((on ? "Activated " : "Deactivated ") + p.full_name); await loadAccData(); openAccount(p.id, true);
 }
@@ -11456,6 +11470,7 @@ async function ncPending(){
     const [q, sig, tr] = await Promise.all([sb.from("access_requests").select("id,kind,login_id,requested_at").eq("status","pending"), loadSignReqs(), sb.from("trades").select("*").eq("status","pending")]);
     (q.data || []).forEach(r => add("admin", "req:" + r.id, null, r.kind === "reset" ? "Password reset request" : "New account request", upId(r.login_id), r.requested_at, { tab:"requests" }));
     if(sig.length) add("admin", "sig:" + sig.length, null, sig.length + " signature request(s)", "", null, { tab:"requests" });
+    infoReqs.forEach(p => add("admin", "prof:" + p.id + ":" + Date.parse(p.info_req_at), null, "Profile change request", upId(p.login_id), p.info_req_at, { tab:"requests" }));
     ((tr && tr.data) || []).forEach(t => add("admin", "tr:" + t.id, null, "New trade request: " + t.name, "", t.requested_at, { tab:"trades" }));
     prj.filter(p => p.loc_pending).forEach(p => add("admin", "loc:" + p.id, p.id, "Location waiting for approval", "", p.loc_pending.at, { tab:"projects" }));
   }
@@ -11872,9 +11887,9 @@ const NC_NAMES = { projects:"Projects", accounts:"Accounts", trades:"Trades", al
 let ncTitle = "";
 /* every 20 seconds and when the app comes back to the screen: something new (a signature, a sign-up, a bill) is drawn at once, not only after the next page */
 let ncSig = "";
-const ncState = () => me.id + "|" + ncList.filter(n => !n.done_at).map(n => n.key).sort().join() + "|" + (isStaff() ? sigReqs.map(p => p.id + p.sign_req_at).join() : "");
+const ncState = () => me.id + "|" + ncList.filter(n => !n.done_at).map(n => n.key).sort().join() + "|" + (isStaff() ? sigReqs.map(p => p.id + p.sign_req_at).join() + infoReqs.map(p => p.id + p.info_req_at).join() : "");
 async function ncTick(){
-  await refreshNc(); if(!me || ncSig === ncState()) return;
+  await meFresh().catch(() => {}); await refreshNc(); if(!me || ncSig === ncState()) return;
   if(isStaff() && adminMode()){ const one = vis("rqDetail"); await admLoad(); if(!me) return; if(one && vis("rqDetail")) reqBanner(true); }
   ncSig = ncState(); paintCol();
 }
@@ -11918,6 +11933,119 @@ function paintRoleCol(){
   if($("ncMore")) $("ncMore").onclick = () => { ncAll = true; paintCol(); };
   xWire(c, list); c.querySelectorAll("[data-nt]").forEach(b => b.onclick = () => { ncTab = b.dataset.nt; paintCol(); });
 }
+
+/* ================= own details: a change waits for the Administrator (24-12-2026) =================
+   The person sends info_pending; the server (db/i1_info_requests.sql) lets staff approve exactly that, or change any detail directly.
+   Bills keep the name and designation they were signed with: a signature is a copy (mySig). */
+const DET = [["full_name","Full Name"],["department","Department"],["designation","Designation"],["firm_name","Firm Name"],["trade_type","Trade"]].concat(PF_FIELDS.map(([k, l]) => [k, l]));
+const detName = k => (DET.find(x => x[0] === k) || [k, k])[1], detShow = (k, v) => String(v || "") ? (k === "dob" ? dmy(v) : String(v)) : "None";
+const infoWait = p => !!(p && p.info_status === "pending" && p.info_pending);
+const infoRows = p => Object.entries(p.info_pending || {}).filter(([k, v]) => String(v || "") !== String(p[k] || ""));
+const NO_INFO = e => /info_(pending|status|note|req_at)/.test(e.message) && /column|schema/i.test(e.message) ? "Changing details is not switched on at the server yet." : e.message;
+let infoReqs = [];
+/* the Administrator answers everybody; a Moderator not himself, an Administrator or another Moderator */
+const infoMine = p => infoWait(p) && !isOff(p) && p.id !== me.id && (isSuper() || !isStaffP(p));
+const infoTable = p => '<div class="dtc">' + infoRows(p).map(([k, v]) => '<div><span>' + esc(detName(k)) + '</span><s>' + esc(detShow(k, p[k])) + '</s><b>' + esc(detShow(k, v)) + '</b></div>').join("") + '</div>';
+
+/* department and designation boxes that follow each other */
+function desgOpts(dept, cur){ const l = DESIGNATIONS[dept] || []; return (l.includes(cur) ? "" : '<option value="">Select Designation</option>') + l.map(d => '<option value="' + esc(d) + '"' + (d === cur ? " selected" : "") + '>' + esc(d) + '</option>').join(""); }
+function desgLink(dp, dg, cur){ const f = () => { dg.innerHTML = desgOpts(dp.value, dg.value || cur); }; dg.innerHTML = desgOpts(dp.value, cur); dp.onchange = f; }
+
+/* ---------- Edit profile: the first part ---------- */
+function detForm(p){
+  const con = String(p.login_id).startsWith("c-"), v = k => infoWait(p) && k in p.info_pending ? p.info_pending[k] : p[k] || "", ro = (l, t) => '<label class="pfl">' + l + '<input value="' + esc(t || "-") + '" disabled></label>';
+  return '<div class="pfgrid"><label class="pfl">' + (con ? "Contractor Name" : "Full Name") + '<input id="pf_full_name" value="' + esc(v("full_name")) + '" autocomplete="off"></label>' + ro("User ID", upId(p.login_id)) +
+    (con ? ro("Firm Name", p.firm_name) + ro("Trade", p.trade_type)
+      : '<label class="pfl">Department<select id="pf_department">' + (DESIGNATIONS[v("department")] ? "" : '<option value="">Select Department</option>') + Object.keys(DESIGNATIONS).map(d => '<option' + (d === v("department") ? " selected" : "") + '>' + esc(d) + '</option>').join("") + '</select></label><label class="pfl">Designation<select id="pf_designation"></select></label>') + '</div>';
+}
+function detState(p){
+  if(infoWait(p)) return '<div class="dtw"><b>' + ico("clock", 18) + 'Waiting for approval</b>' + infoTable(p) + '<button type="button" class="pnbtn" id="dtBack">Take back</button></div>';
+  if(p.info_status === "rejected") return '<div class="dtw bad"><b>' + ico("x", 18) + 'Your last change was rejected</b><p>' + esc(p.info_note || "No reason written.") + '</p></div>';
+  return "";
+}
+function detWire(){
+  const p = me, w = k => infoWait(p) && k in p.info_pending ? p.info_pending[k] : p[k] || "";
+  if($("pf_department")) desgLink($("pf_department"), $("pf_designation"), w("designation"));
+  if($("dtBack")) $("dtBack").onclick = async () => { const e = await infoClear(); if(e) return void ($("pfMsg").textContent = "Could not take it back: " + e); toast("Request taken back"); openEditProfile(); };
+}
+async function infoClear(){ const u = { info_pending:null, info_status:null, info_note:"" }, r = await sb.from("profiles").update(u).eq("id", me.id); if(r.error) return NO_INFO(r.error); Object.assign(me, u); return ""; }
+/* v = every box of the form. Returns { e } = a message, or { t } = what happened */
+async function detSave(v){
+  const con = String(me.login_id).startsWith("c-"), ch = {};
+  if("full_name" in v && v.full_name.length < 2) return { e:"Please enter the name." };
+  if(!con && (v.department || me.department || v.designation) && !(DESIGNATIONS[v.department] || []).includes(v.designation)) return { e:"Please select Department and Designation." };
+  Object.keys(v).forEach(k => { if(String(v[k] || "") !== String(me[k] || "")) ch[k] = v[k]; });
+  const n = Object.keys(ch).length;
+  if(isSuper()){ if(!n) return { t:"" }; const r = await sb.from("profiles").update(ch).eq("id", me.id); if(r.error) return { e:"Could not save: " + r.error.message }; logAct("Changed own details " + upId(me.login_id) + ": " + detLog(me, ch)); Object.assign(me, ch); return { t:"Profile saved" }; }
+  if(!n){ if(!infoWait(me)) return { t:"" }; const e = await infoClear(); return e ? { e:"Could not save: " + e } : { t:"Request taken back" }; }
+  if(infoWait(me) && JSON.stringify(Object.entries(ch).sort()) === JSON.stringify(Object.entries(me.info_pending).sort())) return { t:"Already waiting for approval" };
+  if(!("info_status" in me) && !DEMO){   /* db/i1_info_requests.sql is not run yet: the personal details are saved as before, name and designation cannot be sent */
+    if(["full_name", "department", "designation"].some(k => k in ch)) return { e:"Changing the name or designation is not switched on at the server yet." };
+    const r = await sb.from("profiles").update(ch).eq("id", me.id); if(r.error) return { e:"Could not save: " + r.error.message }; Object.assign(me, ch); return { t:"Profile saved" };
+  }
+  const u = { info_pending:ch, info_status:"pending", info_req_at:new Date().toISOString(), info_note:"" }, r = await sb.from("profiles").update(u).eq("id", me.id);
+  if(r.error) return { e:"Could not send: " + NO_INFO(r.error) };
+  Object.assign(me, u); return { t:"Sent to the Administrator for approval" };
+}
+const detLog = (p, ch) => Object.keys(ch).map(k => detName(k) + " " + detShow(k, p[k]) + " \u2192 " + detShow(k, ch[k])).join(", ");
+/* an approval or an Administrator's change reaches the open app, so the next signature has the new name and designation */
+async function meFresh(){
+  const id = me && me.id; if(!id) return;
+  const { data, error } = await sb.from("profiles").select(DEMO || meFresh.old ? "*" : DET.map(x => x[0]).concat("info_pending", "info_status", "info_note").join(",")).eq("id", id).single();
+  if(error){ if(/info_/.test(error.message)) meFresh.old = true; return; }
+  if(!data || !me || me.id !== id) return;
+  const k = DET.map(x => x[0]), ch = k.some(x => String(data[x] || "") !== String(me[x] || ""));
+  k.concat("info_pending", "info_status", "info_note").forEach(x => { if(x in data) me[x] = data[x]; });
+  if(ch) paintMe();
+}
+
+/* ---------- Admin: requests ---------- */
+const infoCard = p => '<div class="sgreq"><div class="sgh"><div class="av">' + avIn(p) + '</div><div class="ri"><b>' + esc(p.full_name) + xPill("Profile change") + (isStaffP(p) ? xPill(ROLES[p.role], "amb") : "") + '</b><span>' + esc(upId(p.login_id)) + ' \u00B7 ' + esc(p.designation || p.firm_name || "") + '</span><span>Sent ' + esc(fmtDT(p.info_req_at)) + ' \u00B7 waiting ' + waited(p.info_req_at) + '</span></div></div>' + infoTable(p) +
+  '<div class="xacts r"><button class="xbt rl" type="button" data-dtno="' + esc(p.id) + '">Reject</button><button class="xbt dark" type="button" data-dtok="' + esc(p.id) + '">Approve change</button></div></div>';
+async function decideInfo(uid, yes){
+  const p = infoReqs.find(x => x.id === uid); if(!p) return;
+  const id = upId(p.login_id), ask = p.info_pending, txt = detLog(p, Object.fromEntries(infoRows(p))); let u;
+  if(yes){
+    const rl = rolesOf(p), mv = infoRows(p).some(([k]) => k === "department" || k === "designation");
+    if(!(await uiConfirm("Approve this change for " + p.full_name + " (" + id + ")?\n\n" + (txt || "Nothing differs any more.") + (mv && rl.length ? "\n\nRoles and projects stay as they are (" + rl.length + " role" + (rl.length > 1 ? "s" : "") + "). Change them on the account page if the job is different." : ""), "Approve"))) return;
+    u = Object.assign({}, ask, { info_pending:null, info_status:"approved", info_note:"" });
+  } else {
+    const v = await uiForm("Reject the change of " + p.full_name, [{ k:"r", label:"Reason (the person sees it)" }], "Reject"); if(!v) return;
+    if(!v.r) return uiAlert("Please write the reason.");
+    u = { info_pending:null, info_status:"rejected", info_note:v.r.slice(0, 300) };
+  }
+  const r = await sb.from("profiles").update(u).eq("id", uid);
+  if(r.error){ await admLoad(true); renderReqList(); return uiAlert("Could not save: " + r.error.message); }
+  logAct((yes ? "Approved" : "Rejected") + " the profile change of " + id + (txt ? ": " + txt : ""));
+  await notifyUser(uid, yes ? "Your profile change was approved." : "Your profile change was rejected: " + u.info_note);
+  toast(yes ? "Profile change approved" : "Profile change rejected");
+  await loadAccData(); await loadRequests(); renderReqList();
+}
+
+/* ---------- Admin: change any detail of any account directly ---------- */
+async function editDetails(p){
+  const emp = isEmp(p), sel = (l, a) => (l.includes(a) ? [] : [["", "Select"]]).concat(l.map(d => [d, d]));
+  const f = [{ k:"full_name", label:emp ? "Full Name" : "Contractor Name", value:p.full_name }].concat(emp ? [{ k:"department", label:"Department", type:"select", value:p.department, options:sel(Object.keys(DESIGNATIONS), p.department) }, { k:"designation", label:"Designation", type:"select", value:p.designation, options:[] }]
+    : [{ k:"firm_name", label:"Firm Name", value:p.firm_name }, { k:"trade_type", label:"Trade", type:"select", value:p.trade_type, options:sel(TRADES, p.trade_type) }])
+    .concat(PF_FIELDS.map(([k, l]) => ({ k, label:k === "dob" ? l + " (dd-mm-yyyy)" : l, value:k === "dob" ? dmy(p[k] || "") : p[k], type:k === "about" ? "area" : "text" })));
+  const q = uiForm("Edit " + upId(p.login_id), f), w = [...document.querySelectorAll(".fdlg")].pop(); w.querySelector(".fbox").classList.add("dted");
+  if(emp) desgLink(w.querySelector("#ff_department"), w.querySelector("#ff_designation"), p.designation);
+  const bx = k => { const e = w.querySelector("#ff_" + k); return e ? e.value.trim() : ""; }, er = document.createElement("div"); er.className = "pfmsg"; er.setAttribute("role", "alert"); w.querySelector(".mbtns").before(er);
+  w.addEventListener("submit", e => {   /* a mistake keeps the form open */
+    const t = bx("full_name").length < 2 ? "Please enter the name." : emp && !(DESIGNATIONS[bx("department")] || []).includes(bx("designation")) ? "Please select Department and Designation."
+      : bx("dob") && !parseDMY(bx("dob"), 1920) ? "Write the date of birth as dd-mm-yyyy, for example 15-08-1995." : bx("email") && !MAIL_OK.test(bx("email")) ? "Check the email address." : "";
+    if(t){ e.preventDefault(); e.stopPropagation(); er.textContent = t; }
+  }, true);
+  const v = await q; if(!v) return;
+  v.dob = v.dob ? parseDMY(v.dob, 1920) : "";
+  const ch = {}; Object.keys(v).forEach(k => { if(String(v[k] || "") !== String(p[k] || "")) ch[k] = v[k]; });
+  if(!Object.keys(ch).length) return toast("Nothing changed");
+  const r = await sb.from("profiles").update(ch).eq("id", p.id); if(r.error) return uiAlert("Could not save: " + r.error.message);
+  logAct("Edited details of " + upId(p.login_id) + ": " + detLog(p, ch));
+  if(p.id === me.id){ Object.assign(me, ch); paintMe(); } else await notifyUser(p.id, "Your account details were changed by the " + ROLES[me.role] + ": " + Object.keys(ch).map(detName).join(", ") + ".");
+  toast("Details saved"); await loadAccData(); openAccount(p.id, true);
+}
+const canEditP = p => isStaff() && (isSuper() || !isStaffP(p));
 
 /* ================= Admin: data, notifications, Home, Projects ================= */
 let woLite = [], woAt = 0, prbs = [], actsL = [];
@@ -11969,6 +12097,7 @@ function admNeeds(){
   const uid = l => (people.find(p => p.login_id === l) || {}).id || null;
   reqs.filter(r => !expired(r)).forEach(r => { const w = reqWarns(r), rs = r.kind === "reset"; add("ap", rs ? "key" : isConId(r.login_id) ? "users" : "user", rs ? "Password reset: " + upId(r.login_id) : "Sign-up: " + upId(r.login_id), (rs ? (isStaffP(people.find(p => p.login_id === r.login_id)) ? "Admin/Moderator \u00B7 " : "") + ((people.find(p => p.login_id === r.login_id) || {}).full_name || "Unknown") : w.length ? w[0] : r.full_name) + " \u00B7 " + ago(r.requested_at), "Review", ["accounts"], () => { openReqKind("all"); openReq(r.id); }, { uid:uid(r.login_id), tr:r.trade_type || null, at:r.requested_at }); });
   sigReqs.forEach(p => add("ap", "sign", "New signature", upId(p.login_id) + " \u00B7 " + ago(p.sign_req_at), "Review", ["accounts"], () => openReqKind("sign"), { uid:p.id, at:p.sign_req_at }));
+  infoReqs.forEach(p => add("ap", "edit", "Profile change: " + upId(p.login_id), infoRows(p).map(([k]) => detName(k)).join(", ") + " \u00B7 " + ago(p.info_req_at), "Review", ["accounts"], () => openReqKind("info"), { uid:p.id, at:p.info_req_at }));
   tradeRows.filter(t => t.status === "pending").forEach(t => { const c = tradeClash(t.name, t.id).near; add("ap", "trade", "New trade: " + t.name, (c ? "Similar to " + c.name : t.requested_name || "") + (t.requested_at ? " \u00B7 " + ago(t.requested_at) : ""), "Review", ["trades"], () => openTrades("req"), { tr:c ? c.name : t.name, at:t.requested_at }); });
   allProjects.filter(p => p.loc_pending).forEach(p => add("ap", "zone", "Project location", p.name + " \u00B7 " + ago(p.loc_pending.at), "Review", ["projects"], () => goTeam(p.id), { pids:[String(p.id)], at:p.loc_pending.at }));
   /* the person's own work in another role, and a transfer that waits for his answer */
@@ -12133,8 +12262,8 @@ function accPick(k){
   show($("accBrowse"), true); show($("accDetail"), false); renderAccNav(); renderAccFeed();
 }
 function paintAccBanner(){
-  const e = people.filter(p => isEmp(p) && !isOff(p)).length, c = people.filter(p => !isEmp(p) && !isOff(p)).length, rq = reqs.filter(r => !expired(r)).length + sigReqs.length, nr = noRoleList().filter(p => !isOff(p)), end = accEnding(), ex = end.filter(p => liveM().some(m => m.user_id === p.id && m.role === "con" && accessState(m)[0] === "exp")).length, gap = gapList();
-  const old = [...reqs.map(r => r.requested_at), ...sigReqs.map(p => p.sign_req_at)].filter(Boolean).sort()[0];
+  const e = people.filter(p => isEmp(p) && !isOff(p)).length, c = people.filter(p => !isEmp(p) && !isOff(p)).length, rq = reqs.filter(r => !expired(r)).length + sigReqs.length + infoReqs.length, nr = noRoleList().filter(p => !isOff(p)), end = accEnding(), ex = end.filter(p => liveM().some(m => m.user_id === p.id && m.role === "con" && accessState(m)[0] === "exp")).length, gap = gapList();
+  const old = [...reqs.map(r => r.requested_at), ...sigReqs.map(p => p.sign_req_at), ...infoReqs.map(p => p.info_req_at)].filter(Boolean).sort()[0];
   const on = accQuick === "end" ? "end" : accMode === "role" && accRole === "__none" ? "norole" : accMode === "role" && accRole === "__gap" ? "gap" : null;
   $("bnAcc").innerHTML = xBanner({ t:"Accounts", s:e + " staff \u00B7 " + c + (c === 1 ? " contractor" : " contractors") + (DEMO ? " \u00B7 sample data" : ""), stats:xStats([{ k:"req", i:"check", l:"Requests", n:rq, s:rq && old ? "Oldest: " + waited(old) : "None waiting" }, { k:"norole", i:"user", l:"No role yet", n:nr.length, s:nr.length ? "Staff and contractors" : "None", t:"blu" },
     { k:"end", i:"clock", l:"Access ending", n:end.length, s:ex ? ex + " expired" : end.length ? "Soon" : "None", t:"amb" }, { k:"gap", i:"stop", l:"Role missing", n:gap.length, s:gap.length === 1 ? gap[0].pr.name : gap.length ? "Projects" : "None", t:"red" }], on) });
@@ -12174,6 +12303,11 @@ async function accPage(p){
   if(pf){ pf.className = "xbt dark"; pf.innerHTML = ico("user", 18) + "<span>View profile</span>"; $("accActs").append(pf); }
   if(mo){ mo.className = "xbt sq"; mo.innerHTML = ico("more", 18); $("accActs").append(mo); }
   if(p.phone) $("accInfo").insertAdjacentHTML("beforeend", '<div class="log" style="display:flex;justify-content:space-between"><span class="muted">Phone</span><b>' + esc(p.phone) + '</b></div>');
+  if(infoMine(p)) $("accInfo").insertAdjacentHTML("beforeend", '<div class="dtw"><b>' + ico("clock", 18) + 'Profile change waiting</b>' + infoTable(p) + xBtn("Review", "dark", "check", 'id="accInf"') + '</div>');
+  if($("accInf")) $("accInf").onclick = () => openReqKind("info");
+  if(canEditP(p)){ $("accInfo").insertAdjacentHTML("beforeend", '<div class="xacts">' + xBtn("Edit details", "dark", "edit", 'id="accEd"') + '</div>'); $("accEd").onclick = () => editDetails(p); }
+  const off = accOffItems(p);
+  if(off.length){ $("accInfo").insertAdjacentHTML("beforeend", '<div class="xacts" id="accOff">' + off.map((x, i) => xBtn(x.label, "", "", 'data-of="' + i + '"')).join("") + '</div>'); $("accOff").querySelectorAll("[data-of]").forEach(b => b.onclick = () => off[+b.dataset.of].run()); }
   const d = dlgs.filter(x => (x.owner === p.id || x.reliever === p.id) && DL_LIVE.includes(x.status) && x.to_date >= todayStr());
   show($("accXferC"), emp); $("accXfer").innerHTML = d.map(x => '<div class="xdl">' + xRow("swap", x.owner === p.id ? "To " + pNm(x.reliever) + " (" + idOf(x.reliever) + ")" : "Acting for " + pNm(x.owner) + " (" + idOf(x.owner) + ")", dlRole(x) + " \u00B7 " + fmtDate(x.from_date) + " to " + fmtDate(x.to_date), dlActive(x) ? xPill(daysTo(x.to_date) + 1 + " days left", "amb") : xPill(DL_TXT[x.status])) + xBtn("End now", "rl", "", 'data-end="' + x.id + '"') + '</div>').join("") || '<p class="xno">No transfer is running.</p>';
   $("accXfer").insertAdjacentHTML("beforeend", '<div class="xacts">' + (rolesOf(p).length && !isOff(p) ? xBtn("Transfer duty", "", "swap", 'data-tf') : "") + xBtn("Transfer history", "", "clock", 'data-th') + '</div>');
@@ -12185,6 +12319,23 @@ async function accPage(p){
   $("accLog").innerHTML = '<p class="xno">Loading\u2026</p>'; paintCol();
   const l = (await loadActs()).filter(a => a.text.includes(p.full_name) || a.text.includes(upId(p.login_id))).slice(0, 6); if(curAcc !== p && curAcc.id !== p.id) return;
   $("accLog").innerHTML = l.map(actLine).join("") || '<p class="xno">No change recorded yet.</p>';
+}
+/* Deactivate / Activate (Admin, Moderator) and Delete (Admin only): never the own account, never an Admin or Moderator account */
+function accOffItems(p){
+  if(!isStaff() || p.id === me.id || isStaffP(p)) return [];
+  return [isOff(p) ? { label:"Activate account", run:() => setActive(p, true) } : { label:"Deactivate account", danger:true, run:() => setActive(p, false) }].concat(isSuper() ? { label:"Delete account", danger:true, run:() => delAccount(p) } : []);
+}
+/* only an account without work history can be deleted; the server decides (db/a1_delete_account.sql) */
+async function delAccount(p){
+  const id = upId(p.login_id), ask = async only => { try{ return (await sb.rpc("delete_account", { target:p.id, check_only:only })).error; }catch(e){ return { message:"Connection problem. Please try again." }; } };
+  if(rolesOf(p).length) return uiAlert("Remove or reassign this person's " + rolesOf(p).length + " role(s) first.");
+  let e = await ask(true);
+  if(e && /history/.test(e.message)){ if(isOff(p)) return uiAlert(e.message + " It stays deactivated."); return (await uiConfirm(e.message + "\n\nDeactivate it instead? They cannot sign in, and all history is kept.", "Deactivate")) ? setActive(p, false, true) : undefined; }
+  if(e) return uiAlert(e.code === "PGRST202" ? "Deleting accounts is not switched on at the server yet." : "Could not delete: " + e.message);
+  const v = await uiForm("Delete " + p.full_name + " (" + id + ") forever?", [{ k:"id", label:"This can't be undone. Type " + id + " to delete" }], "Delete"); if(!v) return;
+  if(v.id.toUpperCase() !== id) return uiAlert("The User ID does not match. Nothing was deleted.");
+  e = await ask(false); if(e) return uiAlert("Could not delete: " + e.message);
+  await loadAccData(); show($("accDetail"), false); show($("accBrowse"), true); await admRefresh(); toast(id + " deleted");
 }
 /* all roles of one person go to another ID in one step; past bills and signatures stay with the first person */
 async function moveRoles(p){
@@ -12216,17 +12367,17 @@ async function newAccount(con){
 }
 
 /* ---------- requests: all kinds on one page ---------- */
-const RQ_T = { all:"All", signup:"New account", reset:"Password reset", sign:"Signature", done:"Done" };
+const RQ_T = { all:"All", signup:"New account", reset:"Password reset", sign:"Signature", info:"Profile change", done:"Done" };
 function reqSetup(){
-  $("reqNav").innerHTML = Object.entries(RQ_T).map(([k, t]) => '<button class="subbtn" data-kind="' + k + '" type="button"><span>' + t + '</span><i class="dot hide" id="' + ({ signup:"dotNew", reset:"dotRst", sign:"dotSig", all:"dotAll", done:"dotDone" })[k] + '"></i></button>').join("");
+  $("reqNav").innerHTML = Object.entries(RQ_T).map(([k, t]) => '<button class="subbtn" data-kind="' + k + '" type="button"><span>' + t + '</span><i class="dot hide" id="' + ({ signup:"dotNew", reset:"dotRst", sign:"dotSig", info:"dotInf", all:"dotAll", done:"dotDone" })[k] + '"></i></button>').join("");
   $("reqNav").querySelectorAll(".subbtn").forEach(b => b.onclick = () => openReqKind(b.dataset.kind));
   const ok = openReqKind; openReqKind = function(kind){ ncPage = "accounts"; ncWhat = null; ncTitle = "Requests"; ncTab = "page"; ncAll = false; if(!vis("adminView")) goView("home"); ok(kind); document.querySelectorAll("#adminTabs .tab").forEach(b => b.classList.toggle("on", b.dataset.tab === "accounts")); paintSide(); pageChanged(); admLoad().then(() => { if(paneOn("requests") && vis("rqList")) renderReqList(); }); };
-  const lr = loadRequests; loadRequests = async function(){ await lr(); const n = reqs.length + sigReqs.length; $("dotAll").textContent = n; show($("dotAll"), n > 0); };
+  const lr = loadRequests; loadRequests = async function(){ await lr(); const n = reqs.length + sigReqs.length + infoReqs.length; $("dotAll").textContent = n; show($("dotAll"), n > 0); };
   const oq = openReq; openReq = function(id){ oq(id); reqBanner(true); };
   const rs = renderSignupReq; renderSignupReq = function(){ rs(); reqChecks(); };
 }
 function reqBanner(one){
-  const n = reqs.filter(r => !expired(r)).length + sigReqs.length, old = [...reqs.map(r => r.requested_at), ...sigReqs.map(p => p.sign_req_at)].filter(Boolean).sort()[0];
+  const n = reqs.filter(r => !expired(r)).length + sigReqs.length + infoReqs.length, old = [...reqs.map(r => r.requested_at), ...sigReqs.map(p => p.sign_req_at), ...infoReqs.map(p => p.info_req_at)].filter(Boolean).sort()[0];
   $("bnReq").innerHTML = one && curReq ? xBanner({ back:["Requests", 'id="rqBk2"'], here:upId(curReq.login_id), t:curReq.kind === "reset" ? "Password reset" : curReq.full_name || upId(curReq.login_id), s:upId(curReq.login_id) + " \u00B7 requested " + fmtDT(curReq.requested_at) + " \u00B7 waiting " + waited(curReq.requested_at) })
     : xBanner({ back:["Accounts", 'id="rqBk2"'], here:"Requests", t:"Account requests", s:n + " waiting" + (n && old ? " \u00B7 oldest " + waited(old) : "") });
   $("rqBk2").onclick = () => one ? $("rqBack").click() : openAccounts();
@@ -12240,11 +12391,11 @@ const signCard = p => '<div class="sgreq"><div class="sgh"><div class="av">' + a
 function renderReqList(){
   const k = reqKind || "all"; reqBanner(false); document.querySelectorAll("#reqNav .subbtn").forEach(b => b.classList.toggle("on", b.dataset.kind === k));
   if(k === "done") return showDoneReqs();
-  const list = reqs.filter(r => !expired(r) && (k === "all" || r.kind === k)).map(r => ({ at:r.requested_at, r })).concat(k === "all" || k === "sign" ? sigReqs.map(p => ({ at:p.sign_req_at, p })) : []).sort((a, b) => String(a.at).localeCompare(String(b.at)));
+  const list = reqs.filter(r => !expired(r) && (k === "all" || r.kind === k)).map(r => ({ at:r.requested_at, r })).concat(k === "all" || k === "sign" ? sigReqs.map(p => ({ at:p.sign_req_at, p })) : [], k === "all" || k === "info" ? infoReqs.map(q => ({ at:q.info_req_at, q })) : []).sort((a, b) => String(a.at).localeCompare(String(b.at)));
   const clean = k === "all" || k === "signup" ? reqs.filter(r => r.kind === "signup" && !reqWarns(r).length) : [];
   $("rqListTitle").innerHTML = 'Waiting <i>' + list.length + (list.length > 1 ? " \u00B7 oldest first" : "") + '</i>'; $("rqListNote").textContent = "";
-  $("resets").innerHTML = (clean.length > 1 ? '<div class="xacts r">' + xBtn("Approve all without warnings (" + clean.length + ")", "", "check", 'id="rqBulk"') + '</div>' : '') + (list.map(({ r, p }) => {
-    if(p) return signCard(p);
+  $("resets").innerHTML = (clean.length > 1 ? '<div class="xacts r">' + xBtn("Approve all without warnings (" + clean.length + ")", "", "check", 'id="rqBulk"') + '</div>' : '') + (list.map(({ r, p, q }) => {
+    if(p) return signCard(p); if(q) return infoCard(q);
     const nu = r.kind === "signup", u = nu ? null : people.find(x => x.login_id === r.login_id), con = isConId(r.login_id), nm = nu ? r.full_name : u ? u.full_name : "Unknown";
     const sub = nu ? (con ? [r.firm_name, r.trade_type] : [r.designation, r.department]) : u ? [u.designation || u.firm_name || ""] : [];
     return '<button class="rqcard" type="button" data-id="' + r.id + '"><div class="av">' + (u ? avIn(u) : esc(initialsOf(nm))) + '</div><div class="ri"><b>' + esc(nm) + (nu ? xPill(con ? "New contractor" : "New employee", "blu") : xPill("Password reset")) + '</b><span>' + esc([upId(r.login_id), ...sub].filter(Boolean).join(" \u00B7 ")) +
@@ -12255,6 +12406,7 @@ function renderReqList(){
   $("rqDoneBtn").onclick = () => openReqKind("done");
   $("resets").querySelectorAll(".rqcard").forEach(c => c.onclick = () => openReq(Number(c.dataset.id)));
   $("resets").querySelectorAll("[data-sgok]").forEach(b => b.onclick = () => decideSign(b.dataset.sgok, true)); $("resets").querySelectorAll("[data-sgno]").forEach(b => b.onclick = () => decideSign(b.dataset.sgno, false));
+  $("resets").querySelectorAll("[data-dtok]").forEach(b => b.onclick = () => decideInfo(b.dataset.dtok, true)); $("resets").querySelectorAll("[data-dtno]").forEach(b => b.onclick = () => decideInfo(b.dataset.dtno, false));
   paintCol();
 };
 function renderSignReqs(){ renderReqList(); }
