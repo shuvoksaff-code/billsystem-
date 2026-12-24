@@ -2288,6 +2288,40 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
 /* beside the menu the Summary Book has less room: the "Add this due" button stands above its label, as on a phone */
 @media (min-width:700px) and (max-width:1499px){table.sumt td.lb button.dueadd{display:block;margin:2px 0 3px auto}}
 
+/* Sectional In-Charge: Overview */
+#appView .tab[data-rt=ov]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h16M7 20v-7M12 20V6M17 20v-10'/%3E%3C/svg%3E")}
+.ovmh{flex-wrap:wrap}.ovmn{display:flex;align-items:center;gap:12px;font-size:14px}.ovmn b{min-width:118px;text-align:center}.ovmn .xbt:disabled{opacity:.4;cursor:default}
+.ovtb{width:100%;border-collapse:collapse;table-layout:fixed;color:#25272B}.ovtb th,.ovtb td{padding:0 6px;text-align:right;border-top:1px solid #EDEEF1}.ovtb th:first-child{width:43%;padding-left:0;text-align:left;font-size:14px;font-weight:600;line-height:1.25}.ovtb :is(th,td):last-child{padding-right:0}
+.ovtb thead th,.ovtb thead th:first-child{border:0;font-size:12px;font-weight:600;color:#5A5E65;padding-top:4px;padding-bottom:8px}.ovtb tfoot :is(th,td){border-top:2px solid #3F4246}.ovtb tfoot th:first-child{font-weight:700}
+.ovn{min-width:44px;min-height:44px;padding:0;border:0;background:none;font:600 16px/1 var(--font);color:#25272B;text-align:right;cursor:pointer;text-decoration:underline;text-decoration-color:#C3C8CF;text-underline-offset:5px}.ovn:hover{text-decoration-color:#25272B}.ovtb tfoot .ovn{font-size:18px;font-weight:700}
+.ovg .xcd{margin:0}.ovg .xtx>b{display:block}.ovd{font-style:normal;white-space:nowrap}.ovg .xrb:not(:last-child) .xrw{border-bottom:1px solid #EDEEF1}#ovNc:empty,#ovNc:has(>#ncol.hide){display:none}#ovNc #ncol{margin:0}
+.ovb{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 0;border:0;border-bottom:1px solid #EDEEF1;background:none;font:inherit;color:#25272B;text-align:left;cursor:pointer}.ovb:last-child{border-bottom:0}.ovb>span{width:148px;font-size:13px;font-weight:600}.ovb:hover>span{text-decoration:underline}.ovb>i{flex:1;height:10px;border-radius:5px;background:#F1F2F4;overflow:hidden}.ovb i i{display:block;height:10px;border-radius:5px;background:#A9B0B9}.ovb.own i i{background:#3F4246}.ovb>b{min-width:24px;text-align:right;font-size:16px}
+.ovr{display:flex;align-items:center;gap:10px;border-bottom:1px solid #EDEEF1}.ovr:last-child{border-bottom:0}.ovr .xrb{flex:1;min-width:0}.ovr .xrw{border-bottom:0}
+@media (max-width:899px){.ovg>.xst2{display:contents}.ov1{order:1}.ov2{order:2}.ov3{order:3}.ov4{order:4}.ov5{order:5}}
+@media (max-width:699px){.ovmn{width:100%;justify-content:space-between}.ovb>span{width:128px}}
+
+/* Bill Preparer: Overview, All Bills, Pending Dues, item balance, trade page */
+#appView .tab[data-rt=all]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6'/%3E%3C/svg%3E")}
+#appView .tab[data-rt=due]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'/%3E%3C/svg%3E")}
+.bpnc:empty,.bpnc:has(>#ncol.hide){display:none}.bpnc #ncol{margin:0}.bpq{font-size:14px;font-weight:700;white-space:nowrap;color:#25272B}
+.bpdr{padding:4px 0 12px;border-bottom:1px solid #EDEEF1}.bpdr:last-child{border-bottom:0;padding-bottom:0}.bpdh{display:flex;align-items:center;gap:10px}.bpdh .xrb{flex:1;min-width:0}#uPrep .bpdh .xrw{border-bottom:0}
+.bpck{display:flex;flex-wrap:wrap;gap:6px}.bpck span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;background:#FBF0DC;color:#7A5200;font-size:12px;font-weight:600;line-height:1.3}.bpck .ok{background:#E4F0EC;color:#1F5F50}
+.bpwhy{margin:0 0 8px;padding:8px 12px;border-radius:11px;background:#FDECEC;color:#B3141B;font-size:13px;line-height:1.45;overflow-wrap:anywhere}.bpwhy.amb{margin:8px 0 0;background:#FBF0DC;color:#7A5200}
+.bpdc{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:0 0 12px;border-bottom:1px solid #EDEEF1}.bpdc .bpck{flex:1}
+.bpfx{margin:0 0 6px;padding:2px 0 10px 51px;border-bottom:1px solid #EDEEF1}.bpfx p{margin:4px 0;font-size:13px;line-height:1.45}.bpfx b{font-weight:600}.bpfx span{display:block;color:#5A5E65}.bpfx s{color:#B3141B}
+#appView .bptb select{height:44px;max-width:230px;border:1px solid #DDE0E4;border-radius:11px;padding:0 10px;background:#fff;color:#25272B;font:600 13px/1.2 var(--font)}.bpsg{flex:none}.bpsg button{padding:0 14px;white-space:nowrap;overflow-wrap:normal}#uPrep .ovr .xrw{border-bottom:0}#uPrep .xcd>.xrb:not(:last-child) .xrw{border-bottom:1px solid #EDEEF1}
+.bpbr{display:inline-block;flex:none;width:64px;height:8px;margin-right:8px;border-radius:5px;background:#E9EBEE;overflow:hidden;vertical-align:middle}.bpbr i{display:block;height:8px;border-radius:5px;background:#3F4246}
+#appView .trbtn .bppg{display:block;margin-top:6px}#appView .trbtn .xpls{margin-top:6px}#appView .trbtn .xpl{font-size:12px}#appView .trbtn .xpl.red{color:#B3141B}#appView .trbtn .xpl.amb{color:#7A5200}#appView .trbtn .xpl.blu{color:#2F5488}#appView .trbtn .xpl.grn{color:#1F5F50}
+.bpwo .xhd{flex-wrap:wrap}.bpwo .xacts{display:flex;flex-wrap:wrap;gap:8px}.bpwo .xfc,.bpfc{padding:8px 0 0}
+.bpiw{overflow-x:auto}.bpit{width:100%;border-collapse:collapse;font-size:13px;color:#25272B;font-variant-numeric:tabular-nums}.bpit th{padding:6px 8px;font-size:12px;font-weight:600;color:#5A5E65;text-align:right;white-space:nowrap}.bpit td{padding:7px 8px;border-top:1px solid #EDEEF1;text-align:right;white-space:nowrap}.bpit :is(th,td):first-child{padding-left:0;text-align:left;white-space:normal}.bpit th:nth-child(2),.bpit td.l{text-align:left}
+.bpit tbody tr{cursor:pointer}.bpit tbody tr:hover{background:#FAFAFB}.bpit .nm button{min-height:30px;padding:0;border:0;background:none;font:600 14px/1.35 var(--font);color:#25272B;text-align:left;cursor:pointer}.bpit .nm small{display:block;font-size:12px;color:#5A5E65}.bpit .red{color:#B3141B;font-weight:600}
+@media (max-width:899px){.ov6{order:6}.ov7{order:7}}
+@media (max-width:699px){
+  .bpdh{flex-wrap:wrap}.bpdh>.xbt{width:100%;margin-bottom:8px}.bpdc{flex-direction:column;align-items:stretch}.bpfx{padding-left:0}#uPrep .ovl .ovr .xrw{flex-wrap:wrap}#uPrep .ovl .ovr .xrw>.xtx{flex:1 1 calc(100% - 60px)}#uPrep .ovl .ovr .xrw>.xpl{margin-left:51px}
+  #appView .bptb select{flex:1 1 38%;max-width:none;min-width:0}.bpsg{flex:1 1 calc(100% - 110px)}.bpsg button{padding:0 6px}.bpwo .xacts{width:100%}.bpwo .xacts .xbt{flex:1 1 40%}
+  .bpit,.bpit tbody{display:block}.bpit thead{display:none}.bpit tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;padding:10px 0;border-top:1px solid #EDEEF1}.bpit tr:first-child{border-top:0}.bpit td,.bpit td.l{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0;border:0;white-space:normal;text-align:right}.bpit td.nm{grid-column:1/-1;display:block;text-align:left}.bpit td[data-l]::before{content:attr(data-l);color:#5A5E65;font-size:12px;font-weight:400}.bpit .bpbr{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -2465,6 +2499,9 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
         <button class="tab" data-tab="notifications" role="tab">Notifications<i class="dot hide" id="notDot"></i></button>
       </nav>
       <nav class="rtabs hide" id="roleTabs">
+        <button class="tab hide" data-rt="ov" id="rtOv" type="button" data-s="Overview">Overview</button>
+        <button class="tab hide" data-rt="all" id="rtAll" type="button" data-s="All Bills">All Bills</button>
+        <button class="tab hide" data-rt="due" id="rtDue" type="button" data-s="Dues">Pending Dues</button>
         <button class="tab" data-rt="projects" type="button">Projects</button>
         <button class="tab hide" data-rt="notif" id="rtNotif" type="button">Notifications<i class="nbadge hide" id="nBadge">0</i></button>
         <button class="tab hide" data-rt="pending" id="rtPend" type="button">Pending Work Orders<i class="nbadge hide" id="pBadge">0</i></button>
@@ -2539,6 +2576,8 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
               <div class="tgrid2" id="uTrGrid"></div>
             </div>
           </section>
+          <section id="uOver" class="hide"></section>
+          <section id="uPrep" class="hide"></section>
           <section id="uPend" class="hide">
             <div class="gpanel">
               <h2 style="margin:0 0 4px" id="pdTitle">Pending Work Orders</h2>
@@ -2631,14 +2670,6 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
             </div>
             <datalist id="floorList"></datalist><datalist id="unitList"></datalist><datalist id="descList"></datalist>
             <div class="savebar"><button class="pbtn gry hide" id="eDraft" type="button">Save Draft</button><button class="pbtn" id="eSave" type="button">Save Estimate</button><button class="pbtn hide" id="eEdit" type="button">Edit or Add Estimate</button><div class="st2" id="eMsg"></div></div>
-          </section>
-          <section id="uBillHome" class="hide">
-            <button class="back" id="ubhBack" type="button">&larr; <span id="ubhBackTxt">Bill Preparer projects</span></button>
-            <div class="pheadbar"><div class="nm"><b id="ubhName"></b><span id="ubhAddr"></span></div></div>
-            <div class="bhgrid">
-              <button class="bhcard" type="button" data-bh="wo"><span class="bi">&#128209;</span><span class="bt"><b>All Work Orders</b><span>View the work order of each trade</span><i id="bhWoN"></i></span><span class="ar">&rsaquo;</span></button>
-              <button class="bhcard" type="button" data-bh="bill"><span class="bi">&#129534;</span><span class="bt"><b>All Bills</b><span>Bills of each trade, and create a new bill</span><i id="bhBillN"></i></span><span class="ar">&rsaquo;</span></button>
-            </div>
           </section>
           <section id="uBills" class="hide">
             <button class="back" id="ubBack" type="button">&larr; Trades</button>
@@ -4410,7 +4441,7 @@ $("accQx").onclick = () => { $("accQ").value = ""; show($("accQx"), false); show
 $("accPfx").addEventListener("change", () => renderAccFeed());
 $("accBack").onclick = () => { show($("accDetail"), false); show($("accBrowse"), true); renderAccFeed(); };
 
-const prjInfo = id => id === ALL_PRJ ? { id:ALL_PRJ, name:"All Projects", code:"ALL", zone:"" } : (allProjects.find(x => String(x.id) === String(id)) || { id, name:id, code:id, zone:"" });
+const prjInfo = id => id === ALL_PRJ ? { id:ALL_PRJ, name:"All Projects", code:"ALL", zone:"" } : (allProjects.find(x => String(x.id) === String(id)) || myProjects.find(x => String(x.id) === String(id)) || { id, name:id, code:id, zone:"" });
 function accSummary(p){
   if(!isEmp(p)) return p.role === "con" ? "Contractor" : "No access";
   const cur = accMembers.filter(m => m.user_id === p.id && !m.removed_at);
@@ -4618,6 +4649,7 @@ async function homeDigest(keys){
 async function openNeed(n){
   const prj = pid => { const p = myProjects.find(x => String(x.id) === String(pid)); if(p){ curZone = p.zone; curStatus = p.status || "running"; } return p; };
   if(n.role === "wo" && n.trade){ const p = prj(n.pid); if(p) await openWsProject(p.id, n.trade); return !!p; }
+  if(n.role === "sic" && uRole === "sic"){ await showHoPending(); return true; }
   if(n.role !== "bill" || !n.bill) return false;
   const { data } = await sb.from("bills").select("*").eq("id", n.bill), b = (data || [])[0], p = b && prj(b.project_id);
   if(!p) return false;
@@ -4626,7 +4658,7 @@ async function openNeed(n){
   return true;
 }
 function showUser(step){
-  ["roles","projects","work","hint","trades","est","pend","rate","inchp","billhome","bills","billwo","billsum","labour"].forEach(s => show($({roles:"uRoles",projects:"uProjects",work:"uWork",hint:"uHint",trades:"uTrades",est:"uEst",pend:"uPend",rate:"uRate",inchp:"uInch",billhome:"uBillHome",bills:"uBills",billwo:"uBillWO",billsum:"uBillSum",labour:"uBillLB"}[s]), step === s));
+  ["roles","projects","work","hint","trades","est","pend","over","prep","rate","inchp","bills","billwo","billsum","labour"].forEach(s => show($({roles:"uRoles",projects:"uProjects",work:"uWork",hint:"uHint",trades:"uTrades",est:"uEst",pend:"uPend",over:"uOver",prep:"uPrep",rate:"uRate",inchp:"uInch",bills:"uBills",billwo:"uBillWO",billsum:"uBillSum",labour:"uBillLB"}[s]), step === s));
   if(step === "roles") show($("roleTabs"), false);
   $("pageTitle").textContent = step === "roles" ? "Home" : (PROJ_ROLE[uRole] || "Home");
   document.querySelector(".body").scrollTop = 0;
@@ -4638,6 +4670,7 @@ function myRoleProjects(){
   return list.slice().sort(byName);
 }
 function openMyRole(k){
+  if(k === "bill") return bpEnter();
   uRole = k; $("uSearch").value = "";
   $("uRoleTitle").textContent = EMP_ROLES.find(r => r[0] === k)[1];
   showUser("projects"); renderMyProjects();
@@ -4675,25 +4708,12 @@ $("uBack").onclick = () => showUser("roles");
 $("uBack").addEventListener("click", () => { show($("roleTabs"), false); });
 $("uBack2").onclick = () => { if(uRole === "bill" && bpMode === "bill" && bpTrade) return openTradeBills(bpTrade); showUser("projects"); };
 
-/* ---------- Bill Preparer: project home (All Work Orders, All Estimate Files, Create a New Bill) ---------- */
+/* ---------- Bill Preparer: a project opens its trades at once (each trade page has its Work Order, item balance and dues) ---------- */
 let bpMode = null, viewOnly = false;
-async function openBillHome(p){
-  wsProject = p; bpMode = null; viewOnly = false;
-  $("ubhName").innerHTML = esc(p.name) + '<small>(' + esc(pcode(p)) + ')</small>';
-  $("ubhAddr").textContent = [addrLine(p), zoneName(p.zone)].filter(Boolean).join(" · ");
-  $("bhWoN").textContent = ""; $("bhBillN").textContent = "";
-  showUser("billhome");
-  const [{ data: wos }, { data: ests }, { data: bls }] = await Promise.all([sb.from("work_orders").select("*").eq("project_id", p.id), sb.from("estimates").select("*").eq("project_id", p.id), sb.from("bills").select("*").eq("project_id", p.id)]);
-  const tot = TRADES.filter(x => x !== "Other").length, nA = (wos || []).filter(approvedWO).length;
-  $("bhWoN").textContent = nA + " of " + tot + " trades approved by the Rate Checker";
-  const sentB = (bls || []).filter(x => x.status !== "draft").length;
-  $("bhBillN").textContent = sentB ? sentB + (sentB === 1 ? " bill sent" : " bills sent") : "No bills yet";
-}
-document.querySelectorAll("#uBillHome [data-bh]").forEach(b => b.onclick = () => openBpTrades(b.dataset.bh));
-$("ubhBack").onclick = () => showUser("projects");
+async function openBillHome(p){ wsProject = p; viewOnly = false; await openBpTrades("bill"); }
 async function openBpTrades(mode){
   bpMode = mode; const p = wsProject;
-  $("uTrBackTxt").textContent = p.name;
+  $("uTrBackTxt").textContent = uRole === "bill" ? "Projects" : p.name;
   $("uTrName").innerHTML = esc(p.name) + '<small>(' + esc(pcode(p)) + ')</small>';
   $("uTrAddr").textContent = [addrLine(p), zoneName(p.zone)].filter(Boolean).join(" · ");
   $("uTrAsk").textContent = mode === "wo" ? "Which trade's work order do you want to see?" : mode === "est" ? "Which trade's estimate do you want to see?" : "Which trade's bills do you want to see?";
@@ -4730,7 +4750,7 @@ async function renderBillTrades(){
     const list = all.filter(b => b.trade === tr).sort((a, b) => (b.ra_no || 0) - (a.ra_no || 0));
     const last = list[0];
     const info = last ? '<span class="bl1">Last: ' + esc(billName(last)) + '</span><span>Submitted ' + esc(dshort(last.submitted_at)) + '</span>' + (last.checked_at ? '<span>Checked ' + esc(dshort(last.checked_at)) + '</span>' : '<span>Not checked yet</span>') : '<span>No bills yet</span>';
-    return '<button class="trbtn' + (last ? ' has' : '') + '" type="button" data-trade="' + esc(tr) + '"><b>' + esc(tr) + '</b>' + woL(tr) + info + '</button>';
+    return '<button class="trbtn' + (last ? ' has' : '') + '" type="button" data-trade="' + esc(tr) + '"><b>' + esc(tr) + '</b>' + woL(tr) + info + (uRole === "bill" ? bpCard(p, tr, data, wos) : "") + '</button>';
   }).join("");
   $("uTrGrid").querySelectorAll(".trbtn").forEach(b => b.onclick = () => openTradeBills(b.dataset.trade));
 }
@@ -5843,7 +5863,8 @@ function enterWorkspace(role){
   show($("rtNotif"), true); show($("rtPend"), ["rate","inch","chk","sic","apr"].includes(role)); show($("rtTeam"), role === "sic" || role === "chk"); $("rtTeam").textContent = role === "chk" ? "My work" : "Team";
   $("rtPend").firstChild.textContent = { inch:"Bills to Sign", chk:"Bills to Check", sic:"Bills to Assign", apr:"Bills to Approve" }[role] || "Pending Rate Checks";
   hoWait = 0;
-  if(role === "chk" || role === "apr" || role === "sic"){ showPending(); return; }
+  if(role === "sic"){ ovMon = ""; showOver(); return; }
+  if(role === "chk" || role === "apr"){ showPending(); return; }
   if(role === "inch"){ inchBills = []; showPending(); return; }
   rcList = []; updRcBadge();
   if(role === "rate"){ showPending(); return; }
@@ -8312,7 +8333,7 @@ async function openInchProject(pid){
   const con = uRole === "con", trs = con ? conTrades(pid) : null, waitSt = con ? "contractor" : HO_ST[uRole] || "inch";
   $("uiBackTxt").textContent = con ? "My Projects" : zoneName(curZone || p.zone);
   const lab = (k, b, s) => { const c = document.querySelector('#uInch [data-ic="' + k + '"] .bt'); c.querySelector("b").textContent = b; c.querySelector("span").textContent = s; };
-  lab("sign", con ? "Bills to Accept" : uRole === "chk" ? "Bills to Check" : uRole === "apr" ? "Bills to Approve" : "Bills to Sign", con ? "Bills waiting for your acceptance" : uRole === "chk" ? "Bills at Head Office waiting for your check" : uRole === "apr" ? "Checked bills waiting for your approval" : "Bills waiting for your signature");
+  lab("sign", con ? "Bills to Accept" : uRole === "chk" ? "Bills to Check" : uRole === "apr" ? "Bills to Approve" : uRole === "sic" ? "Bills to Assign" : "Bills to Sign", con ? "Bills waiting for your acceptance" : uRole === "chk" ? "Bills at Head Office waiting for your check" : uRole === "apr" ? "Checked bills waiting for your approval" : uRole === "sic" ? "Bills that need a checker" : "Bills waiting for your signature");
   lab("bill", con ? "All My Bills" : "All Bills", con ? "Your bills of this project and where each is now" : "Every bill of each trade and where it is now");
   lab("wo", con ? "My Work Order" : "All Work Orders", con ? "Your approved work order: items, rates, SD (view only)" : "Approved work orders (view only)");
   $("uiName").innerHTML = esc(p.name) + '<small>(' + esc(pcode(p)) + ')</small>';
@@ -8320,7 +8341,7 @@ async function openInchProject(pid){
   ["icSignN","icBillN","icWoN"].forEach(id => $(id).textContent = ""); $("icOvT").innerHTML = '<tr><td class="muted">Loading...</td></tr>';
   showUser("inchp");
   const [{ data: wos }, { data: bls }] = await Promise.all([sb.from("work_orders").select("*").eq("project_id", p.id), sb.from("bills").select("*").eq("project_id", p.id)]);
-  const sent = (bls || []).filter(b => b.status !== "draft" && (!con || (trs.includes(b.trade) && b.status !== "inch"))), wait = sent.filter(b => con ? conTodo(b) : b.status === waitSt).length;
+  const sent = (bls || []).filter(b => b.status !== "draft" && (!con || (trs.includes(b.trade) && b.status !== "inch"))), wait = sent.filter(b => con ? conTodo(b) : uRole === "sic" ? toAssign(b) : b.status === waitSt).length;
   $("icSignN").textContent = wait ? wait + " waiting" : "None waiting";
   $("icBillN").textContent = sent.length + (sent.length === 1 ? " bill" : " bills");
   $("icWoN").textContent = con ? trs.map(tr => tr + (approvedWO((wos || []).find(w => w.trade === tr)) ? " · approved" : " · not ready yet")).join(", ") : (wos || []).filter(approvedWO).length + " of " + TRADES.filter(x => x !== "Other").length + " trades approved";
@@ -8343,7 +8364,7 @@ let sumChk = false, sumHist = {}, rateCmp = null, hoBills = [], hoWait = 0;
 const HO_ST = { chk:"submitted", sic:"submitted", rate:"checked", apr:"rated" };
 async function loadHo(){
   const { data } = await sb.from("bills").select("*"); hoBills = data || [];
-  const st = HO_ST[uRole]; let n = hoBills.filter(b => hoMine(b, st)).length;
+  const st = HO_ST[uRole]; let n = uRole === "sic" ? sicBills().filter(toAssign).length : hoBills.filter(b => hoMine(b, st)).length;
   if(uRole === "chk") n += hoBills.filter(b => (b.edit_reqs || []).some(r => r.status === "pending")).length;
   hoWait = n;
   if(uRole === "rate") updRcBadge(); else [$("nBadge"), $("pBadge")].forEach(x => { x.textContent = String(n); show(x, n > 0); });
@@ -8697,7 +8718,7 @@ async function assignPop(b, after){
   const hist = ((b.chk || {}).asg_hist || []), cur = asgOf(b), prev = cur || hist[hist.length - 1];
   const checkedHere = id => { const p = ppl.find(y => y.id === id); return (all || []).some(x => String(x.project_id) === String(b.project_id) && chkBy(x, p)); };
   const pick = prev ? prev.to : ppl.slice().sort((x, y) => load(x.id) - load(y.id) || (checkedHere(y.id) ? 1 : 0) - (checkedHere(x.id) ? 1 : 0))[0].id;
-  const old = olderOpen(b, all || []), tm = new Date(Date.now() + 864e5), dflt = (cur && cur.date) || (tm.getFullYear() + "-" + String(tm.getMonth() + 1).padStart(2, "0") + "-" + String(tm.getDate()).padStart(2, "0"));
+  const old = olderOpen(b, all || []), dflt = (cur && cur.date) || frFundDate(new Date());   /* the next working day */
   openPanel((cur ? "Reassign · " : "Assign · ") + billTag(b),
     (old.length ? '<div class="warnbox">&#9888; The ' + esc(ordinal(old[0].ra_no)) + ' R/A of this Work Order is not checked yet. Bills of one Work Order are checked oldest first, so this bill can be started only after it.</div>' : '') +
     (cur && chkStarted(b) ? '<div class="warnbox">' + esc(cur.to_name) + ' has already started checking. Reassign only if the check is paused or the checker is on leave; the ticks are kept.</div>' : '') +
@@ -9041,6 +9062,7 @@ const flagChips = b => (isUrgent(b) && b.status === "submitted" ? '<span class="
 /* warns (never blocks) when a checker is on leave that day or already has the daily limit; `others` = the other bills, `n` = how many are being assigned now */
 async function asgWarn(ppl, date, n, others){
   const lim = +appSet.sic_load || 0;
+  if(new Date(date + "T00:00").getDay() === 5 && !(await uiConfirm(dmy(date) + " is a Friday. Assign anyway?", "Assign anyway"))) return false;
   for(const p of ppl){
     if(leaveOf(p.id, date) && !(await uiConfirm(p.full_name + " is on leave on " + dmy(date) + ". Assign anyway?", "Assign anyway"))) return false;
     const have = (others || []).filter(x => x.status === "submitted" && !retWait(x) && (asgOf(x) || {}).to === p.id && (asgOf(x) || {}).date === date).length;
@@ -9066,6 +9088,7 @@ function sicMatch(b){
   if(st === "urg" && !isUrgent(b)) return false; if(st === "stuck" && stuckDays(b) < STUCK_DAYS) return false;
   return true;
 }
+const sicCount = act => { const n = act.filter(toAssign).length, r = act.length - n; return (n ? n + (n === 1 ? " bill needs" : " bills need") + " a checker" : "Every bill has a checker") + (r ? " \u00b7 " + r + " assigned or returned" : "") + "."; };
 function sicPaint(act, pid){
   const uniq = a => [...new Set(a)].filter(Boolean).sort(), sel = (id, label, opts, v) => '<select id="' + id + '" aria-label="' + label + '"><option value="">' + label + '</option>' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join("") + '</select>';
   const prjs = [...new Map(act.map(b => [String(b.project_id), prjName(b.project_id)])).entries()].sort((x, y) => x[1].localeCompare(y[1]));
@@ -9079,7 +9102,7 @@ function sicPaint(act, pid){
   const cards = () => {
     const shown = act.filter(sicMatch);
     $("sicCards").innerHTML = shown.length ? (sicByZone() ? sicZoneHtml(shown) : shown.map(hoCard).join("")) : '<p class="muted" style="grid-column:1/-1">No bill matches the search.</p>';
-    $("pdNote").textContent = (shown.length === act.length ? act.length + (act.length === 1 ? " bill is" : " bills are") + " waiting for you. Urgent first, then Final Bills, then the oldest." : "Showing " + shown.length + " of " + act.length + " bills.");
+    $("pdNote").textContent = (shown.length === act.length ? sicCount(act) + " Urgent first, then Final Bills, then the oldest." : "Showing " + shown.length + " of " + act.length + " bills.");
     $("sicSelN").textContent = sicSel.size ? sicSel.size + " selected" : "Select bills to assign them together"; show($("sicBulk"), sicSel.size > 0); show($("sicNone"), sicSel.size > 0);
     const C = $("sicCards");
     sicCardExtras(C, act, () => showHoPending(pid));
@@ -9152,7 +9175,7 @@ async function assignMany(sel, after){
   const ppl = (pr || []).filter(p => free.every(b => okFor(p.id, b)));
   if(!ppl.length){ await uiAlert("No Bill Checking Officer is given for all the selected projects. Select bills of one project, or ask the Administrator to give the role."); return; }
   const load = id => (all || []).filter(x => x.status === "submitted" && (asgOf(x) || {}).to === id).length;
-  const best = ppl.slice().sort((x, y) => load(x.id) - load(y.id))[0], tm = new Date(Date.now() + 864e5), dflt = tm.getFullYear() + "-" + String(tm.getMonth() + 1).padStart(2, "0") + "-" + String(tm.getDate()).padStart(2, "0");
+  const best = ppl.slice().sort((x, y) => load(x.id) - load(y.id))[0], dflt = frFundDate(new Date());
   const olds = free.filter(b => olderOpen(b, all || []).length && !free.some(x => olderOpen(b, all || []).some(o => o.id === x.id)));
   openPanel("Assign " + free.length + (free.length === 1 ? " bill" : " bills"),
     (skipped ? '<div class="warnbox">' + skipped + (skipped === 1 ? " selected bill is" : " selected bills are") + ' already being checked and is left out.</div>' : '') +
@@ -9195,12 +9218,14 @@ async function showTeam(){
   closePanel();
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === "team"));
   $("pdTitle").textContent = "Team"; showUser("pend"); $("pdMsg").textContent = ""; $("pdNote").textContent = ""; $("pdList").innerHTML = '<p class="muted">Loading...</p>';
-  await Promise.all([loadHo(), loadSettings(), loadDlgs()]);
+  await Promise.all([loadHo(), loadSettings(), loadDlgs(), loadTeamPpl()]);
+  if(!teamMonth) teamMonth = todayStr().slice(0, 7);
+  renderSicTeam();
+}
+async function loadTeamPpl(){
   const [{ data: mem }, { data: pr }] = await Promise.all([sb.from("project_members").select("*"), sb.from("profiles").select("*")]);
   const sp = roleProjectsFor("sic"), ids = [...new Set((mem || []).filter(m => !m.removed_at && m.role === "chk" && (m.project_id === ALL_PRJ || sp.some(p => String(p.id) === String(m.project_id)))).map(m => m.user_id))];
   teamPpl = ids.map(id => (pr || []).find(p => p.id === id)).filter(Boolean).sort((a, b) => String(a.full_name).localeCompare(String(b.full_name)));
-  if(!teamMonth) teamMonth = todayStr().slice(0, 7);
-  renderSicTeam();
 }
 function teamBillRow(b, extra, noNote){ const a = asgOf(b) || {}; const tools = (!noNote && a.to && b.status === "submitted" ? '<button type="button" class="pbtn gry tmic" data-tnote="' + esc(b.id) + '" title="Note to the checker" aria-label="Note to the checker">&#9993;</button>' : '') + '<button type="button" class="pbtn gry tmic" data-tline="' + esc(b.id) + '" title="Timeline" aria-label="Timeline">&#128340;</button>'; return '<div class="tmrow" data-hob="' + esc(b.id) + '"><span class="tmmain"><b>' + esc(prjName(b.project_id)) + '</b> · ' + esc(b.trade) + ' · ' + esc(billName(b)) + (b.is_final ? ' <span class="rqchip">Final</span>' : '') + flagChips(b) + '</span>' + (extra || "") + tools + '</div>'; }
 function renderSicTeam(){
@@ -10088,8 +10113,8 @@ async function leaveEstimate(){
   eDirty = false; return true;
 }
 window.addEventListener("beforeunload", e => { if(wsEstimate && eDirty && !eLocked && !$("uEst").classList.contains("hide")){ e.preventDefault(); e.returnValue = ""; } });
-$("uEstBack").onclick = async () => { if(viewOnly) return uRole === "con" ? openInchProject(wsProject.id) : openBpTrades(bpMode); if(await leaveEstimate()) openWsProject(wsProject.id); };
-$("uTrBack").onclick = () => { if(["inch","chk","sic","apr"].includes(uRole) && bpMode) return openInchProject(wsProject.id); if(uRole === "bill" && bpMode) return openBillHome(wsProject); showUser("projects"); };
+$("uEstBack").onclick = async () => { if(viewOnly) return uRole === "con" ? openInchProject(wsProject.id) : uRole === "bill" ? openTradeBills(wsTrade) : openBpTrades(bpMode); if(await leaveEstimate()) openWsProject(wsProject.id); };
+$("uTrBack").onclick = () => { if(["inch","chk","sic","apr"].includes(uRole) && bpMode) return openInchProject(wsProject.id);  showUser("projects"); };
 $("uRateBack").onclick = () => rcFrom ? openRateProject(rcFrom) : showPending();
 
 async function addUser(){
@@ -11451,6 +11476,7 @@ async function ncPending(){
       const info = b.trade + " · " + billName(b), since = (b.con_sign || {}).at || b.submitted_at;
       if(!asg && ageDays(since) > (+appSet.sic_orange || 7)) add("sic", "sic:unas:" + b.id, pid, "Unassigned for " + ageDays(since) + " days", info, since, { bill:b.id });
       if(asg && !chkStarted(b) && asg.date < todayStr()) add("sic", "sic:late:" + b.id + ":" + asg.date, pid, "Check not started · programmed " + dmy(asg.date), info, asg.date, { bill:b.id });
+      if(asg && propOpen(b)) add("sic", "sic:prop:" + b.id + ":" + propOpen(b).date, pid, "New check date asked \u00b7 " + dmy(propOpen(b).date), info, propOpen(b).at, { bill:b.id });
     }
     if(retWait(b) && (has("bill", pid) || has("inch", pid))) bill(has("bill", pid) ? "bill" : "inch", b, "Returned by Head Office · press Accept", b.ret.at, 2);
     if(onHold(b) && b.status === "rated" && has("apr", pid) && ageDays(b.hold.at) >= 7) bill("apr", b, "Reminder: on hold for " + ageDays(b.hold.at) + " days", b.hold.at);
@@ -11797,7 +11823,7 @@ function wireShell(){
   /* top line: search, name + role, picture */
   const gs = $("gsBtn"); gs.innerHTML = ico("search", 19) + '<span>Search ID, name or project</span>'; top.prepend(gs);
   const me1 = top.querySelector(".me"); me1.append($("avatar"));
-  const place = () => { mqPhone.matches ? top.prepend($("hLogo")) : $("sdLogo").append($("hLogo")); placeCol(); paintSide(); };
+  const place = () => { mqPhone.matches ? top.prepend($("hLogo")) : $("sdLogo").append($("hLogo")); placeCol(); paintSide(); paintCol(); };
   mqPhone.addEventListener("change", place); mqCol.addEventListener("change", place);
   $("sdOut").onclick = () => $("logoutBtn").click();
   $("sdHome").onclick = () => { if(!isStaff()) return $("hLogo").click(); loadMyRoles().then(afterHome); };
@@ -11820,7 +11846,10 @@ function paintSide(){
   if(!me) return;
   const adm = adminMode(), con = me.role === "con";
   document.body.classList.toggle("adm", isStaff());
-  show($("sdHome"), !adm && !con); show($("hBell"), !adm);
+  const inR = uStep !== "roles" && !con && !adm, sic = uRole === "sic" && inR, bp = uRole === "bill" && inR, rt = $("roleTabs"), pj = rt.querySelector('[data-rt="projects"]');
+  const own = sic || bp;
+  show($("rtOv"), own); show($("rtAll"), bp); show($("rtDue"), bp); if(own ? rt.lastElementChild !== pj : rt.children[1] !== pj) own ? rt.append(pj) : $("rtOv").after(pj);   /* Overview first, Projects last: Sectional In-Charge and Bill Preparer */
+  show($("sdHome"), !adm && !con && !(own && mqPhone.matches)); show($("hBell"), !adm);
   const keys = adm || con ? [] : EMP_ROLES.map(r => r[0]).filter(k => myRoles.some(m => m.role === k));
   const cur = uStep === "roles" ? null : uRole;
   $("sdHome").classList.toggle("on", uStep === "roles");
@@ -11903,15 +11932,16 @@ function paintNoticePage(list){
 }
 let ncFilt = null;
 /* the other roles: the same column beside their lists (the sheets keep the whole width) */
-const RC_STEPS = ["projects","trades","billhome","bills","inchp","pend"];
-const roleNeeds = () => ncList.filter(n => !n.done_at && !n.info).map(n => ({ g:/^Reminder|disagreed|^Returned|returned$|stuck|^Unassigned|not started/i.test(n.title) ? "stop" : "ap", i:n.xfer ? "swap" : ROLE_SVG[n.role] || (n.role === "con" ? "sign" : "bell"), t:n.title, s:n.sub || "", b:n.xfer ? "Answer" : "Open", pg:[], run:() => openTask(n) }));
+const RC_STEPS = ["projects","trades","bills","inchp","pend","over","prep"];
+const roleNeeds = () => ncList.filter(n => !n.done_at && !n.info).map(n => ({ g:/^Reminder|disagreed|^Returned|returned$|stuck|^Unassigned|not started/i.test(n.title) ? "stop" : "ap", i:n.xfer ? "swap" : ROLE_SVG[n.role] || (n.role === "con" ? "sign" : "bell"), t:n.title, s:n.sub || "", b:n.xfer || /^New check date/.test(n.title) ? "Answer" : n.role === "sic" && /assign/i.test(n.title) ? "Assign" : "Open", pg:[], run:() => openTask(n) }));
 function paintRoleCol(){
-  const c = $("ncol"), pg = document.querySelector("#appView .page"), on = mqCol.matches && RC_STEPS.includes(uStep) && !!me && vis("userView");
-  show(c, on); pg.classList.toggle("two", on); if(!on) return;
-  if(c.parentElement !== pg) pg.append(c);
-  const list = roleNeeds();
+  const c = $("ncol"), pg = document.querySelector("#appView .page"), slot = mqCol.matches ? null : uStep === "over" ? $("ovNc") : uStep === "prep" ? $("bpNc") : null, on = (mqCol.matches || !!slot) && RC_STEPS.includes(uStep) && !!me && vis("userView");
+  show(c, on); pg.classList.toggle("two", on && !slot); if(!on) return;
+  if(c.parentElement !== (slot || pg)) (slot || pg).append(c);
+  const list = roleNeeds(), max = slot && !ncAll ? 3 : 0;
   c.innerHTML = '<section class="xcd xnc"><div class="xnh">' + ico("bell", 22) + '<h2>Notifications</h2>' + (list.length ? '<i>' + list.length + '</i>' : '') + '</div><div class="xseg"><button type="button" data-nt="page" class="' + (ncTab !== "all" ? "on" : "") + '">Pending ' + list.length + '</button><button type="button" data-nt="all" class="' + (ncTab === "all" ? "on" : "") + '">Earlier</button></div>' +
-    (ncTab === "all" ? histHtml(30) : xNotes(list, 0, [["stop","Urgent"],["ap","Waiting for you"]]) || '<p class="xno">' + ico("check", 18) + 'Nothing is waiting for you.</p>') + '</section>';
+    (ncTab === "all" ? histHtml(30) : xNotes(list, max, [["stop","Urgent"],["ap","Waiting for you"]]) || '<p class="xno">' + ico("check", 18) + 'Nothing is waiting for you.</p>') + (ncTab !== "all" && max && list.length > max ? '<button type="button" class="xmore" id="ncMore">View all ' + list.length + '</button>' : '') + '</section>';
+  if($("ncMore")) $("ncMore").onclick = () => { ncAll = true; paintCol(); };
   xWire(c, list); c.querySelectorAll("[data-nt]").forEach(b => b.onclick = () => { ncTab = b.dataset.nt; paintCol(); });
 }
 
@@ -12413,7 +12443,7 @@ function roleHeads(){
   };
   const nm = s => { const b = document.querySelector("#" + s + " .pheadbar"), n = b.querySelector(".nm"); b.classList.add("hide"); return [n]; };
   const pb = document.querySelector("#uBills .pheadbar"); head("uBills", "ubBack", nm("uBills"), [...pb.children].filter(x => !x.classList.contains("nm")));
-  head("uTrades", "uTrBack", nm("uTrades")); head("uBillHome", "ubhBack", nm("uBillHome")); head("uInch", "uiBack", nm("uInch"));
+  head("uTrades", "uTrBack", nm("uTrades")); head("uInch", "uiBack", nm("uInch"));
   /* project list: banner, then one tool card with search and view */
   const u = document.querySelector("#uProjects .ubar"); head("uProjects", "uBack", [$("uRoleTitle"), $("uCount")], null, true);
   const t = document.createElement("div"); t.className = "xcd xtb"; t.append(u.querySelector(".search"), $("uView")); $("uFeed").before(t); u.remove(); const pt = document.querySelector("#uProjects .ptools"); if(pt) pt.remove();
@@ -12425,7 +12455,7 @@ function roleHeads(){
 let trdNone = false;
 function tidyTrades(){
   const g = $("uTrGrid"); if(g.querySelector(".xt0") || !g.querySelector(".trbtn")) return;
-  const all = [...g.querySelectorAll(":scope > .trbtn:not(.treq)")], own = !!(D && !bpMode && uRole === "wo"), none = all.filter(b => bpMode === "bill" ? b.querySelector(".trnowo") && /No bills yet/.test(b.textContent) : !b.classList.contains("has"));
+  const all = [...g.querySelectorAll(":scope > .trbtn:not(.treq)")], own = !!(D && !bpMode && uRole === "wo"), none = all.filter(b => bpMode === "bill" ? b.querySelector(".trnowo") && !b.querySelector(".xpl") && /No bills yet/.test(b.textContent) : !b.classList.contains("has"));
   if(!none.length || none.length === all.length && own) return;
   const op = own || trdNone || none.length === all.length, h = document.createElement("button"); h.type = "button"; h.className = "xt0"; h.setAttribute("aria-expanded", op);
   h.innerHTML = '<span>' + (own ? "Not started yet" : bpMode === "bill" ? "No approved Work Order" : "Not ready yet") + ' <i>' + none.length + '</i></span>' + ico(op ? "down" : "right", 20);
@@ -12474,10 +12504,454 @@ function roleSetup(){
   };
 }
 
+/* ================= Sectional In-Charge: Overview (claude/sectional-incharge-plan.md, S1). Display only: no bill step, figure or sheet changes ================= */
+IC.play = "M8 5l11 7-11 7z"; IC.back2 = "M9 7l-5 5 5 5M4 12h11a5 5 0 010 10h-2";
+/* a bill that still needs a checker: the red number, the page line and the project page all count this */
+const toAssign = b => b.status === "submitted" && !retWait(b) && !asgOf(b);
+let ovMon = "", ovKey = "", ovD = null;
+const ovDk = s => new Date((s ? new Date(s).getTime() : Date.now()) + 6 * 36e5).toISOString();   /* clock of Dhaka */
+const ovDay = s => dmy(ovDk(s).slice(0, 10));
+const ovOpen = b => b.status === "submitted" && !retWait(b) && !!asgOf(b);
+const ovLate = b => ovOpen(b) && !chkStarted(b) && asgOf(b).date < todayStr();
+const ovStuck = b => stuckDays(b) >= STUCK_DAYS;
+const OV_HO = ["submitted","checked","rated","approved"];
+/* one bill's way through the section: rec (contractor accepted), chk (first Send to the Rate Checker), back (project accepted the return).
+   Events and signatures together, oldest first; it can only leave after it came in, so Left before + Received - Checked - Sent back = Left always ties.
+   A bill reopened within 24 h stays Checked (reop). A lost event is filled in from the bill's present status. */
+function ovRoute(b, evs){
+  const ck = b.chk || {}, T = { accepted:"rec", checked:"chk", retaccept:"back" }, raw = [], mv = [];
+  const put = (k, at) => { const t = new Date(at || NaN).getTime(); if(!Number.isNaN(t)) raw.push([k, t]); };
+  (evs || []).forEach(e => T[e.type] && put(T[e.type], e.at));
+  put("rec", (b.con_sign || {}).at); put("chk", ck.first_done_at); put("chk", ck.done_at); (b.rets || []).forEach(r => r.state === "accepted" && put("back", (r.acc || {}).at));
+  let left = false;
+  raw.sort((x, y) => x[1] - y[1] || (x[0] === "rec" ? -1 : 0) - (y[0] === "rec" ? -1 : 0)).forEach(([k, t]) => { if((k === "rec") !== left){ left = k === "rec"; mv.push({ k, t }); } });
+  const add = (k, at) => { const last = mv.length ? mv[mv.length - 1].t : 0; mv.push({ k, t:Math.max(last, new Date(at || 0).getTime() || 0) || Date.now() }); left = k === "rec"; };
+  const st = b.status; let reop = false;
+  if(st === "submitted" && !left){ reop = !!ck.reopened && mv.length > 0 && mv[mv.length - 1].k === "chk"; if(!reop) add("rec", (b.con_sign || {}).at || b.submitted_at); }
+  else if(OV_HO.includes(st) && st !== "submitted"){ if(!mv.length) add("rec", (b.con_sign || {}).at || b.submitted_at); if(left) add("chk", (b.chk_sign || {}).at || b.checked_at); }
+  else if(!OV_HO.includes(st) && left) add("back", b.updated_at);
+  mv.forEach(m => { m.m = ovDk(m.t).slice(0, 7); });
+  return { b, mv, left, reop };
+}
+/* the five lines of one month; rows = { b, t } */
+function ovMonth(R, m, now){
+  const L = { before:[], rec:[], chk:[], back:[], left:[] };
+  R.forEach(r => {
+    const a = r.mv.filter(x => x.m < m), z = m >= now ? r.mv : r.mv.filter(x => x.m <= m), la = a[a.length - 1], lz = z[z.length - 1];
+    if(la && la.k === "rec") L.before.push({ b:r.b, t:la.t });
+    z.slice(a.length).forEach(x => L[x.k].push({ b:r.b, t:x.t }));
+    if(lz && lz.k === "rec") L.left.push({ b:r.b, t:lz.t });
+  });
+  return L;
+}
+const OV_C = { all:["Total", () => true], run:["Running", b => !b.is_final], fin:["Final", b => !!b.is_final] };
+function ovState(b){
+  const s = b.status;
+  if(s === "draft") return ["Draft", ""]; if(s === "inch") return ["With the In-Charge", ""]; if(s === "contractor") return ["With the Contractor", ""];
+  if(s === "checked") return ["Rate Checker", ""]; if(s === "rated") return onHold(b) ? ["On hold", "red"] : ["Approver", ""]; if(s === "approved") return ["Approved", "grn"];
+  if(retWait(b)) return ["Returned", ""]; if(!asgOf(b)) return ["Not assigned", "amb"]; if(ovD && ovD.reop.has(b.id)) return ["Reopened", "blu"];
+  if(ovStuck(b)) return ["Stuck", "red"]; if(isPaused(b)) return ["Paused", ""]; if(chkReady(b)) return ["FR pending", "blu"]; if(chkStarted(b)) return ["Checking", "blu"];
+  return ovLate(b) ? ["Late", "stop"] : ["Assigned", ""];
+}
+const ovPill = b => xPill(...ovState(b));
+async function ovLoad(){
+  const [, , , ev] = await Promise.all([loadHo(), loadSettings(), loadDlgs(), sb.from("bill_events").select("id,bill_id,type,at"), loadTeamPpl()]);
+  if(ev.error) throw new Error(ev.error.message);
+  const by = new Map(); (ev.data || []).forEach(e => { const k = String(e.bill_id); if(!by.has(k)) by.set(k, []); by.get(k).push(e); });
+  const R = sicBills().map(b => ovRoute(b, by.get(String(b.id)))), left = R.filter(r => r.left).map(r => ({ b:r.b, t:r.mv[r.mv.length - 1].t })).sort((x, y) => x.t - y.t);
+  ovD = { R, left, reop:new Set(R.filter(r => r.reop).map(r => r.b.id)), now:ovDk().slice(0, 7), first:R.reduce((m, r) => r.mv.length && r.mv[0].m < m ? r.mv[0].m : m, "9999-99") };
+}
+/* the stat cards split Left now in four parts, so they always add up to it */
+const OV_ST = { none:["Not assigned", b => toAssign(b)], prog:["Programmed", b => ovOpen(b) && !chkStarted(b)], chk:["Checking", b => ovOpen(b) && chkStarted(b)], ret:["Returned", b => retWait(b)] };
+const OV_WH = {
+  coming:["Coming", () => sicBills().filter(b => b.status === "inch" || b.status === "contractor")], sec:["In the section", null], reop:["Reopened", () => sicBills().filter(b => ovD.reop.has(b.id))],
+  rate:["Rate Checker", () => sicBills().filter(b => b.status === "checked")], apr:["Approver", () => sicBills().filter(b => b.status === "rated")],
+  app:["Approved", () => sicBills().filter(b => b.status === "approved" && ovDk((b.apr_sign || {}).at || b.updated_at).slice(0, 7) === ovD.now)] };
+const ovHand = id => sicBills().filter(b => ovOpen(b) && asgOf(b).to === id);
+const ovVisits = () => ovD.left.map(x => x.b).filter(OV_ST.prog[1]).sort((x, y) => String(asgOf(x).date).localeCompare(String(asgOf(y).date)));
+const ovVk = b => [asgOf(b).date, asgOf(b).to, b.project_id].join("|");
+const ovMn = m => monthName(m).split(" ")[0];
+const ovSent = t => " \u00B7 " + t;
+/* what one tapped number stands for: title + its bills */
+function ovList(key){
+  const [k, a, c] = key.split(":"), plain = l => l.map(b => ({ b, w:"" }));
+  if(k === "m"){
+    const L = ovMonth(ovD.R, ovMon, ovD.now)[a], C = OV_C[c], cur = ovMon >= ovD.now;
+    return { t:{ before:"Left from " + ovMn(monthShift(ovMon, -1)), rec:"Received", chk:"Checked", back:"Sent back to project", left:cur ? "Left now" : "Left at the end" }[a] + (c === "all" ? "" : ovSent(C[0])), s:monthName(ovMon),
+      l:L.filter(x => C[1](x.b)).sort((x, y) => x.t - y.t).map(x => ({ b:x.b, w:({ chk:"Checked ", back:"Sent back " }[a] || "Received ") + ovDay(x.t) })) };
+  }
+  const rec = l => l.map(x => ({ b:x.b, w:"Received " + ovDay(x.t) }));
+  if(k === "st") return { t:OV_ST[a][0], l:rec(ovD.left.filter(x => OV_ST[a][1](x.b))) };
+  if(k === "wh") return { t:OV_WH[a][0] + (a === "app" ? " in " + ovMn(ovD.now) : ""), l:a === "sec" ? rec(ovD.left) : plain(OV_WH[a][1]()) };
+  if(k === "ck") return { t:(teamPpl.find(p => p.id === a) || {}).full_name || "Checker", s:"in hand", l:plain(ovHand(a)) };
+  const v = ovVisits(), id = key.slice(3); return id === "all" ? { t:"Visits", l:plain(v) } : { t:"Visit" + ovSent(dmy(id.split("|")[0])), l:plain(v.filter(b => ovVk(b) === id)) };
+}
+/* key: "" = the Overview itself, else the list behind one number */
+async function showOver(key){
+  closePanel(); ovKey = key || "";
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x === $("rtOv")));
+  const box = $("uOver"), fresh = !box.firstChild; showUser("over");
+  if(fresh) box.innerHTML = xBanner({ t:"Overview", s:"Loading..." });
+  if(!ovMon) ovMon = ovDk().slice(0, 7);
+  const k0 = ovKey;
+  try{ await ovLoad(); }catch(e){ if(uStep === "over") box.innerHTML = xBanner({ t:"Overview", s:"Could not load: " + e.message }); return; }
+  if(uStep === "over" && ovKey === k0) ovPaint();
+  refreshNc().then(() => { if(uStep === "over") paintCol(); });   /* the notices as they are now, also after an assign or a refresh */
+}
+function ovGo(key){ ovKey = key; ovPaint(); document.querySelector("#appView .body").scrollTop = 0; pageChanged(); }
+function ovPaint(){
+  const box = $("uOver"); document.querySelector("#appView .page").append($("ncol"));   /* keep the notifications card alive while the page is drawn again */
+  box.innerHTML = (ovKey ? ovListHtml(ovList(ovKey)) : ovHtml()).replace(/\b\d\d-\d\d-\d{4}\b/g, '<i class="ovd">$&</i>');   /* a date never breaks over two lines */
+  paintCol();
+  box.querySelectorAll("[data-ov]").forEach(x => x.onclick = () => ovGo(x.dataset.ov));
+  box.querySelectorAll("[data-st]").forEach(x => x.onclick = () => ovGo("st:" + x.dataset.st));
+  box.querySelectorAll("[data-mv]").forEach(x => x.onclick = () => { ovMon = monthShift(ovMon, +x.dataset.mv); ovPaint(); });
+  if($("ovBack")) $("ovBack").onclick = () => ovGo("");
+  const bill = id => hoBills.find(b => String(b.id) === id), again = () => showOver(ovKey);
+  box.querySelectorAll("[data-asg]").forEach(x => x.onclick = e => { e.stopPropagation(); const b = bill(x.dataset.asg); if(b) assignPop(b, again); });
+  box.querySelectorAll("[data-ob]").forEach(x => x.onclick = () => {
+    const b = bill(x.dataset.ob), key = ovKey; if(!b) return;
+    if(b.status === "draft") return sicTimeline(b);   /* a draft belongs to the project: only its history */
+    closePanel(); document.querySelectorAll("#roleTabs .tab").forEach(t => t.classList.remove("on"));
+    openBillView(b, { label: key ? ovList(key).t : "Overview", ov: key, back: () => showOver(key) });
+  });
+}
+function ovListHtml(d){
+  const n = d.l.length;
+  return xBanner({ back:["Overview", 'id="ovBack"'], here:d.t, t:d.t, s:(d.s ? d.s + ovSent("") : "") + n + (n === 1 ? " bill" : " bills") }) + '<section class="xcd ovl">' + (d.l.map(({ b, w }) => {
+    const a = asgOf(b), say = (b.calc || {}).say;
+    return '<div class="ovr"><button type="button" class="xrb" data-ob="' + esc(b.id) + '">' + xRow(b.is_final ? "flag" : "doc", prjName(b.project_id), [b.trade, billName(b), w, a && b.status === "submitted" ? a.to_name + ", " + dmy(a.date) : "", say != null ? "Say " + n2(say) : ""].filter(Boolean).join(" \u00B7 "), toAssign(b) ? "" : ovPill(b)) + '</button>' + (toAssign(b) ? xBtn("Assign", "dark", "", 'data-asg="' + esc(b.id) + '"') : "") + '</div>';
+  }).join("") || '<p class="xno">' + ico("check", 18) + 'No bill here.</p>') + '</section>';
+}
+function ovHtml(){
+  const D = ovD, today = todayStr(), left = D.left, S = Object.fromEntries(Object.entries(OV_ST).map(([k, v]) => [k, left.filter(x => v[1](x.b))])), n = k => S[k].length;
+  const late = S.prog.filter(x => ovLate(x.b)).length, stuck = S.chk.filter(x => ovStuck(x.b)).length, old = n("none") ? ageDays(S.none[0].t) : 0, is = (k, w) => k + (k === 1 ? " is " : " are ") + w;
+  let h = xBanner({ t:"Overview", s:left.length + (left.length === 1 ? " bill left" : " bills left") + ovSent(n("none") + (n("none") === 1 ? " needs" : " need") + " a checker"), stats:xStats([
+    { k:"none", i:"check", l:"Not assigned", n:n("none"), s:n("none") ? "Oldest: " + (old < 1 ? "today" : old + (old === 1 ? " day" : " days")) : "All assigned", t:n("none") ? "amb" : "" },
+    { k:"prog", i:"cal", l:"Programmed", n:n("prog"), s:late ? is(late, "late") : n("prog") ? "All on time" : "None", t:late ? "red" : "" },
+    { k:"chk", i:"play", l:"Checking", n:n("chk"), s:stuck ? is(stuck, "stuck") : n("chk") ? "Going on" : "None", t:"blu" },
+    { k:"ret", i:"back2", l:"Returned", n:n("ret"), s:n("ret") ? "Waiting for project" : "None" }]) });
+  /* month table */
+  const cur = ovMon >= D.now, L = ovMonth(D.R, ovMon, D.now), cell = (k, c) => '<td><button type="button" class="ovn" data-ov="m:' + k + ':' + c + '">' + L[k].filter(x => OV_C[c][1](x.b)).length + '</button></td>';
+  const row = (k, t) => '<tr><th scope="row">' + esc(t) + '</th>' + Object.keys(OV_C).map(c => cell(k, c)).join("") + '</tr>';
+  h += '<section class="xcd" id="ovMt"><div class="xhd ovmh"><h2>' + (cur ? "Bills this month" : "Bills in " + ovMn(ovMon)) + '</h2><div class="ovmn">' + xBtn("", "", "left", 'data-mv="-1"' + (ovMon <= D.first ? " disabled" : ""), "Previous month") + '<b>' + esc(monthName(ovMon)) + '</b>' + xBtn("", "", "right", 'data-mv="1"' + (cur ? " disabled" : ""), "Next month") + '</div></div>' +
+    '<table class="ovtb"><thead><tr><th scope="col">Bills</th>' + Object.values(OV_C).map(c => '<th scope="col">' + c[0] + '</th>').join("") + '</tr></thead><tbody>' + row("before", "Left from " + ovMn(monthShift(ovMon, -1))) + row("rec", "Received") + row("chk", "Checked") + row("back", "Sent back to project") + '</tbody><tfoot>' + row("left", cur ? "Left now" : "Left at the end of " + ovMn(ovMon)) + '</tfoot></table></section>';
+  /* today: one line per checker */
+  const rows = teamPpl.map(p => {
+    const l = ovHand(p.id), lv = leaveOf(p.id, today), at = b => prjName(b.project_id) + ovSent(b.trade), more = x => x.length > 1 ? " +" + (x.length - 1) + " more" : "";
+    const st = l.filter(ovStuck), go = l.filter(b => chkStarted(b) && !isPaused(b)), pa = l.filter(isPaused), lt = l.filter(ovLate), wait = l.filter(b => !chkStarted(b)).sort((x, y) => asgOf(x).date.localeCompare(asgOf(y).date)), td = wait.filter(b => asgOf(b).date === today), nx = wait.filter(b => asgOf(b).date > today);
+    const o = lv ? [6, "Back on " + dmy(frNext(lv.to_date)), "On leave", "amb"] : st.length ? [0, at(st[0]) + " \u00B7 since " + ovDay(st[0].chk.started_at) + more(st), "Stuck", "red"] : lt.length && !go.length ? [1, at(lt[0]) + ", " + dmy(asgOf(lt[0]).date) + more(lt), "Late", "stop"]
+      : go.length ? [2, at(go[0]) + ovSent(chkReady(go[0]) ? "FR pending" : chkProg(go[0]).replace("/", " of ") + " ticked") + more(go), D.reop.has(go[0].id) ? "Reopened" : "Checking", "blu"] : td.length ? [3, at(td[0]) + more(td), "Visit today", "blu"] : pa.length ? [4, at(pa[0]) + more(pa), "Paused", ""]
+      : [5, nx.length ? "Next: " + prjName(nx[0].project_id) + ", " + dmy(asgOf(nx[0]).date) : "No bill in hand", "No visit", ""];
+    return { p, r:o[0], go:go.length > 0, h:'<button type="button" class="xrb" data-ov="ck:' + esc(p.id) + '">' + xRow("user", p.full_name, o[1], xPill(o[2], o[3])) + '</button>' };
+  }).sort((x, y) => x.r - y.r);
+  const away = rows.filter(r => r.r === 6).length, busy = rows.filter(r => r.go).length;
+  const cToday = '<section class="xcd ov1">' + xHead("Today", '<span class="xmu">' + busy + " checking" + (away ? ovSent(away + " on leave") : "") + '</span>') + (rows.map(r => r.h).join("") || '<p class="xno">No Bill Checking Officer is given yet.</p>') + '</section>';
+  /* programmed visits: one line = one checker, one project, one day */
+  const V = new Map(); ovVisits().forEach(b => { const k = ovVk(b); if(!V.has(k)) V.set(k, []); V.get(k).push(b); });
+  const G = [...V].slice(0, 6), cVis = '<section class="xcd ov5">' + xHead("Visits", V.size > 6 ? xLink("View all " + n("prog"), 'data-ov="vs:all"') : "") + (G.map(([k, l]) => { const a = asgOf(l[0]), lt = a.date < today;
+    return '<button type="button" class="xrb" data-ov="vs:' + esc(k) + '">' + xRow(lt ? "clock" : "cal", new Date(a.date + "T00:00").toLocaleDateString("en-GB", { weekday:"short" }) + ", " + dmy(a.date), prjName(l[0].project_id) + ovSent(l.length + (l.length === 1 ? " bill" : " bills")) + ovSent(a.to_name), xPill(lt ? "Late" : a.date === today ? "Today" : "Assigned", lt ? "stop" : a.date === today ? "blu" : "")) + '</button>'; }).join("") || '<p class="xno">No visit is programmed.</p>') + '</section>';
+  /* where the bills are now */
+  const W = Object.keys(OV_WH).map(k => [k, ovList("wh:" + k)]).filter(([k, d]) => k !== "reop" || d.l.length), top = Math.max(1, ...W.map(([, d]) => d.l.length));
+  const cWh = '<section class="xcd ov3">' + xHead("Where the bills are") + W.map(([k, d]) => '<button type="button" class="ovb' + (k === "sec" ? " own" : "") + '" data-ov="wh:' + k + '"><span>' + esc(d.t) + '</span><i><i style="width:' + Math.round(d.l.length / top * 100) + '%"></i></i><b>' + d.l.length + '</b></button>').join("") + '</section>';
+  /* Final Bills at Head Office, not approved yet */
+  const F = sicBills().filter(b => b.is_final && ["submitted","checked","rated"].includes(b.status)).sort((x, y) => String((x.con_sign || {}).at || x.submitted_at).localeCompare(String((y.con_sign || {}).at || y.submitted_at)));
+  const cFin = '<section class="xcd ov4">' + xHead("Final Bills in progress", '<span class="xmu">' + F.length + '</span>') + (F.map(b => '<button type="button" class="xrb" data-ob="' + esc(b.id) + '">' + xRow("doc", prjName(b.project_id), b.trade + ovSent(billName(b)), ovPill(b)) + '</button>').join("") || '<p class="xno">No Final Bill is at Head Office.</p>') + '</section>';
+  return h + '<div class="xgr ovg"><div class="xst2">' + cToday + '<div id="ovNc" class="ov2"></div>' + cVis + '</div><div class="xst2">' + cWh + cFin + '</div></div>';
+}
+const frNext = iso => { const d = new Date(iso + "T00:00"); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
+$("rtOv").onclick = () => showOver();
+
+/* ================= Bill Preparer: Overview, All Bills, Pending Dues, item balance, trade page (claude/bill-preparer-plan.md).
+   Display only: every quantity and amount comes from calc.js or from the saved bill; nothing here writes to the database ================= */
+let bpKey = "", bpBack = "", bpMon = "", bpD = null, bpF = null, bpMax = 40;
+const bpF0 = () => ({ q:"", d:"", st:"", kd:"", t:"", it:"", fl:"" });
+function bpReset(){ bpKey = bpBack = bpMon = ""; bpD = null; bpF = bpF0(); }
+bpF = bpF0();
+const bpSpot = () => ({ k:bpKey, b:bpBack, m:bpMon, f:Object.assign({}, bpF) });
+const bpTab = rt => document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === rt));
+const bpN = (n, one, many) => n + " " + (n === 1 ? one : many || one + "s");
+const bpU = (q, u) => nq(q) + (u ? " " + u : "");
+const BP_EPS = 0.0000005, BP_DUE = [["inc","Incomplete","red"],["obs","Observation","amb"],["fin","for Final Bill","blu"]];
+
+/* ---------- where one bill is ---------- */
+const bpDis = b => b.status === "draft" && !!b.sent_before && (b.disputes || []).length > 0;
+const bpAccRet = b => b.status === "draft" ? (b.rets || []).filter(r => r.state === "accepted").pop() || null : null;
+const bpCuts = b => Object.values((b.chk || {}).cuts || {}).filter(c => c.sign === "eng" && !c.eng && !c.dispute).length;
+const bpAskd = b => (b.edit_reqs || []).filter(r => r.status === "pending").length;
+/* why a bill is back with him: the newest of the contractor's Disagree and the accepted return */
+function bpWhy(b){
+  const d = bpDis(b) ? b.disputes[b.disputes.length - 1] : null, r = retWait(b) ? b.ret : bpAccRet(b), t = x => String((x && (x.acc ? x.acc.at : x.at)) || "");
+  if(d && (!r || t(d) >= t(r))) return { p:"Contractor disagreed", x:d.text || "See the bill", at:d.at };
+  if(r) return { p:retWait(b) ? "Returned by Head Office" : "Correct and send again", x:r.note || "See the bill", at:r.at };
+  const c = b.status === "submitted" ? bpCuts(b) : 0; return c ? { p:"Sign the cut", x:bpN(c, "cut") + " by Head Office " + (c === 1 ? "needs" : "need") + " your signature", at:"" } : null;
+}
+const BP_ST = [["draft","With me"],["inch","With the In-Charge"],["contractor","With the Contractor"],["submitted","Head Office check"],["checked","Rate Checker"],["rated","Approver"],["approved","Approved"]];
+function bpState(b){
+  const s = b.status, w = bpWhy(b);
+  if(w) return [w.p, "red"];
+  if(s === "draft") return ["Draft", "amb"];
+  if(s === "submitted"){ const a = asgOf(b); return !a ? ["Waiting for a checker", ""] : isPaused(b) ? ["Checking paused", ""] : chkStarted(b) ? ["Being checked", "blu"] : ["Check on " + dmy(a.date), "blu"]; }
+  if(s === "rated" && onHold(b)) return ["On hold", "red"];
+  return [(BP_ST.find(x => x[0] === s) || [s, s])[1], s === "approved" ? "grn" : ""];
+}
+const bpSince = b => retWait(b) ? b.ret.at : ({ draft:b.updated_at || b.created_at, inch:b.sent_at, contractor:(b.inch_sign || {}).at, submitted:(b.con_sign || {}).at, checked:b.checked_at, rated:b.rated_at }[b.status]) || b.submitted_at || b.created_at;
+const bpAge = b => b.status === "approved" ? "" : ageDays(bpSince(b)) < 1 ? "today" : bpN(ageDays(bpSince(b)), "day");
+/* what Head Office changed in a checked bill: his quantity and the checked one */
+function bpFixes(b){
+  if(!["checked","rated","approved"].includes(b.status)) return [];
+  const c = b.chk || {}, og = c.orig || {}, cu = c.cuts || {};
+  return (b.summary || []).filter(s => cu[s.wo_row] || chkChanged(s, og[s.wo_row])).map(s => { const o = og[s.wo_row] ? billQty(og[s.wo_row]).v : null, n = billQty(s).v;
+    return { s, o:o == null ? 0 : o, n:n == null ? 0 : n, why:(cu[s.wo_row] || {}).reason || (c.reasons || {})[s.wo_row] || "" }; });
+}
+
+/* ---------- one Work Order (project + trade) with its bills ---------- */
+function bpDesk(p, tr, raw, bls){
+  const wo = approvedWO(raw), sent = bls.filter(b => b.status !== "draft").sort(byRa), draft = bls.find(b => b.status === "draft") || null, fin = sent.find(b => b.is_final) || null;
+  const d = { id:p.id + "|" + tr, p, tr, raw, wo, bls, sent, draft, fin, last:sent[sent.length - 1] || null, sq:wo ? billSeq(bls, wo) : null, pr:woProgress(wo, sent), dues:[] };
+  d.next = d.sq ? d.sq.next : 0; d.name = p.name + " \u00B7 " + tr; d.can = !!wo && !draft && !fin;
+  d.gap = d.sq ? Math.floor((new Date(todayStr()) - new Date(String(d.sq.pfRun).slice(0, 10))) / 864e5) : 0;   /* days of work since the last bill's period ended */
+  if(!fin) buildDueLedger(sent.concat(draft ? [draft] : [])).forEach((l, k) => l.forEach(x => {
+    if(draft && x.ra === draft.ra_no) return; const here = draft ? r3(x.given.filter(g => g.ra === draft.ra_no).reduce((a, g) => a + g.q, 0)) : 0, left = r3(x.left); if(left <= BP_EPS && here <= 0) return;
+    const b = sent.find(y => y.ra_no === x.ra), s = b && (b.summary || []).find(y => y.wo_row === k); if(s) d.dues.push({ d, k, ra:x.ra, t:x.t || "inc", q:x.q, left, here, s, at:b.submitted_at }); }));
+  d.dn = d.dues.filter(x => x.left > BP_EPS).length;
+  return d;
+}
+const bpSet = d => { wsProject = d.p; bpTrade = d.tr; bpMode = "bill"; viewOnly = false; curZone = d.p.zone; curStatus = d.p.status || "running"; };
+/* what a draft still needs before Complete & Forward (the same points that button checks) */
+function bpReady(d){
+  if(!d.wo) return { st:[], left:1, next:null, say:null };
+  try{ return bpNeeds(d); }catch(e){ console.warn("Draft not read:", e); return { st:[], left:1, next:["sum", "Open"], say:null }; }   /* one unreadable draft never stops the page */
+}
+function bpNeeds(d){
+  const b = d.draft, S = b.summary || [];
+  const lb = lbCompute({ p:d.p, tr:d.tr, b, wo:d.wo, periodFrom:periodStart(!!b.is_final, d.wo, d.sq.pfRun), ests:[], bls:d.bls }), n = lb.rows.length, mb = lb.rows.filter(r => r.mbMiss).length, srn = b.srn || {};
+  const sd = sumDataFrom(b, d.bls), pages = new Set(S.map(s => sd.first.get(s.wo_row) || sd.start)), open = new Set(S.filter(s => !s.lk).map(s => sd.first.get(s.wo_row) || sd.start));
+  const st = [["wo", "Items", n > 0, n ? String(n) : "none", "Add items"], ["sum", "Quantities", n > 0 && !lb.missing, n - lb.missing + "/" + n, "Fill quantities"], ["sum", "MB pages", n > 0 && !mb, n - mb + "/" + n, "Fill MB pages"],
+    ["sum", "Period end", !!(b.header || {}).period_to, (b.header || {}).period_to ? dmy(b.header.period_to) : "empty", "Set period end"], ["lb", "SRN", !!srn.na || !!(String(srn.no || "").trim() && srn.date), srn.na ? "N/A" : String(srn.no || "").trim() ? (srn.date ? "given" : "no date") : "empty", "Fill SRN"],
+    ["sum", "Pages completed", n > 0 && !open.size, pages.size - open.size + "/" + pages.size, "Complete pages"]];
+  if(lb.noRate) st.splice(1, 0, ["lb", "Rates", false, lb.noRate + " missing", "See the bill"]);
+  const nx = st.find(x => !x[2]);
+  return { st, left:st.filter(x => !x[2]).length, next:nx ? [nx[0], nx[4]] : ["lb", "Check and send"], say:n ? lb.say : null, over:lb.rows.filter(r => r.pct != null && r.pct > 100).length };
+}
+/* every item of the Work Order: estimated, billed in the sent bills, in the draft, left */
+function bpItems(d){
+  const sum = b => new Map((b ? b.summary || [] : []).map(s => [s.wo_row, s])), done = finPrevRowsOf(d.sent), now = sum(d.draft), due = new Map(), L = [], seen = new Set();
+  d.dues.forEach(x => due.set(x.k, r3((due.get(x.k) || 0) + x.left)));
+  const add = (k, code, desc, floor, unit, est) => { seen.add(k); const s = now.get(k), q = s ? billQty(s).v : null, a = r3(done.get(k) || 0), pct = est ? c2(a / est * 100) : null;
+    L.push({ k, code, desc, floor, unit, est, done:a, now:s ? (q == null || Number.isNaN(q) ? 0 : r3(q)) : null, left:est == null ? null : r3(est - a), pct, due:due.get(k) || 0, st:pct != null && pct > 100 ? "over" : !a ? "none" : pct != null && pct >= 90 ? "near" : "part" }); };
+  ((d.wo || {}).items || []).forEach(r => { if(String(r.desc || "").trim()) add(r.id, r.code, r.desc, r.floor, r.unit, numEmpty(r.qty) ? null : Number(r.qty)); });
+  d.sent.forEach(b => (b.summary || []).forEach(s => { if(!seen.has(s.wo_row) && done.get(s.wo_row)) add(s.wo_row, s.code, s.desc, s.floor, s.unit, null); }));
+  return L;
+}
+
+/* ---------- data ---------- */
+async function bpLoad(){
+  const [B, W, E] = await Promise.all([sb.from("bills").select("*"), sb.from("work_orders").select("*"), sb.from("bill_events").select("id,bill_id,type,at")]);
+  [B, W, E].forEach(r => { if(r.error) throw new Error(r.error.message); });
+  const T = []; roleProjectsFor("bill").slice().sort(byName).forEach(p => { const b = (B.data || []).filter(x => String(x.project_id) === String(p.id)), w = (W.data || []).filter(x => String(x.project_id) === String(p.id));
+    trList([...b, ...w]).forEach(tr => { const raw = w.find(x => x.trade === tr), l = b.filter(x => x.trade === tr); if(raw && !raw.draft || raw && raw.approved || l.length) T.push(bpDesk(p, tr, raw, l)); }); });
+  const by = new Map(); T.forEach(d => d.bls.forEach(b => by.set(String(b.id), { b, d })));
+  const first = new Map(); (E.data || []).forEach(e => { if(e.type === "sent"){ const k = String(e.bill_id); if(!first.has(k) || e.at < first.get(k)) first.set(k, e.at); } });
+  bpD = { T, by, first, all:[...by.values()], now:ovDk().slice(0, 7) };
+}
+const bpDeskOf = id => bpD.T.find(d => d.id === id);
+const bpMonOf = s => s ? ovDk(s).slice(0, 7) : "";
+/* the numbers of one month: [bill, day] */
+const BP_MO = {
+  sent:["Sent", x => [bpD.first.get(String(x.b.id)) || (x.b.sent_before || x.b.status !== "draft" ? x.b.submitted_at : "")]],
+  app:["Approved", x => [x.b.status === "approved" ? (x.b.apr_sign || {}).at || x.b.updated_at : ""]],
+  dis:["Contractor disagreed", x => (x.b.disputes || []).map(d => d.at)],
+  ret:["Returned by Head Office", x => (x.b.rets || []).filter(r => r.state === "accepted").concat(retWait(x.b) ? [x.b.ret] : []).map(r => r.at)],
+  cor:["Corrected by Head Office", x => [bpFixes(x.b).length ? (x.b.chk || {}).first_done_at || (x.b.chk_sign || {}).at : ""]] };
+const bpMonth = k => bpD.all.map(x => { const at = BP_MO[k][1](x).filter(s => bpMonOf(s) === bpMon).sort().pop(); return at && { b:x.b, d:x.d, at }; }).filter(Boolean).sort((x, y) => String(y.at).localeCompare(String(x.at)));
+const bpFix = () => bpD.all.filter(x => bpWhy(x.b)), bpWay = () => bpD.all.filter(x => !["draft","approved"].includes(x.b.status));
+const bpStart = () => bpD.T.filter(d => d.can).sort((x, y) => y.gap - x.gap), bpDrafts = () => bpD.T.filter(d => d.draft).sort((x, y) => !!bpWhy(y.draft) - !!bpWhy(x.draft) || String(y.draft.updated_at || "").localeCompare(String(x.draft.updated_at || "")));
+
+/* ---------- open things ---------- */
+async function bpEnter(){
+  uRole = "bill"; show($("roleTabs"), true); ["rtNotif","rtPend","rtTeam"].forEach(i => show($(i), false)); $("uSearch").value = ""; $("uRoleTitle").textContent = "Projects"; bpReset(); await showPrep("");
+}
+const bpFrom = sp => ({ label:sp.k === "all" ? "All Bills" : "Back", bk:sp, back:() => showPrep(sp.k, sp) });
+function bpBill(x){
+  const { b, d } = x; bpSet(d); if(b.status === "draft") return bpGoOn(d);
+  bpTab(""); return openBillView(b, bpFrom(bpSpot()));
+}
+/* to = wo (item picking) | sum (Summary Book) | lb (Labour Bill) */
+async function bpGoOn(d, to){
+  bpSet(d); bpTab(""); await openBillWO(); if(!to || to === "wo" || !bwBill || !(bwBill.summary || []).length || !vis("uBillWO")) return;
+  if(to === "lb") return openLabourBill("sum"); openBillSum();
+}
+const bpNew = d => { bpSet(d); bpTab(""); return openBillWO("run"); };
+async function bpDueOpen(d){ if(!d.draft) return bpNew(d); await bpGoOn(d, "sum"); if(vis("uBillSum") && !bwBill.is_final){ await loadDueLedger(); if(vis("uBillSum")) openPending(); } }
+const bpTradePg = d => { bpSet(d); return openTradeBills(d.tr); };
+/* the approved Work Order, view only; its Back returns to the trade page */
+async function bpWo(tr){
+  bpTrade = tr; bpMode = "bill"; const { data } = await sb.from("work_orders").select("*").eq("project_id", wsProject.id).eq("trade", tr), e = approvedWO((data || [])[0]);
+  if(!e){ await uiAlert("The " + tr + " Work Order of " + wsProject.name + " is not approved yet."); return openTradeBills(tr); }
+  D = DOCS.wo; viewOnly = true; openEstimate(tr, e);
+}
+function bpItemPop(d, k){
+  const x = bpItems(d).find(y => y.k === k); if(!x) return;
+  const rows = d.sent.concat(d.draft ? [d.draft] : []).map(b => ({ b, s:(b.summary || []).find(y => y.wo_row === k) })).filter(y => y.s).reverse();
+  const f = (a, v) => '<div><small>' + a + '</small><b>' + esc(v) + '</b></div>';
+  openPanel(x.code + " " + x.desc + (x.floor ? " \u00B7 " + x.floor : ""), '<div class="xfc bpfc">' + f("Estimated", x.est == null ? "-" : bpU(x.est, x.unit)) + f("Billed so far", bpU(x.done, x.unit)) + f(x.left != null && x.left < 0 ? "Over by" : "Left", x.left == null ? "-" : bpU(Math.abs(x.left), x.unit)) + f("Pending due", x.due ? bpU(x.due, x.unit) : "None") + '</div>' +
+    (rows.map(({ b, s }) => { const q = billQty(s).v, kept = DUE_K.filter(z => qn(s[z]) > 0).map(z => DUE_LBL[z] + " " + nq(qn(s[z]))), src = Array.isArray(s.dc_src) && s.dc_src.length ? s.dc_src.map(z => nq(qn(z.q)) + " due from the " + ordinal(z.ra) + " R/A") : qn(s.dc) > 0 ? [nq(qn(s.dc)) + " completed due"] : [];
+      return xRow(b.is_final ? "flag" : "doc", billName(b), [mbRef(s).replace("Ref: ", "").replace(/\s+/g, " "), b.status === "draft" ? "Draft" : "Sent " + ovDay(b.submitted_at)].concat(kept.map(t => "(-) " + t), src.map(t => "(+) " + t)).filter(Boolean).join(" \u00B7 "), '<b class="bpq">' + esc(bpU(q == null || Number.isNaN(q) ? 0 : q, x.unit)) + '</b>'); }).join("") || '<p class="xno">This item is not in any bill yet.</p>'));
+}
+
+/* ---------- pages ---------- */
+async function showPrep(key, sp){
+  closePanel(); key = key || ""; if(!sp && key !== bpKey){ bpF = bpF0(); } bpMax = 40; bpKey = key;
+  if(sp){ bpBack = sp.b || ""; bpMon = sp.m || bpMon; bpF = Object.assign(bpF0(), sp.f); }
+  bpTab(key === "all" ? "all" : key === "due" ? "due" : key.startsWith("it:") && bpBack === "trade" ? "projects" : "ov");
+  const box = $("uPrep"), fresh = !box.firstChild; showUser("prep"); if(!bpMon) bpMon = ovDk().slice(0, 7);
+  if(fresh) box.innerHTML = xBanner({ t:"Overview", s:"Loading..." });
+  try{ await bpLoad(); }catch(e){ if(uStep === "prep" && bpKey === key) box.innerHTML = xBanner({ t:"Overview", s:"Could not load: " + e.message }); return; }
+  if(uStep !== "prep" || bpKey !== key) return;
+  bpPaint(); refreshNc().then(() => { if(uStep === "prep") paintCol(); }).catch(() => {});
+}
+function bpGo(key, f, back){ if(back !== undefined) bpBack = back; bpF = Object.assign(bpF0(), f); bpMax = 40; bpKey = key; bpTab(key === "all" ? "all" : key === "due" ? "due" : "ov"); bpPaint(); document.querySelector("#appView .body").scrollTop = 0; pageChanged(); }
+function bpPaint(){
+  const box = $("uPrep"), a = document.activeElement, id = a && box.contains(a) && a.id, at = id === "bpQ" ? a.selectionStart : null;
+  document.querySelector("#appView .page").append($("ncol"));
+  box.innerHTML = (!bpKey ? bpHome() : bpKey === "all" ? bpAll() : bpKey === "due" ? bpDue() : bpKey.startsWith("it:") ? bpItemPg() : bpListPg()).replace(/>[^<]+/g, t => t.replace(/\b\d\d-\d\d-\d{4}\b/g, '<i class="ovd">$&</i>'));
+  paintCol(); if(id && $(id)){ $(id).focus({ preventScroll:true }); if(at != null) $(id).setSelectionRange(at, at); }
+  const on = (n, f) => box.querySelectorAll("[data-" + n + "]").forEach(x => x.onclick = e => { e.stopPropagation(); f(x.dataset[n]); });
+  on("go", k => bpGo(k)); on("st", k => bpStat(k)); on("mv", v => { bpMon = monthShift(bpMon, +v); bpPaint(); });
+  on("bill", v => bpBill(bpD.by.get(v))); on("line", v => sicTimeline(bpD.by.get(v).b));
+  on("cont", v => { const d = bpDeskOf(v), r = bpReady(d); bpGoOn(d, r.next && r.next[0]); }); on("new", v => bpNew(bpDeskOf(v))); on("desk", v => bpTradePg(bpDeskOf(v))); on("dop", v => bpDueOpen(bpDeskOf(v)));
+  on("where", v => bpGo("all", { st:v })); on("dt", v => bpGo("due", { t:v })); on("itm", v => { const [i, f] = v.split("^"); bpGo("it:" + i, { it:f || "" }, bpKey); });
+  on("pop", v => { const [i, k] = v.split("^"); bpItemPop(bpDeskOf(i), k); }); on("kd", v => { bpF.kd = v; bpPaint(); }); on("more", () => { bpMax += 60; bpPaint(); });
+  on("xls", () => { const t = bpTable(); download(t.f + "-" + todayStr() + ".csv", csv(t.r), "text/csv"); }); on("prn", () => { const t = bpTable(); printTable(t.t, t.r); });
+  if($("bpBk")) $("bpBk").onclick = () => bpBack === "trade" ? bpTradePg(bpDeskOf(bpKey.slice(3))) : bpGo(bpKey.startsWith("it:") ? bpBack : "", {}, "");
+  if($("bpQ")) $("bpQ").oninput = () => { bpF.q = $("bpQ").value; clearTimeout(bpPaint.t); bpPaint.t = setTimeout(() => { if(uStep === "prep") bpPaint(); }, 180); };
+  [["bpSd","d"],["bpSs","st"],["bpSf","fl"]].forEach(([i, k]) => { if($(i)) $(i).onchange = () => { bpF[k] = $(i).value; bpMax = 40; bpPaint(); }; });
+  if($("bpSi")) $("bpSi").onchange = () => { const k = bpKey, f = bpF.it; bpKey = "it:" + $("bpSi").value; if(k !== bpKey) bpF = Object.assign(bpF0(), { it:f }); if(bpBack === "trade") bpBack = ""; bpPaint(); };
+}
+function bpStat(k){
+  if(!bpKey) return k === "way" ? bpGo("all", { st:"way" }) : bpGo("l:" + k);
+  if(bpKey === "due") bpF.t = bpF.t === k || k === "all" ? "" : k; else if(bpKey.startsWith("it:")) bpF.it = bpF.it === k || k === "all" ? "" : k;
+  bpPaint();
+}
+const bpTools = (ph, sel) => '<section class="xcd xtb bptb">' + xSearch("bpQ", ph, bpF.q) + sel + xBtn("", "", "save", 'data-xls="1"', "Download for Excel") + xBtn("", "", "print", 'data-prn="1"', "Print or PDF") + '</section>';
+const bpSel = (id, lab, l, v) => l.length > 1 ? '<select id="' + id + '" aria-label="' + esc(lab) + '">' + l.map(([k, t]) => '<option value="' + esc(k) + '"' + (k === v ? " selected" : "") + '>' + esc(t) + '</option>').join("") + '</select>' : "";
+const bpHit = (...s) => { const q = bpF.q.trim().toLowerCase(); return !q || q.split(/\s+/).every(w => s.join(" ").toLowerCase().includes(w)); };
+
+/* one bill line: opens the bill; the clock opens its timeline */
+function bpRow(x, w){
+  const { b, d } = x, h = b.header || {}, say = b.status === "draft" ? bpReady(d).say : (b.calc || {}).say, why = bpWhy(b), fx = bpFixes(b).length, st = bpState(b), ag = bpAge(b);
+  return '<div class="ovr"><button type="button" class="xrb" data-bill="' + esc(b.id) + '">' + xRow(b.is_final ? "flag" : "doc", d.name + " \u00B7 " + billName(b), [w, h.period_to ? dmy(h.period_from) + " to " + dmy(h.period_to) : "", say != null ? "Say " + n2(say) : "", fx ? bpN(fx, "item") + " corrected" : "", bpAskd(b) ? "Edit request waiting" : "", ag && b.status !== "draft" ? "Here " + (ag === "today" ? "since today" : ag) : "", why ? "\u201C" + why.x + "\u201D" : ""].filter(Boolean).join(" \u00B7 "), xPill(...st)) + '</button>' + xBtn("", "soft", "clock", 'data-line="' + esc(b.id) + '"', "Timeline") + '</div>';
+}
+/* a draft with what it still needs, and one button to the next step */
+const bpChips = r => '<div class="bpck">' + r.st.map(x => '<span class="' + (x[2] ? "ok" : "") + '">' + ico(x[2] ? "check" : "clock", 14, 2) + esc(x[1] + " " + x[3]) + '</span>').join("") + '</div>';
+function bpDraft(d){
+  const b = d.draft, r = bpReady(d), w = bpWhy(b), ag = bpAge(b);
+  return '<div class="bpdr"><div class="bpdh"><button type="button" class="xrb" data-desk="' + esc(d.id) + '">' + xRow(b.is_final ? "flag" : "edit", d.name + " \u00B7 " + billName(b), [r.left ? "" : "Ready to send", r.say != null ? "Say " + n2(r.say) + " so far" : "", "Changed " + (ag === "today" ? "today" : ag + " ago")].filter(Boolean).join(" \u00B7 ")) + '</button>' +
+    (r.next ? xBtn(r.next[1], "dark", "", 'data-cont="' + esc(d.id) + '"') : xPill("Work Order not approved", "amb")) + '</div>' + (w ? '<p class="bpwhy"><b>' + esc(w.p) + ':</b> \u201C' + esc(w.x) + '\u201D</p>' : '') + bpChips(r) + (r.over ? '<p class="bpwhy amb">' + bpN(r.over, "item is", "items are") + ' over the estimated quantity</p>' : '') + '</div>';
+}
+const bpNext = d => '<div class="ovr"><button type="button" class="xrb" data-desk="' + esc(d.id) + '">' + xRow("bill", d.name, [d.wo.firm_name, d.gap > 0 ? "Not billed since " + dmy(d.sq.pfRun) + " (" + bpN(d.gap, "day") + ")" : "Next period starts " + dmy(d.sq.pfRun), d.pr.val ? n2(d.pr.pct) + "% billed" : "", d.dn ? bpN(d.dn, "pending due") : ""].filter(Boolean).join(" \u00B7 ")) + '</button>' + xBtn("Start " + ordinal(d.next) + " R/A", "", "plus", 'data-new="' + esc(d.id) + '"') + '</div>';
+const bpNone = t => '<p class="xno">' + ico("check", 18) + t + '</p>', bpBar = (l, n, top, attr, own) => '<button type="button" class="ovb' + (own ? " own" : "") + '" ' + attr + '><span>' + esc(l) + '</span><i><i style="width:' + Math.round(n / Math.max(1, top) * 100) + '%"></i></i><b>' + n + '</b></button>';
+
+function bpHome(){
+  const dr = bpDrafts(), rd = dr.filter(d => d.wo && !bpReady(d).left).length, fx = bpFix(), st = bpStart(), wy = bpWay(), slow = wy.reduce((m, x) => Math.max(m, ageDays(bpSince(x.b))), 0), inSt = s => bpD.all.filter(x => x.b.status === s);
+  let h = xBanner({ t:"Overview", s:[bpN(dr.length, "draft"), bpN(st.length, "bill") + " can start"].join(" \u00B7 "), stats:xStats([
+    { k:"fix", i:"back2", l:"To fix", n:fx.length, s:fx.length ? "Do these first" : "Nothing came back", t:fx.length ? "red" : "" },
+    { k:"draft", i:"edit", l:"Drafts", n:dr.length, s:rd ? rd + " ready to send" : dr.length ? "Not finished" : "None", t:dr.length ? "amb" : "" },
+    { k:"start", i:"plus", l:"Can start", n:st.length, s:st.length && st[0].gap > 0 ? "Longest wait: " + bpN(st[0].gap, "day") : "Work Orders ready", t:"blu" },
+    { k:"way", i:"play", l:"On the way", n:wy.length, s:wy.length ? "Longest: " + (slow < 1 ? "today" : bpN(slow, "day")) : "None" }]) });
+  const cD = '<section class="xcd ov1">' + xHead("Drafts", dr.length > 4 ? xLink("View all " + dr.length, 'data-go="l:draft"') : "") + (dr.slice(0, 4).map(bpDraft).join("") || bpNone("No bill is in progress.")) + '</section>';
+  const cS = '<section class="xcd ov3">' + xHead("Next bills", st.length > 5 ? xLink("View all " + st.length, 'data-go="l:start"') : "") + (st.slice(0, 5).map(bpNext).join("") || '<p class="xno">No Work Order is waiting for a new bill.</p>') + '</section>';
+  const W = BP_ST.slice(1).map(([s, l]) => s === "approved" ? [s, "Approved in " + ovMn(bpD.now), inSt(s).filter(x => bpMonOf((x.b.apr_sign || {}).at || x.b.updated_at) === bpD.now).length] : [s, l, inSt(s).length]), top = Math.max(...W.map(x => x[2]));
+  const cW = '<section class="xcd ov4">' + xHead("Where my bills are") + W.map(([s, l, n]) => bpBar(l, n, top, s === "approved" ? 'data-where="appm"' : 'data-where="' + s + '"')).join("") + '</section>';
+  const due = bpD.T.flatMap(d => d.dues).filter(x => x.left > BP_EPS), dn = BP_DUE.map(x => due.filter(y => y.t === x[0]).length), cP = '<section class="xcd ov5">' + xHead("Pending dues", xLink("View all " + due.length, 'data-go="due"')) + BP_DUE.map(([k, l], i) => bpBar(l, dn[i], Math.max(...dn), 'data-dt="' + k + '"')).join("") + '</section>';
+  const Q = bpD.T.filter(d => d.wo && !d.fin && d.sent.length).map(d => { const I = bpItems(d), c = s => I.filter(x => x.st === s).length; return { d, o:c("over"), n:c("near"), z:c("none") }; }).filter(x => x.o || x.n).sort((x, y) => y.o - x.o || y.n - x.n).slice(0, 5);
+  const cQ = '<section class="xcd ov6">' + xHead("Quantities to watch") + (Q.map(x => '<button type="button" class="xrb" data-itm="' + esc(x.d.id) + '^' + (x.o ? "over" : "near") + '">' + xRow("warn", x.d.name, [x.o && x.n ? x.n + " nearly finished" : "", x.z ? x.z + " not billed yet" : ""].filter(Boolean).join(" \u00B7 "), x.o ? xPill(x.o + " over estimate", "red") : xPill(x.n + " nearly finished", "amb")) + '</button>').join("") || bpNone("Every item is within its estimate.")) + '</section>';
+  const cur = bpMon >= bpD.now, first = bpD.all.map(x => bpMonOf(bpD.first.get(String(x.b.id)) || x.b.created_at)).filter(Boolean).sort()[0] || bpD.now, M = Object.keys(BP_MO).map(k => [k, bpMonth(k).length]);
+  const cM = '<section class="xcd ov7" id="bpMt"><div class="xhd ovmh"><h2>' + (cur ? "This month" : "Month") + '</h2><div class="ovmn">' + xBtn("", "", "left", 'data-mv="-1"' + (bpMon <= first ? " disabled" : ""), "Previous month") + '<b>' + esc(monthName(bpMon)) + '</b>' + xBtn("", "", "right", 'data-mv="1"' + (cur ? " disabled" : ""), "Next month") + '</div></div>' + M.map(([k, n]) => bpBar(BP_MO[k][0], n, Math.max(...M.map(x => x[1])), 'data-go="m:' + k + '"')).join("") + '</section>';
+  return h + '<div class="xgr ovg"><div class="xst2">' + cD + '<div id="bpNc" class="ov2 bpnc"></div>' + cS + '</div><div class="xst2">' + cW + cP + cQ + cM + '</div></div>';
+}
+function bpListPg(){
+  const [k, a] = bpKey.split(":"); let t, s = "", l;
+  if(k === "m"){ const L = bpMonth(a); t = BP_MO[a][0]; s = monthName(bpMon) + " \u00B7 " + bpN(L.length, "bill");
+    l = L.map(x => bpRow(x, ovDay(x.at)) + (a === "cor" ? '<div class="bpfx">' + bpFixes(x.b).map(f => '<p><b>' + esc(f.s.code + " " + f.s.desc + (f.s.floor ? " \u00B7 " + f.s.floor : "")) + '</b><span><s>' + esc(nq(f.o)) + '</s> ' + esc(bpU(f.n, f.s.unit)) + (f.why ? ' \u00B7 ' + esc(f.why) : '') + '</span></p>').join("") + '</div>' : "")); }
+  else if(a === "fix"){ const L = bpFix(); t = "To fix"; s = bpN(L.length, "bill"); l = L.map(x => x.b.status === "draft" ? bpDraft(x.d) : bpRow(x)); }
+  else if(a === "draft"){ const L = bpDrafts(); t = "Drafts"; s = bpN(L.length, "draft"); l = L.map(bpDraft); }
+  else { const L = bpStart(); t = "Can start"; s = bpN(L.length, "Work Order"); l = L.map(bpNext); }
+  return xBanner({ back:["Overview", 'id="bpBk"'], here:t, t, s }) + '<section class="xcd ovl">' + (l.join("") || bpNone("Nothing here.")) + '</section>';
+}
+/* ---------- All Bills ---------- */
+const BP_SF = [["","Everywhere"]].concat(BP_ST, [["way","On the way"],["back","To fix"],["appm","Approved this month"]]);
+const bpDL = () => [["","All Work Orders"]].concat(bpD.T.map(d => [d.id, d.name]));
+function bpAllRows(){
+  const s = bpF.st, last = b => String(b.submitted_at || b.updated_at || b.created_at || "");
+  return bpD.all.filter(({ b, d }) => (!bpF.d || d.id === bpF.d) && (!bpF.kd || (bpF.kd === "fin") === !!b.is_final) && (!s || (s === "way" ? !["draft","approved"].includes(b.status) : s === "back" ? !!bpWhy(b) : s === "appm" ? b.status === "approved" && bpMonOf((b.apr_sign || {}).at || b.updated_at) === bpD.now : b.status === s)) &&
+    bpHit(d.name, pcode(d.p), billName(b), (d.wo || {}).firm_name || "", (d.wo || {}).wo_no || "", bpState(b)[0])).sort((x, y) => (y.b.status === "draft") - (x.b.status === "draft") || last(y.b).localeCompare(last(x.b)) || (y.b.ra_no || 0) - (x.b.ra_no || 0));
+}
+function bpAll(){
+  const L = bpAllRows(), kd = [["","All"],["run","Running"],["fin","Final"]];
+  return xBanner({ t:"All Bills", s:bpN(L.length, "bill") + (L.length < bpD.all.length ? " of " + bpD.all.length : "") }) + bpTools("Search project, trade, firm or bill", bpSel("bpSd", "Work Order", bpDL(), bpF.d) + bpSel("bpSs", "Where", BP_SF, bpF.st) + '<div class="xseg bpsg">' + kd.map(([k, t]) => '<button type="button" data-kd="' + k + '" class="' + (bpF.kd === k ? "on" : "") + '" aria-pressed="' + (bpF.kd === k) + '">' + t + '</button>').join("") + '</div>') +
+    '<section class="xcd ovl">' + (L.slice(0, bpMax).map(x => bpRow(x, x.b.status === "draft" ? "" : "Sent " + ovDay(x.b.submitted_at))).join("") || '<p class="xno">No bill matches.</p>') + (L.length > bpMax ? '<button type="button" class="xmore" data-more="1">Show more (' + (L.length - bpMax) + ')</button>' : '') + '</section>';
+}
+/* ---------- Pending Dues ---------- */
+const bpDueRows = t => bpD.T.flatMap(d => d.dues).filter(x => (!bpF.d || x.d.id === bpF.d) && (!t || x.t === t) && bpHit(x.d.name, x.s.code, x.s.desc, x.s.floor || "", ordinal(x.ra)));
+function bpDue(){
+  const A = bpDueRows(""), c = t => A.filter(x => x.left > BP_EPS && (!t || x.t === t)).length, L = bpDueRows(bpF.t), G = new Map(); L.forEach(x => { if(!G.has(x.d)) G.set(x.d, []); G.get(x.d).push(x); });
+  const ds = bpD.T.filter(d => d.dues.length), old = A.filter(x => x.left > BP_EPS).reduce((m, x) => Math.max(m, ageDays(x.at)), 0);
+  return xBanner({ t:"Pending Dues", s:c("") ? bpN(c(""), "due") + " not given yet \u00B7 oldest " + bpN(old, "day") : "Every due has been given", stats:xStats([{ k:"all", i:"list", l:"All", n:c(""), s:"Not given yet" }].concat(BP_DUE.map(([k, l, tn], i) => ({ k, i:["clock","see","flag"][i], l, n:c(k), s:["Work not done","Work with a fault","Kept for the Final"][i], t:c(k) ? tn : "" }))), bpF.t || "all") }) +
+    bpTools("Search item, floor or project", bpSel("bpSd", "Work Order", [["","All Work Orders"]].concat(ds.map(d => [d.id, d.name])), bpF.d)) +
+    ([...G].map(([d, l]) => '<section class="xcd">' + xHead(d.name, xBtn(d.draft ? "Open " + ordinal(d.draft.ra_no) + " R/A" : "Start " + ordinal(d.next) + " R/A", d.draft ? "dark" : "", d.draft ? "" : "plus", 'data-dop="' + esc(d.id) + '"' + (d.draft || d.can ? "" : " disabled")), l.length) + l.map(x => '<button type="button" class="xrb" data-pop="' + esc(d.id + "^" + x.k) + '">' + xRow({ inc:"clock", obs:"see", fin:"flag" }[x.t], x.s.code + " " + x.s.desc, [x.s.floor, "Kept in the " + ordinal(x.ra) + " R/A, " + ovDay(x.at), BP_DUE.find(y => y[0] === x.t)[1], x.here > 0 ? bpU(x.here, x.s.unit) + " in the " + ordinal(d.draft.ra_no) + " R/A draft" : "", x.left > BP_EPS && r3(x.q - x.left - x.here) > BP_EPS ? "part of " + nq(x.q) : ""].filter(Boolean).join(" \u00B7 "), x.left > BP_EPS ? '<b class="bpq">' + esc(bpU(x.left, x.s.unit)) + '</b>' : xPill("In the draft", "grn")) + '</button>').join("") + '</section>').join("") || '<section class="xcd">' + bpNone("No pending due here.") + '</section>');
+}
+/* ---------- item balance of one Work Order ---------- */
+const BP_IT = { none:"Not billed yet", part:"In progress", near:"Nearly finished", over:"Over the estimate" };
+function bpItemRows(d){ return bpItems(d).filter(x => (!bpF.it || x.st === bpF.it) && (!bpF.fl || String(x.floor || "") === bpF.fl) && bpHit(x.code, x.desc, x.floor || "")); }
+function bpItemPg(){
+  const d = bpDeskOf(bpKey.slice(3)); if(!d) return xBanner({ back:["Overview", 'id="bpBk"'], here:"Item balance", t:"Item balance", s:"This Work Order is not available" });
+  const I = bpItems(d), c = s => I.filter(x => x.st === s).length, L = bpItemRows(d), fl = [...new Set(I.map(x => String(x.floor || "")).filter(Boolean))], q = v => v == null ? "-" : nq(v), cell = (l, v, k) => '<td data-l="' + l + '"' + (k ? ' class="' + k + '"' : "") + '>' + v + '</td>';
+  return xBanner({ back:[bpBack === "trade" ? d.tr + " Bills" : "Back", 'id="bpBk"'], here:"Item balance", t:"Item balance", s:d.name + " \u00B7 " + bpN(I.length, "item") + (d.last ? " \u00B7 billed up to the " + ordinal(d.last.ra_no) + " R/A" : ""), stats:xStats([{ k:"none", i:"list", l:BP_IT.none, n:c("none"), s:"No quantity yet" }, { k:"part", i:"play", l:BP_IT.part, n:c("part"), s:"Below 90%", t:"blu" }, { k:"near", i:"check", l:BP_IT.near, n:c("near"), s:"90% to 100%", t:"grn" }, { k:"over", i:"warn", l:BP_IT.over, n:c("over"), s:c("over") ? "Check the quantity" : "None", t:c("over") ? "red" : "" }], bpF.it) }) +
+    bpTools("Search item code or name", bpSel("bpSf", "Floor", [["","All floors"]].concat(fl.map(x => [x, x])), bpF.fl) + bpSel("bpSi", "Work Order", bpD.T.filter(x => x.wo).map(x => [x.id, x.name]), d.id)) +
+    '<section class="xcd bpiw">' + (L.length ? '<table class="bpit"><thead><tr><th>Item</th><th>Floor</th><th>Estimated</th><th>Billed</th>' + (d.draft ? '<th>In draft</th>' : '') + '<th>Left</th><th>Progress</th><th>Pending due</th></tr></thead><tbody>' + L.map(x => '<tr data-pop="' + esc(d.id + "^" + x.k) + '"><td class="nm"><button type="button">' + esc(x.code + " " + x.desc) + '</button><small>' + esc(x.unit || "") + '</small></td>' + cell("Floor", esc(x.floor || "-"), "l") + cell("Estimated", q(x.est)) + cell("Billed", q(x.done)) + (d.draft ? cell("In draft", x.now == null ? "-" : nq(x.now)) : "") + cell("Left", x.left != null && x.left < 0 ? "Over " + nq(-x.left) : q(x.left), x.st === "over" ? "red" : "") + cell("Progress", x.pct == null ? "-" : '<span class="bpbr"><i style="width:' + Math.min(100, x.pct) + '%"></i></span>' + n2(x.pct) + "%", x.st === "over" ? "red" : "") + cell("Pending due", x.due ? nq(x.due) : "-") + '</tr>').join("") + '</tbody></table>' : '<p class="xno">No item matches.</p>') + '</section>';
+}
+/* ---------- Excel / print: exactly the lines on the screen ---------- */
+function bpTable(){
+  if(bpKey === "all") return { t:"All Bills", f:"bills", r:[["Project","Code","Trade","Bill","Kind","Period from","Period to","Sent","Where","Days there","Bill amount","SD","Net payable","Say","Approved"]].concat(bpAllRows().map(({ b, d }) => { const h = b.header || {}, c = b.status === "draft" ? {} : b.calc || {}, m = v => v == null ? "" : n2(v); return [d.p.name, pcode(d.p), d.tr, billName(b), b.is_final ? "Final" : "Running", dmy(h.period_from), dmy(h.period_to), b.status === "draft" ? "" : ovDay(b.submitted_at), bpState(b)[0], b.status === "approved" ? "" : ageDays(bpSince(b)), m(c.total), m(c.sd), m(c.net), m(c.say), b.status === "approved" ? ovDay((b.apr_sign || {}).at || b.updated_at) : ""]; })) };
+  if(bpKey === "due") return { t:"Pending Dues", f:"pending-dues", r:[["Project","Trade","Item","Description","Floor","Kind of due","Kept in","Kept on","Kept quantity","In the draft","Still pending","Unit"]].concat(bpDueRows(bpF.t).map(x => [x.d.p.name, x.d.tr, x.s.code, x.s.desc, x.s.floor || "", BP_DUE.find(y => y[0] === x.t)[1], ordinal(x.ra) + " R/A", ovDay(x.at), nq(x.q), x.here ? nq(x.here) : "", nq(x.left), x.s.unit || ""])) };
+  const d = bpDeskOf(bpKey.slice(3)); return { t:"Item balance \u00B7 " + d.name, f:"item-balance-" + d.p.id + "-" + d.tr.replace(/\W+/g, "-"), r:[["Item","Description","Floor","Unit","Estimated","Billed","In the draft","Left","Progress %","Pending due"]].concat(bpItemRows(d).map(x => [x.code, x.desc, x.floor || "", x.unit || "", x.est == null ? "" : nq(x.est), nq(x.done), x.now == null ? "" : nq(x.now), x.left == null ? "" : x.left < 0 ? "Over " + nq(-x.left) : nq(x.left), x.pct == null ? "" : n2(x.pct), x.due ? nq(x.due) : ""])) };
+}
+
+/* ---------- project page: more on each trade card (no money, as agreed) ---------- */
+function bpCard(p, tr, bls, wos){
+  const raw = (wos || []).find(w => w.trade === tr), l = (bls || []).filter(b => b.trade === tr), d = bpDesk(p, tr, raw, l), P = [];
+  if(d.draft) P.push(bpWhy(d.draft) ? [ordinal(d.draft.ra_no) + " R/A to fix", "red"] : [ordinal(d.draft.ra_no) + " R/A draft", "amb"]); else if(d.can) P.push([ordinal(d.next) + " R/A can start", "blu"]);
+  const back = d.sent.filter(b => bpWhy(b)).length; if(back) P.push([bpN(back, "bill") + " to fix", "red"]);
+  if(d.fin) P.push(["Final Bill sent", "grn"]); if(d.dn) P.push([bpN(d.dn, "pending due"), ""]); if(!d.wo && raw && !raw.draft) P.push([RC_LBL[raw.rate_status] || "Waiting for rate check", "amb"]);
+  return (d.wo && d.pr.val ? '<span class="bppg"><span class="bpbr"><i style="width:' + Math.min(100, d.pr.pct) + '%"></i></span>' + n2(d.pr.pct) + '% billed</span>' : '') + (P.length ? '<span class="xpls">' + P.map(x => xPill(...x)).join("") + '</span>' : '');
+}
+/* ---------- trade page: the Work Order's facts, tools and what the draft still needs ---------- */
+async function bpTradeTop(tr){
+  const top = $("bpTop"), p = wsProject, { data } = await sb.from("work_orders").select("*").eq("project_id", p.id).eq("trade", tr); if(uStep !== "bills" || uRole !== "bill" || bpTrade !== tr) return;
+  const raw = (data || [])[0], d = bpDesk(p, tr, raw, bpTradeAll || []), w = d.wo, f = (a, v) => '<div><small>' + a + '</small><b>' + v + '</b></div>';
+  top.innerHTML = !w ? '<section class="xcd">' + xRow("warn", "No approved Work Order", raw && !raw.draft ? RC_LBL[raw.rate_status] || "Waiting for rate check" : "The Work Order Preparer has not submitted it yet") + '</section>' :
+    '<section class="xcd bpwo"><div class="xhd"><h2>' + esc(w.firm_name || "Work Order") + '</h2><div class="xacts">' + xBtn("Work Order", "", "docs", 'id="bpTw"') + xBtn("Item balance", "", "chart", 'id="bpTi"') + xBtn("Pending dues " + d.dn, "", "clock", 'id="bpTd"') + '</div></div><div class="xfc">' +
+      f("W/O No.", esc(w.wo_no || "-")) + f("W/O Date", esc(dmy(w.wo_date))) + f("SD", (numEmpty(w.sd_pct) || Number(w.sd_pct) ? pctTxt(numEmpty(w.sd_pct) ? 10 : w.sd_pct) + "%" : "Not applicable") + (d.pr.lim != null ? " \u00B7 limit " + n0(d.pr.lim) : "")) + f(d.fin ? "Bills" : d.draft ? "Period starts" : "Next period starts", d.fin ? "Closed" : esc(dmy(d.draft && d.draft.is_final ? String(w.wo_date).slice(0, 10) : d.sq.pfRun))) +
+      f("Work Order value", d.pr.val ? n2(d.pr.val) : "-") + f("Billed so far", n2(d.pr.billed)) + f("SD held", n2(d.pr.sdH)) + f("Progress", '<span class="bpbr"><i style="width:' + Math.min(100, d.pr.pct) + '%"></i></span>' + n2(d.pr.pct) + "%") + '</div></section>';
+  const go = (k, f2) => { bpF = Object.assign(bpF0(), f2); showPrep(k, { k, b:k === "due" ? "" : "trade", m:bpMon, f:bpF }); };
+  if(w){ $("bpTw").onclick = () => bpWo(tr); $("bpTi").onclick = () => go("it:" + d.id); $("bpTd").onclick = () => go("due", { d:d.dues.length ? d.id : "" }); }
+  const wr = document.querySelector("#ubList .drwrap"); if(d.draft && w && wr){ const r = bpReady(d), e = document.createElement("div"); e.className = "bpdc"; e.innerHTML = bpChips(r) + (r.next ? xBtn(r.next[1], "dark", "", 'id="bpDn"') : ""); wr.after(e); if($("bpDn")) $("bpDn").onclick = () => bpGoOn(d, r.next[0]); }
+  await contactsPanel(p.id, $("uBills")).catch(() => {}); document.querySelectorAll("#uBills .contacts .urow").forEach(x => { const m = (x.querySelector("small").textContent.match(/^Contractor \u00B7 (.*)$/) || [])[1]; if(m && m !== tr) x.remove(); });
+}
+function prepSetup(){
+  const t = document.createElement("div"); t.id = "bpTop"; document.querySelector("#uBills > .gpanel").before(t);
+  const ot = openTradeBills; openTradeBills = async function(tr){ $("bpTop").innerHTML = ""; const c = document.querySelector("#uBills .contacts"); if(c) c.remove(); if(uRole === "bill") bpTab("projects"); await ot(tr); if(uRole === "bill" && uStep === "bills") await bpTradeTop(tr); };
+  const ob = openBpTrades; openBpTrades = function(m){ if(uRole === "bill") bpTab("projects"); return ob(m); };
+  $("rtOv").onclick = () => uRole === "bill" ? showPrep("") : showOver(); $("rtAll").onclick = () => { bpF = bpF0(); showPrep("all"); }; $("rtDue").onclick = () => { bpF = bpF0(); showPrep("due"); };
+}
+prepSetup();
+
 /* ================= wiring of the new look (runs once, after the app's own wiring) ================= */
 function uiReset(){   /* a new sign-in starts with empty pages, never with the last person's */
-  woAt = 0; woLite = []; prbs = []; actsL = []; trdView = "list"; trdFilt = null; trdQ = ""; trdUse = {}; prjFilt = null; accQuick = null; accMode = null; ncTab = "page"; ncFilt = null; ncWhat = null; ncPage = "all"; uStep = "";
-  document.querySelector("#appView .page").append($("ncol")); $("ncol").innerHTML = ""; ["adHome","tradeBody","pfeed","accFeed","resets","uRoleGrid","uToday","uFeed","pdList"].forEach(i => { $(i).innerHTML = ""; });
+  woAt = 0; woLite = []; prbs = []; actsL = []; trdView = "list"; trdFilt = null; trdQ = ""; trdUse = {}; prjFilt = null; accQuick = null; accMode = null; ncTab = "page"; ncFilt = null; ncWhat = null; ncPage = "all"; uStep = ""; ncAll = false; ovMon = ovKey = ""; ovD = null; bpReset();
+  document.querySelector("#appView .page").append($("ncol")); $("ncol").innerHTML = ""; ["adHome","tradeBody","pfeed","accFeed","resets","uRoleGrid","uToday","uFeed","pdList","uOver","uPrep"].forEach(i => { $(i).innerHTML = ""; });
 }
 const TOOL_T = { overview:["Overview","chart"], activity:["Activity log","clock"], settings:["Settings","tools"], access:["Admin access","shield"], backup:["Backup & reports","save"], create:["Create account","plus"] };
 function formBanner(){
@@ -12532,11 +13006,13 @@ function spotNow(){
   Object.assign(s, { r:uRole, s:uStep, pid:wsProject && wsProject.id, bp:bpMode, z:[curStatus, curZone], tb:($("roleTabs").querySelector(".tab.on") || { dataset:{} }).dataset.rt || "" });
   if(uStep === "projects") s.q = $("uSearch").value;
   if(uStep === "pend"){ s.tm = $("rtTeam").classList.contains("on"); s.pp = pendPid; }
+  if(uRole === "sic"){ s.om = ovMon; if(uStep === "over") s.ov = ovKey; }
+  if(uStep === "prep") s.bk = bpSpot();
   if(uStep === "est"){ s.tr = wsTrade; s.vo = viewOnly; }
   if(uStep === "rate"){ s.id = rcCur && rcCur.id; s.f = rcFrom; }
   if(["bills","billwo","billsum","labour"].includes(uStep)) s.tr = bpTrade;
   if(uStep === "billwo") s.on = bwOnlyNew;
-  if(uStep === "billsum" || uStep === "labour"){ s.id = bwBill && bwBill.id; s.f = lbFrom; s.l = viewFrom && viewFrom.label; s.pp = pendPid; s.fr = uStep === "labour" && vis("pnModal") && /^FR form/.test($("pnTitle").textContent); }
+  if(uStep === "billsum" || uStep === "labour"){ s.id = bwBill && bwBill.id; s.f = lbFrom; s.l = viewFrom && viewFrom.label; s.ov = viewFrom && viewFrom.ov; s.bk = viewFrom && viewFrom.bk; s.pp = pendPid; s.fr = uStep === "labour" && vis("pnModal") && /^FR form/.test($("pnTitle").textContent); }
   return s;
 }
 function spotKeep(){ if(me && !spotBusy && !vis("loginView")) try{ ssSet(SPOT_K, JSON.stringify(spotNow())); }catch(_){} }
@@ -12571,7 +13047,7 @@ async function spotBill(s, k){
     if((bwBill.summary || []).length) openBillSum(); return;
   }
   const list = { con:showConPending, inch:showInchPending, rate:() => showPending() }[k] || showHoPending;
-  const from = k === "bill" || !s.l || s.l === s.tr + " Bills" ? { label:s.tr + " Bills", back:() => openTradeBills(s.tr) } : { label:s.l, back:() => s.l === "My work" ? showMyWork() : list(s.pp || undefined) };
+  const from = k === "sic" && s.ov != null ? { label:s.l, ov:s.ov, back:() => showOver(s.ov) } : k === "bill" && s.bk ? bpFrom(s.bk) : k === "bill" || !s.l || s.l === s.tr + " Bills" ? { label:s.tr + " Bills", back:() => openTradeBills(s.tr) } : { label:s.l, back:() => s.l === "My work" ? showMyWork() : list(s.pp || undefined) };
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on"));
   await openBillView(b, from);
   if(s.s === "billsum") openBillSum(); else if(s.fr && $("lbFR") && vis("lbFR") && !$("lbFR").classList.contains("froff")) $("lbFR").click();
@@ -12582,6 +13058,9 @@ async function spotOpen(s){
   const mine = pid => k === "con" ? conMem.some(m => String(m.project_id) === String(pid)) : roleProjectsFor(k).some(p => String(p.id) === String(pid));
   const list = () => { if(k === "con") conShowProjects(); else if(vis("roleTabs")) document.querySelector('#roleTabs [data-rt="projects"]').click(); };
   if(s.s === "hint") return;
+  if(k === "sic" && s.om) ovMon = s.om;
+  if(s.s === "over") return showOver(s.ov);
+  if(s.s === "prep") return showPrep(s.bk && s.bk.k, s.bk);
   if(s.s === "pend"){ if(s.tm && ["sic","chk"].includes(k)) return k === "chk" ? showMyWork() : showTeam(); return k === "rate" ? undefined : ({ con:showConPending, inch:showInchPending }[k] || showHoPending)(s.pp && mine(s.pp) ? s.pp : undefined); }
   if(s.s === "projects"){ list(); if(s.q){ $("uSearch").value = s.q; renderMyProjects(); } return; }
   if(s.s === "rate"){ await openRateCheck(s.id, s.f); return; }
@@ -12591,9 +13070,10 @@ async function spotOpen(s){
   if(k === "wo") return openWsProject(p.id, s.s === "est" ? s.tr : undefined);
   if(k === "rate" && s.s === "trades") return openRateProject(p.id);
   if(k === "con" && s.tr && !conTrades(p.id).includes(s.tr)) return openInchProject(p.id);
-  if(["billhome","inchp","work"].includes(s.s)) return openFromFeed(p.id);
+  if(["inchp","work"].includes(s.s)) return openFromFeed(p.id);
   if(s.s === "trades") { await openFromFeed(p.id); return s.bp ? openBpTrades(s.bp) : undefined; }
   if(s.s === "est"){
+    if(k === "bill"){ wsProject = p; return bpWo(s.tr); }
     await openFromFeed(p.id); if(k === "con") return openConWO(s.tr);
     await openBpTrades(s.bp || "wo"); const t = [...$("uTrGrid").querySelectorAll(".trbtn.has")].find(x => x.dataset.trade === s.tr); if(t) t.click(); return;
   }
@@ -12658,7 +13138,8 @@ function stepBack(){   /* true = something was closed or a page was left (or the
   if(!me || seen($("loginView"))){ if(seen($("loginForm"))) return false; showForm("in"); return true; }
   const b = [...document.querySelectorAll("#appView .back,#teamBack")].filter(seen).pop(); if(b) return tap(b);
   if(isStaff()){ if(seen($("adHome"))) return false; return tap($("navHome")); }
-  const t = document.querySelector("#roleTabs .tab.on"); if(seen(t) && t.dataset.rt !== "projects") return tap(document.querySelector('#roleTabs [data-rt="projects"]'));
+  const t = document.querySelector("#roleTabs .tab.on"); if(seen(t) && t === $("rtOv")) return tap($("hLogo"));   /* the first page of the Sectional In-Charge and the Bill Preparer is the Overview */
+  if(seen(t) && t.dataset.rt !== "projects") return tap(["sic","bill"].includes(uRole) ? $("rtOv") : document.querySelector('#roleTabs [data-rt="projects"]'));
   return false;
 }
 addEventListener("click", e => { if(e.isTrusted) bkArm(); }, true);
