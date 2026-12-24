@@ -2398,6 +2398,12 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
 @media (max-width:560px){.dtc>div{grid-template-columns:1fr 1fr}.dtc span{grid-column:1/-1}}
 @media (min-width:700px){.fbox.dted{width:min(620px,100%)}}
 
+/* All Labour Bills (page of its own): PC / tablet 2 cards in a row, phone 1 */
+#appView .plbgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}#appView .plbgrid .pvrow{padding:16px;border-radius:18px;border-color:#E6E8EC;background:#fff}#appView .plbgrid .pvrow:hover{border-color:#C9CDD3}#appView .plbgrid .pvrow b{font-size:16px}#appView .plbgrid .pvrow span{font-size:13px}
+@media (min-width:700px){#appView .plbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+#plbNo{font-size:14px;color:#25272B}#plbPrv,#plbNxt{min-width:44px}#plbPrv:disabled,#plbNxt:disabled{opacity:.35}#plbMsg:empty{display:none}
+#plbPrv,#plbNxt{justify-content:center;font-size:18px!important}#appView .plbpages .pl{color:#5A5E65}#appView .plbpages svg{box-shadow:0 1px 3px rgba(37,39,43,.18),0 8px 24px rgba(37,39,43,.10)}
+
 </style>
 </head>
 <body>
@@ -2854,6 +2860,18 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
               <button class="pbtn gry sm hide" id="ubsEdit" type="button">&#9998; Edit Again</button>
               <button class="pbtn sm" id="ubsSave" type="button">Save Summary</button>
             </div>
+          </section>
+          <section id="uPlb" class="hide">
+            <div class="toprow pgtools">
+              <button class="back" id="plbBack" type="button">&larr; Back to Summary Book</button>
+              <div class="topbtns hide" id="plbNav">
+                <button class="tosum gry" id="plbPrv" type="button" aria-label="Earlier R/A">&lsaquo;</button><b id="plbNo"></b><button class="tosum gry" id="plbNxt" type="button" aria-label="Later R/A">&rsaquo;</button>
+                <button class="tosum gry" id="plbDl" type="button"><span class="tic" aria-hidden="true">&#11015;</span> Download PDF</button>
+              </div>
+            </div>
+            <div class="pheadbar"><div class="nm"><b id="plbName"></b><span id="plbSub"></span></div></div>
+            <div class="st2" id="plbMsg"></div>
+            <div id="plbBody"></div>
           </section>
           <section id="uBillLB" class="hide">
             <div class="toprow pgtools lbtop">
@@ -4753,7 +4771,7 @@ async function openNeed(n){
   return true;
 }
 function showUser(step){
-  ["roles","projects","work","hint","trades","est","pend","over","prep","prog","reg","rep","rate","inchp","bills","billwo","billsum","labour"].forEach(s => show($({roles:"uRoles",projects:"uProjects",work:"uWork",hint:"uHint",trades:"uTrades",est:"uEst",pend:"uPend",over:"uOver",prep:"uPrep",prog:"uProg",reg:"uReg",rep:"uRep",rate:"uRate",inchp:"uInch",bills:"uBills",billwo:"uBillWO",billsum:"uBillSum",labour:"uBillLB"}[s]), step === s));
+  ["roles","projects","work","hint","trades","est","pend","over","prep","prog","reg","rep","rate","inchp","bills","billwo","billsum","plb","labour"].forEach(s => show($({roles:"uRoles",projects:"uProjects",work:"uWork",hint:"uHint",trades:"uTrades",est:"uEst",pend:"uPend",over:"uOver",prep:"uPrep",prog:"uProg",reg:"uReg",rep:"uRep",rate:"uRate",inchp:"uInch",bills:"uBills",billwo:"uBillWO",billsum:"uBillSum",plb:"uPlb",labour:"uBillLB"}[s]), step === s));
   if(step === "roles") show($("roleTabs"), false);
   $("pageTitle").textContent = step === "roles" ? "Home" : (PROJ_ROLE[uRole] || "Home");
   document.querySelector(".body").scrollTop = 0;
@@ -5158,7 +5176,7 @@ function openBillSum(){
       const r = finalSeed(bwBill.summary || [], dueL.prevBills || []);
       if(r.ch){ try{ await saveBillDraft(r.sum); }catch(_){} }
     }
-    if(!$("uBillSum").classList.contains("hide")){ renderSumRows(); sumLock(); }
+    if(sumOpen()){ renderSumRows(); sumLock(); }
   });
   sumData(b).then(sd => { const el = $("sumPgNo"), eb = $("sumSbNo"), a = sd.no[0], z = sd.no[sd.no.length - 1], two = sbBk(a) !== sbBk(z);
     if(eb) eb.textContent = sbBk(a) + (two ? " to " + sbBk(z) : "");
@@ -5445,7 +5463,7 @@ $("ubsEdit").onclick = () => { sumFrozen = false; renderSumRows(); sumLock(); $(
 function sumAutoSave(){
   clearTimeout(sumAutoT); sumSaveState();
   if(!sumAutoOn()) return;
-  sumAutoT = setTimeout(async () => { if(!bsDirty || $("uBillSum").classList.contains("hide")) return; const okk = await saveSum(true); if(okk){ $("ubsMsg").textContent = "✓ Saved automatically " + new Date().toTimeString().slice(0, 5); sumLiveInfo(); } }, 1800);
+  sumAutoT = setTimeout(async () => { if(!bsDirty || !sumOpen()) return; const okk = await saveSum(true); if(okk){ $("ubsMsg").textContent = "✓ Saved automatically " + new Date().toTimeString().slice(0, 5); sumLiveInfo(); } }, 1800);
 }
 /* Summary editor: items are grouped by their A4 page (same pages as the print). Each page has the Observation / Due for Final switches
    and "Mark this page as completed" (the page locks). Each item shows one line (This bill quantity) until a due is switched on. */
@@ -9797,34 +9815,38 @@ async function plbLoad(){
     return { pb, d }; });
   plbCache = { key, list }; return list;
 }
+/* 24-12-2026: a page of its own (step "plb", section uPlb), no longer a popup. The Summary Book stays as it is underneath (nothing is drawn again), so unsaved typing and the place are kept. */
+let plbAt = null, plbId = null;   /* where the Summary Book stood; the bill that is open (null = the cards) */
+const sumOpen = () => vis("uBillSum") || vis("uPlb");
+function plbHead(back, title, sub){ $("plbBack").innerHTML = ico("left", 16) + '<span>' + esc(back) + '</span>'; $("plbName").textContent = title; $("plbSub").textContent = sub; $("plbMsg").textContent = ""; }
+function plbTop(y){ const b = scBody(); b.scrollTop = y; pageChanged(); }
+function plbClose(){ const a = plbAt || { y:0, x:0 }; plbId = null; showUser("billsum"); const sc = document.querySelector("#uBillSum .xlscroll"); if(sc) sc.scrollLeft = a.x; plbTop(a.y); }
 async function openPrevLbs(){
   const b = bwBill; if(!b || !prevSent().length) return;
-  openPanel("All Labour Bills · " + bpTrade, '<p class="muted">Preparing the Labour Bills...</p>');
-  let list; try{ list = await plbLoad(); }catch(e){ $("pnBody").innerHTML = '<p class="muted">Could not prepare the Labour Bills: ' + esc(e.message) + '</p>'; return; }
-  if(bwBill !== b || !$("pnModal") || $("pnModal").classList.contains("hide")) return;
-  const rows = list.slice().reverse().map(({ pb, d }) => { const h = pb.header || {}, st = (BILL_ST[pb.status] || [pb.status])[0];
-    return '<button type="button" class="pvrow pvcard" data-plb="' + esc(pb.id) + '"><b>' + esc(billName(pb)) + '</b><span class="pvsb">Say Tk ' + esc(d ? n2(d.say) : "-") + '</span><span>' + esc(dmy(h.period_from) + (h.period_to ? " to " + dmy(h.period_to) : "")) + ' · ' + esc(st) + '</span><span class="ar">View &rsaquo;</span></button>'; }).join("");
-  $("pnTitle").textContent = "All Labour Bills · " + bpTrade;
-  $("pnBody").innerHTML = '<p class="muted" style="margin:0 0 10px">View only. Your ' + esc(ordinal(b.ra_no)) + ' R/A' + (b.is_final ? ' &amp; Final' : '') + ' stays open as it is.</p><div class="pvlist">' + rows + '</div>';
-  $("pnBody").scrollTop = 0;
-  $("pnBody").querySelectorAll("[data-plb]").forEach(x => x.onclick = () => showPrevLb(x.dataset.plb));
+  if(!vis("uPlb")){ const sc = document.querySelector("#uBillSum .xlscroll"); plbAt = { y:scBody().scrollTop, x:sc ? sc.scrollLeft : 0 }; showUser("plb"); }
+  plbId = null; show($("plbNav"), false);
+  plbHead("Back to Summary Book", "All Labour Bills · " + bpTrade, wsProject.name + " · before the " + ordinal(b.ra_no) + " R/A" + (b.is_final ? " & Final" : "") + " · view only");
+  $("plbBody").innerHTML = '<p class="muted">Preparing the Labour Bills...</p>'; plbTop(0);
+  let list; try{ list = await plbLoad(); }catch(e){ $("plbBody").innerHTML = '<p class="muted">Could not prepare the Labour Bills: ' + esc(e.message) + '</p>'; return; }
+  if(!bwBill || bwBill.id !== b.id || !vis("uPlb") || plbId != null) return;
+  $("plbBody").innerHTML = '<div class="pvlist plbgrid">' + list.slice().reverse().map(({ pb, d }) => { const h = pb.header || {}, st = (BILL_ST[pb.status] || [pb.status])[0];
+    return '<button type="button" class="pvrow pvcard" data-plb="' + esc(pb.id) + '"><b>' + esc(billName(pb)) + '</b><span class="pvsb">Say Tk ' + esc(d ? n2(d.say) : "-") + '</span><span>' + esc(dmy(h.period_from) + (h.period_to ? " to " + dmy(h.period_to) : "")) + ' · ' + esc(st) + '</span><span class="ar">View &rsaquo;</span></button>'; }).join("") + '</div>';
+  $("plbBody").querySelectorAll("[data-plb]").forEach(x => x.onclick = () => showPrevLb(x.dataset.plb));
 }
 async function showPrevLb(id){
-  const list = await plbLoad(), i = list.findIndex(x => String(x.pb.id) === String(id)), it = list[i]; if(!it) return;
+  const list = await plbLoad(), i = list.findIndex(x => String(x.pb.id) === String(id)), it = list[i]; if(!it || !vis("uPlb")) return;
   const { pb, d } = it;
   if(!d){ toast("Could not prepare this Labour Bill"); return; }
   const N = lbLayout(d).length + (pb.extra_pages || 0), ops = []; for(let k = 0; k < N; k++) ops.push(lbPageOps(d, k, N));
   const svgs = ops.map((o, k) => opsSvg(o, LB.W, LB.H, "Labour Bill page " + (k + 1) + " of " + N));
-  $("pnTitle").textContent = billName(pb) + " · Labour Bill";
-  $("pnBody").innerHTML = '<div class="pvnav"><button type="button" id="plbAll">&larr; All Labour Bills</button><span class="sp"></span><button type="button" id="plbPrv"' + (i > 0 ? '' : ' disabled') + ' aria-label="Earlier R/A">&lsaquo;</button><b>' + esc(ordinal(pb.ra_no)) + ' R/A</b><button type="button" id="plbNxt"' + (i < list.length - 1 ? '' : ' disabled') + ' aria-label="Later R/A">&rsaquo;</button></div>' +
-    '<div class="pnbar"><button type="button" id="plbDl">&#11015; Download PDF</button><span class="pvrg">Legal landscape · Say Tk ' + esc(n2(d.say)) + '</span></div>' +
-    '<div class="pdfpages plbpages">' + svgs.map((s, k) => s + '<div class="pl">Page ' + (k + 1) + ' of ' + N + '</div>').join("") + '</div>';
-  $("pnBody").scrollTop = 0;
+  plbId = pb.id; plbHead("Back to All Labour Bills", billName(pb) + " · Labour Bill", wsProject.name + " · " + bpTrade + " · Say Tk " + n2(d.say) + " · view only");
+  show($("plbNav"), true); $("plbNo").textContent = ordinal(pb.ra_no) + " R/A"; $("plbPrv").disabled = i <= 0; $("plbNxt").disabled = i >= list.length - 1;
+  $("plbBody").innerHTML = '<div class="pdfpages plbpages">' + svgs.map((s, k) => s + '<div class="pl">Page ' + (k + 1) + ' of ' + N + '</div>').join("") + '</div>'; plbTop(0);
   $("plbDl").onclick = () => { const bytes = opsPdf(ops, LB.W, LB.H, "Labour Bill - " + wsProject.name + " - " + bpTrade + " - " + d.ra);
-    savePdfFile(bytes, ("Labour Bill " + pcode(wsProject) + " " + bpTrade + " " + ordinal(pb.ra_no) + " RA").replace(/[^A-Za-z0-9 ._-]/g, "") + ".pdf", $("ubsMsg")); };
-  $("plbAll").onclick = () => openPrevLbs();
-  if(i > 0) $("plbPrv").onclick = () => showPrevLb(list[i - 1].pb.id); if(i < list.length - 1) $("plbNxt").onclick = () => showPrevLb(list[i + 1].pb.id);
+    savePdfFile(bytes, ("Labour Bill " + pcode(wsProject) + " " + bpTrade + " " + ordinal(pb.ra_no) + " RA").replace(/[^A-Za-z0-9 ._-]/g, "") + ".pdf", $("plbMsg")); };
+  $("plbPrv").onclick = () => { if(i > 0) showPrevLb(list[i - 1].pb.id); }; $("plbNxt").onclick = () => { if(i < list.length - 1) showPrevLb(list[i + 1].pb.id); };
 }
+$("plbBack").onclick = () => plbId != null ? openPrevLbs() : plbClose();
 $("ubsAllLb").onclick = () => openPrevLbs();
 /* ================= END LABOUR BILL ================= */
 
@@ -11774,10 +11796,11 @@ function noEmoji(root){
 const mqPhone = matchMedia("(max-width:699px)"), mqCol = matchMedia("(min-width:1180px)");
 const vis = id => { const e = $(id); return !!e && !e.classList.contains("hide"); };
 /* leaving a sheet by the menu asks the same question as its own Back button */
-const sheetDirty = () => (vis("uEst") && wsEstimate && !viewOnly && eDirty && !eLocked) || (vis("uBillSum") && bsDirty) || (vis("uBillWO") && bwChanges().n > 0);
+const sheetDirty = () => (vis("uEst") && wsEstimate && !viewOnly && eDirty && !eLocked) || (sumOpen() && bsDirty) || (vis("uBillWO") && bwChanges().n > 0);
 async function leaveAny(){
   if(vis("uEst") && wsEstimate && !viewOnly && !(await leaveEstimate())) return false;
-  if(vis("uBillSum") && !(await leaveSum())) return false;
+  if(vis("uPlb") && bsDirty) plbClose();   /* unsaved typing: back on the Summary Book, the question comes there */
+  if(sumOpen() && !(await leaveSum())) return false;
   if(vis("uBillWO") && !(await leaveBillWO())) return false;
   return true;
 }
@@ -13820,9 +13843,10 @@ function spotNow(){
   if(uStep === "prep") s.bk = bpSpot();
   if(uStep === "est"){ s.tr = wsTrade; s.vo = viewOnly; }
   if(uStep === "rate"){ s.id = rcCur && rcCur.id; s.f = rcFrom; }
-  if(["bills","billwo","billsum","labour"].includes(uStep)) s.tr = bpTrade;
+  if(["bills","billwo","billsum","plb","labour"].includes(uStep)) s.tr = bpTrade;
   if(uStep === "billwo") s.on = bwOnlyNew;
-  if(uStep === "billsum" || uStep === "labour"){ s.id = bwBill && bwBill.id; s.f = lbFrom; s.l = viewFrom && viewFrom.label; s.ov = viewFrom && viewFrom.ov; s.bk = viewFrom && viewFrom.bk; s.pp = pendPid; s.fr = uStep === "labour" && vis("pnModal") && /^FR form/.test($("pnTitle").textContent); }
+  if(uStep === "plb") s.lb = plbId;
+  if(["billsum","plb","labour"].includes(uStep)){ s.id = bwBill && bwBill.id; s.f = lbFrom; s.l = viewFrom && viewFrom.label; s.ov = viewFrom && viewFrom.ov; s.bk = viewFrom && viewFrom.bk; s.pp = pendPid; s.fr = uStep === "labour" && vis("pnModal") && /^FR form/.test($("pnTitle").textContent); }
   return s;
 }
 function spotKeep(){ if(me && !spotBusy && !vis("loginView")) try{ ssSet(SPOT_K, JSON.stringify(spotNow())); }catch(_){} }
@@ -13854,14 +13878,16 @@ async function spotBill(s, k){
     if(k !== "bill") return openTradeBills(s.tr);
     await openBillWO(); if(!bwBill || String(bwBill.id) !== String(s.id)) return;
     if(s.s === "labour") return openLabourBill(s.f === "wo" ? "wo" : "sum");
-    if((bwBill.summary || []).length) openBillSum(); return;
+    if((bwBill.summary || []).length){ openBillSum(); if(s.s === "plb") await spotPlb(s); } return;
   }
   const list = { con:showConPending, inch:showInchPending, rate:() => showPending() }[k] || showHoPending;
   const from = k === "sic" && s.ov != null ? { label:s.l, ov:s.ov, back:() => showOver(s.ov) } : k === "bill" && s.bk ? bpFrom(s.bk) : k === "bill" || !s.l || s.l === s.tr + " Bills" ? { label:s.tr + " Bills", back:() => openTradeBills(s.tr) } : { label:s.l, back:() => k === "sic" && s.l === "Program" ? showProg() : k === "sic" && s.l === "All Bills" ? showReg(null, true) : k === "sic" && s.l === "Team" ? showTeam(true) : s.l === "My work" ? showMyWork() : list(s.pp || undefined) };
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on"));
   await openBillView(b, from);
-  if(s.s === "billsum") openBillSum(); else if(s.fr && $("lbFR") && vis("lbFR") && !$("lbFR").classList.contains("froff")) $("lbFR").click();
+  if(s.s === "billsum") openBillSum(); else if(s.s === "plb"){ openBillSum(); await spotPlb(s); } else if(s.fr && $("lbFR") && vis("lbFR") && !$("lbFR").classList.contains("froff")) $("lbFR").click();
 }
+/* All Labour Bills (its cards, or one bill): on top of the Summary Book, once the earlier bills are read */
+async function spotPlb(s){ await loadDueLedger(); await openPrevLbs(); if(s.lb != null) await showPrevLb(s.lb); }
 async function spotOpen(s){
   if(s.a) return isStaff() ? spotAdmin(s) : undefined;
   const k = s.r; if(!k || !(await spotRole(k))) return;
