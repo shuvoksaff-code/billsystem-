@@ -11577,7 +11577,8 @@ function wireNotify(){
   nav.onclick = () => { show($("drawer"), false); transferPage(); };
   const bell = document.createElement("button"); bell.type = "button"; bell.id = "hBell"; bell.setAttribute("aria-label","Notifications"); bell.innerHTML = "&#128276;";
   $("menuBtn").parentNode.insertBefore(bell, $("menuBtn")); bell.onclick = openCenter; bell.className = "hide";
-  setInterval(() => { if(me && document.visibilityState === "visible") refreshNc(); }, 20000);
+  setInterval(() => { if(me && document.visibilityState === "visible") ncTick(); }, 20000);
+  document.addEventListener("visibilitychange", () => { if(me && document.visibilityState === "visible") ncTick(); });
 }
 /* ================= 3D: general items (§16, §17) ================= */
 const lsGet = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(_){ return d; } };
@@ -11890,8 +11891,8 @@ const NC_G = [["stop","Work is stopped"],["ap","Waiting for your approval"],["fi
 let ncTab = "page", ncPage = "all", ncWhat = null, ncAll = false;
 function xNote(x, i){ return '<div class="xnt ' + x.g + '">' + xTile(x.i, x.g === "stop" ? "red" : "") + '<div class="xtx"><b>' + esc(x.t) + '</b><span>' + esc(x.s || "") + '</span></div><button type="button" class="xbt ' + ({ stop:"red", ap:"dark" }[x.g] || "") + '" data-nx="' + i + '">' + esc(x.b) + '</button></div>'; }
 function xNotes(list, max, names){
-  let left = max || 1e9, h = "";
-  (names || NC_G).forEach(([g, name]) => { const l = list.filter(x => x.g === g), s = l.slice(0, left); left -= s.length; if(s.length) h += '<div class="xng ' + g + '"><span>' + name + '</span><span>' + l.length + '</span></div>' + s.map(x => xNote(x, list.indexOf(x))).join(""); });
+  let left = max || 1e9, h = "", keep = Math.min(list.filter(x => x.g === "ap").length, Math.ceil(left / 3));   /* a short list always keeps room for what waits for approval */
+  (names || NC_G).forEach(([g, name]) => { if(g === "ap") keep = 0; const l = list.filter(x => x.g === g), s = l.slice(0, left - keep); left -= s.length; if(s.length) h += '<div class="xng ' + g + '"><span>' + name + '</span><span>' + l.length + '</span></div>' + s.map(x => xNote(x, list.indexOf(x))).join(""); });
   return h;
 }
 const xWire = (box, list) => box.querySelectorAll("[data-nx]").forEach(b => b.onclick = () => list[+b.dataset.nx].run());
@@ -11906,6 +11907,14 @@ function placeCol(){
 }
 const NC_NAMES = { projects:"Projects", accounts:"Accounts", trades:"Trades", all:"Pending" };
 let ncTitle = "";
+/* every 20 seconds and when the app comes back to the screen: something new (a signature, a sign-up, a bill) is drawn at once, not only after the next page */
+let ncSig = "";
+const ncState = () => me.id + "|" + ncList.filter(n => !n.done_at).map(n => n.key).sort().join() + "|" + (isStaff() ? sigReqs.map(p => p.id + p.sign_req_at).join() : "");
+async function ncTick(){
+  await refreshNc(); if(!me || ncSig === ncState()) return;
+  if(isStaff() && adminMode()){ const one = vis("rqDetail"); await admLoad(); if(!me) return; if(one && vis("rqDetail")) reqBanner(true); }
+  ncSig = ncState(); paintCol();
+}
 function paintCol(){
   const c = $("ncol"), pg = document.querySelector("#appView .page"); if(!c || !me) return;
   if(!isStaff() || !adminMode()) return paintRoleCol();
@@ -11993,12 +12002,13 @@ function admNeeds(){
   else noCon.forEach(([p, t]) => add("stop", "users", "No contractor: " + t, p.name, "Assign", ["projects","trades"], () => goTeam(p.id, "con"), { pids:[String(p.id)], tr:t }));
   /* waiting for approval */
   const uid = l => (people.find(p => p.login_id === l) || {}).id || null;
-  reqs.filter(r => !expired(r)).forEach(r => { const w = reqWarns(r), rs = r.kind === "reset"; add("ap", rs ? "key" : isConId(r.login_id) ? "users" : "user", rs ? "Password reset: " + upId(r.login_id) : "Sign-up: " + upId(r.login_id), (rs ? (isStaffP(people.find(p => p.login_id === r.login_id)) ? "Admin/Moderator \u00B7 " : "") + ((people.find(p => p.login_id === r.login_id) || {}).full_name || "Unknown") : w.length ? w[0] : r.full_name) + " \u00B7 " + ago(r.requested_at), "Review", ["accounts"], () => { openReqKind("all"); openReq(r.id); }, { uid:uid(r.login_id), tr:r.trade_type || null }); });
-  sigReqs.forEach(p => add("ap", "sign", "New signature", upId(p.login_id) + " \u00B7 " + ago(p.sign_req_at), "Review", ["accounts"], () => openReqKind("sign"), { uid:p.id }));
-  tradeRows.filter(t => t.status === "pending").forEach(t => { const c = tradeClash(t.name, t.id).near; add("ap", "trade", "New trade: " + t.name, (c ? "Similar to " + c.name : t.requested_name || "") + (t.requested_at ? " \u00B7 " + ago(t.requested_at) : ""), "Review", ["trades"], () => openTrades("req"), { tr:c ? c.name : t.name }); });
-  allProjects.filter(p => p.loc_pending).forEach(p => add("ap", "zone", "Project location", p.name + " \u00B7 " + ago(p.loc_pending.at), "Review", ["projects"], () => goTeam(p.id), { pids:[String(p.id)] }));
+  reqs.filter(r => !expired(r)).forEach(r => { const w = reqWarns(r), rs = r.kind === "reset"; add("ap", rs ? "key" : isConId(r.login_id) ? "users" : "user", rs ? "Password reset: " + upId(r.login_id) : "Sign-up: " + upId(r.login_id), (rs ? (isStaffP(people.find(p => p.login_id === r.login_id)) ? "Admin/Moderator \u00B7 " : "") + ((people.find(p => p.login_id === r.login_id) || {}).full_name || "Unknown") : w.length ? w[0] : r.full_name) + " \u00B7 " + ago(r.requested_at), "Review", ["accounts"], () => { openReqKind("all"); openReq(r.id); }, { uid:uid(r.login_id), tr:r.trade_type || null, at:r.requested_at }); });
+  sigReqs.forEach(p => add("ap", "sign", "New signature", upId(p.login_id) + " \u00B7 " + ago(p.sign_req_at), "Review", ["accounts"], () => openReqKind("sign"), { uid:p.id, at:p.sign_req_at }));
+  tradeRows.filter(t => t.status === "pending").forEach(t => { const c = tradeClash(t.name, t.id).near; add("ap", "trade", "New trade: " + t.name, (c ? "Similar to " + c.name : t.requested_name || "") + (t.requested_at ? " \u00B7 " + ago(t.requested_at) : ""), "Review", ["trades"], () => openTrades("req"), { tr:c ? c.name : t.name, at:t.requested_at }); });
+  allProjects.filter(p => p.loc_pending).forEach(p => add("ap", "zone", "Project location", p.name + " \u00B7 " + ago(p.loc_pending.at), "Review", ["projects"], () => goTeam(p.id), { pids:[String(p.id)], at:p.loc_pending.at }));
   /* the person's own work in another role, and a transfer that waits for his answer */
-  ncList.filter(n => !n.done_at && !n.info && (n.role !== "admin")).forEach(n => add("ap", n.xfer ? "swap" : ROLE_SVG[n.role] || "bell", n.title, n.sub || "", n.xfer ? "Answer" : "Open", [], () => openTask(n)));
+  ncList.filter(n => !n.done_at && !n.info && (n.role !== "admin")).forEach(n => add("ap", n.xfer ? "swap" : ROLE_SVG[n.role] || "bell", n.title, n.sub || "", n.xfer ? "Answer" : "Open", [], () => openTask(n), { at:n.at }));
+  out.sort((a, b) => a.g === "ap" && b.g === "ap" ? String(b.at || "").localeCompare(String(a.at || "")) : (a.g === "ap") - (b.g === "ap"));   /* newest first */
   /* to fix */
   const locks = Object.entries(lsGet("bms_lock", {})).filter(([, l]) => l.until > Date.now());
   locks.forEach(([id]) => add("fix", "lock", "Account locked", upId(id) + " \u00B7 5 wrong tries on this device", "Unlock", ["accounts"], () => { lockClear(id); logAct("Unlocked login " + upId(id)); toast("Unlocked"); paintCol(); }, { uid:uid(id) }));
