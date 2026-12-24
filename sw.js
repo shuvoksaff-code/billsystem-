@@ -1,7 +1,7 @@
 /* Bill Management System: service worker (go-live P6).
    Always the newest file from the network; the saved copy is used only when there is no internet.
    Bills, sign-in and every other Supabase request are never touched or saved here. */
-const CACHE = "bms-app-v2";
+const CACHE = "bms-app-v3";
 const FILES = ["./", "manifest.webmanifest", "icon-32.png", "icon-180.png", "icon-192.png", "icon-512.png", "icon-mask-512.png"];
 const LIBS = ["cdn.jsdelivr.net", "unpkg.com"];
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache:"reload" }))))); });
