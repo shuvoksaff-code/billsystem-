@@ -2413,6 +2413,34 @@ body.inwo #appView .me{margin-left:4px;flex:none}#appView #ubwTop button{height:
 @media (max-width:699px){body.inwo #hLogo,body.inwo #appView .me{display:none}body.inwo #ubwTop{gap:6px}#appView #ubwTop button{padding:0 9px!important;font-size:12.5px!important;gap:5px}#appView #ubwTop .tosum .ic{display:none}#ubwToSum{position:relative}#ubwCnt{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;background:#C8161D;color:#fff;font-size:11px}}
 @media (max-width:389px){#appView #ubwTop button{padding:0 7px!important;font-size:12px!important}#appView #ubwTop .back{gap:2px;padding:0 6px 0 3px!important}body.inwo #ubwTop{gap:5px}}
 
+/* ---------- Summary Book: tools in the top line, one clear corner button (Nazmul 24-12-2026) ---------- */
+body.insum #appView #gsBtn{display:none}
+body.insum.sumnn #appView .meinfo{display:none!important}
+#appView .hdr>.sbt{position:static;flex:1 1 0;min-width:0;display:flex;align-items:center;flex-wrap:nowrap;gap:10px;margin:0;padding:0;background:none;transform:none!important}
+body.insum #appView .hdr .me{flex:none;margin-left:0;gap:10px}
+#appView .hdr>.sbt .back{flex:none;min-height:46px;padding:0 12px 0 8px}
+#appView .sbt .topbtns{position:relative;flex:1 1 0;min-width:0;margin:0;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px}
+#appView .sbt .sbmore{display:contents}
+#appView .sbt .tosum,#appView .sbt .astog.xl{flex:none;flex-direction:column;justify-content:center;align-items:center;gap:3px;min-height:48px;min-width:48px;padding:0 5px!important;border:1px solid #DDE0E4;border-radius:11px;font:600 12px/1.1 var(--font)!important;white-space:nowrap;box-sizing:border-box}
+#appView .sbt .tosum.lbb{border-color:#B3C8E6}#appView .sbt .tosum.del{border-color:#E9B4B7}
+#appView .sbt .tic{display:block;height:20px;line-height:0;font-size:0}
+#appView .sbt .astog b{order:2;font:600 12px/1.1 var(--font)}#appView .sbt .astog .sw{order:1;width:46px;height:20px}#appView .sbt .astog .sw::after{width:14px;height:14px}#appView .sbt .astog input:checked+.sw::after{left:29px}
+#appView .sbt #bDel{order:9;margin-left:auto;color:#B3141B;border-color:#E9B4B7}#appView .sbt #bDel:hover{background:#FDECEC}
+#appView .sbt #ubsDots{display:none;order:8}
+#appView .sbt.fold #ubsDots{display:inline-flex;margin-left:auto;min-width:46px}
+#appView .sbt.fold:not(.selm) .sbmore{display:none}
+#appView .sbt.fold.open:not(.selm) .sbmore{display:flex;flex-direction:column;gap:2px;position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:220px;padding:6px;background:#fff;border:1px solid #DDE0E4;border-radius:14px;box-shadow:0 12px 32px rgba(37,39,43,.18)}
+#appView .sbt.fold:not(.selm) .sbmore .tosum:not(.hide){flex-direction:row;justify-content:flex-start;gap:12px;width:100%;min-height:46px;padding:0 12px!important;border-color:transparent;font-size:14px!important;margin:0}
+#appView .sbt.selm .sbmore>:not(#ubsSel),#appView .sbt.selm #ubsToLB,#appView .sbt.selm #ubsAdd,#appView .sbt.selm #ubsDots{display:none}
+@media (max-width:699px){body.insum #hLogo{display:none}#appView .hdr>.sbt{gap:6px}#appView .hdr>.sbt .back{font-size:0!important;gap:0;width:42px;padding:0!important;justify-content:center}}
+#appView .savebar.sbar2{background:none;box-shadow:none;padding:0;margin-top:10px;pointer-events:none;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:nowrap;bottom:10px}body.up #appView .savebar.sbar2{bottom:calc(10px - var(--nb))}
+#appView .savebar.sbar2>*{pointer-events:auto}
+#appView .savebar.sbar2 .pbtn.sm{min-height:46px;min-width:104px;box-shadow:0 4px 14px rgba(37,39,43,.22)}
+#appView #ubsSave:not(.saved){background:#C8161D;border-color:#C8161D;color:#fff}
+#appView .savebar.sbar2 .st2{order:0;flex:0 1 auto;min-width:0;text-align:left;padding:9px 14px;border-radius:12px;background:#fff;border:1px solid #DDE0E4;box-shadow:0 4px 14px rgba(37,39,43,.16)}
+#appView .savebar.sbar2 .st2.bad{background:#FDECEC;border-color:#E9B4B7;color:#B3141B;font-weight:600}#appView .savebar.sbar2 .st2.off{display:none}
+body.insum.sumna #appView .hdr .me{display:none}@media (max-width:699px){#appView .sbt.selm #ubsAutoW{display:none}#appView .sbt.selm .tosum{padding:0 4px!important}}
+
 </style>
 </head>
 <body>
@@ -2816,20 +2844,25 @@ body.inwo #appView .me{margin-left:4px;flex:none}#appView #ubwTop button{height:
             </div>
           </section>
           <section id="uBillSum" class="hide">
-            <div class="toprow pgtools">
+            <div class="toprow pgtools sbt" id="ubsTop">
               <button class="back" id="ubsBack" type="button">&larr; Back</button>
-              <div class="topbtns">
-                <button class="tosum gry" id="ubsPdf" type="button" title="Print the Summary Book on A4 pages"><span class="tic" aria-hidden="true">&#128424;</span> Print (A4)</button>
-                <button class="tosum gry hide" id="ubsSel" type="button" title="Tick items to delete them or to see their pending dues" aria-pressed="false"><span class="tic" aria-hidden="true">&#9745;</span> <span class="stx">Select</span></button>
-                <button class="tosum gry hide" id="ubsSelAll" type="button">Select all</button>
-                <button class="tosum del hide" id="ubsDel" type="button" disabled title="Delete the ticked items from this bill"><span class="tic" aria-hidden="true">&#128465;</span> <span class="dtx">Delete</span></button>
-                <button class="tosum gry hide" id="ubsDue" type="button" disabled title="See the pending dues of the ticked items from earlier R/A bills"><span class="tic" aria-hidden="true">&#9776;</span> View Due Qty</button>
-                <button class="tosum gry hide" id="ubsAllSb" type="button" title="The Summary Books of the earlier R/A bills of this Work Order (view only)"><span class="tic" aria-hidden="true">&#128218;</span> Open All Summary Book</button>
-                <button class="tosum gry hide" id="ubsAllLb" type="button" title="Open All Labour Bills: the Labour Bills of the earlier R/A bills of this Work Order (view only)"><span class="tic" aria-hidden="true">&#128209;</span> Open All Labour Bills</button>
-                <button class="tosum gry hide" id="ubsSrch" type="button" title="Search an Item: its quantities and dues in the earlier R/A bills of this Work Order"><span class="tic" aria-hidden="true">&#128269;</span> Search an Item</button>
-                <button class="tosum gry" id="ubsWO" type="button" title="The whole Work Order of this trade"><span class="tic" aria-hidden="true">&#128203;</span> View Work Order</button>
-                <button class="tosum lbb" id="ubsToLB" type="button"><span class="tic" aria-hidden="true">&#129534;</span> View Labour Bill</button>
+              <div class="topbtns" id="ubsBtns">
+                <div class="sbmore" id="ubsMore">
+                <button class="tosum gry" id="ubsPdf" type="button" title="Print the Summary Book on A4 pages"><span class="tic" data-ic="print" aria-hidden="true"></span><span class="btx">Print</span></button>
+                <button class="tosum gry hide" id="ubsSel" type="button" aria-pressed="false" title="Tick items to delete them or to see their pending dues"><span class="tic" data-ic="check" aria-hidden="true"></span><span class="stx">Select</span></button>
+                <button class="tosum gry hide" id="ubsAllSb" type="button" title="Open All Summary Book: the Summary Books of the earlier R/A bills of this Work Order (view only)"><span class="tic" data-ic="book" aria-hidden="true"></span><span class="btx">Summary Books</span></button>
+                <button class="tosum gry hide" id="ubsAllLb" type="button" title="Open All Labour Bills: the Labour Bills of the earlier R/A bills of this Work Order (view only)"><span class="tic" data-ic="docs" aria-hidden="true"></span><span class="btx">Labour Bills</span></button>
+                <button class="tosum gry hide" id="ubsSrch" type="button" title="Search an Item: its quantities and dues in the earlier R/A bills of this Work Order"><span class="tic" data-ic="search" aria-hidden="true"></span><span class="btx">Search</span></button>
+                <button class="tosum gry" id="ubsWO" type="button" title="View Work Order: the whole Work Order of this trade"><span class="tic" data-ic="list" aria-hidden="true"></span><span class="btx">Work Order</span></button>
+                <button class="tosum gry deld hide" id="bDel" type="button" title="Delete this draft"><span class="tic" data-ic="trash" aria-hidden="true"></span><span class="btx">Delete Draft</span></button>
+                </div>
+                <button class="tosum gry hide" id="ubsSelAll" type="button"><span class="tic" data-ic="cards" aria-hidden="true"></span><span class="atx">Select all</span></button>
+                <button class="tosum del hide" id="ubsDel" type="button" disabled title="Delete the ticked items from this bill"><span class="tic" data-ic="trash" aria-hidden="true"></span><span class="dtx">Delete</span></button>
+                <button class="tosum gry hide" id="ubsDue" type="button" disabled title="See the pending dues of the ticked items from earlier R/A bills"><span class="tic" data-ic="clock" aria-hidden="true"></span><span class="btx">View Due Qty</span></button>
+                <button class="tosum lbb" id="ubsToLB" type="button" title="View Labour Bill"><span class="tic" data-ic="bill" aria-hidden="true"></span><span class="btx">Labour Bill</span></button>
+                <button class="tosum gry" id="ubsAdd" type="button" title="Add more items"><span class="tic" data-ic="plus" aria-hidden="true"></span><span class="btx">Add Items</span></button>
                 <label class="astog xl" id="ubsAutoW" title="Save the Summary Book automatically while you type"><input type="checkbox" id="ubsAuto"><span class="sw"></span><b>AutoSave</b><em id="ubsAutoTxt">On</em></label>
+                <button class="tosum gry" id="ubsDots" type="button" title="More" aria-label="More" aria-expanded="false" aria-controls="ubsMore"><span class="tic" data-ic="more" aria-hidden="true"></span></button>
               </div>
             </div>
             <div class="pheadbar"><div class="nm"><b id="ubsName"></b><span id="ubsSub"></span></div></div>
@@ -2854,10 +2887,9 @@ body.inwo #appView .me{margin-left:4px;flex:none}#appView #ubwTop button{height:
               <div class="xlfoot"><span id="ubsFoot"></span></div>
             </div>
             <div class="savebar sbar2">
-              <button class="pbtn gbtn sm" id="ubsAdd" type="button">&#65291; Add more items</button>
-              <div class="st2" id="ubsMsg"></div>
+              <div class="st2" id="ubsMsg" role="status"></div>
               <button class="pbtn gry sm hide" id="ubsEdit" type="button">&#9998; Edit Again</button>
-              <button class="pbtn sm" id="ubsSave" type="button">Save Summary</button>
+              <button class="pbtn sm" id="ubsSave" type="button">Save</button>
             </div>
           </section>
           <section id="uPlb" class="hide">
@@ -4990,14 +5022,14 @@ async function setFinal(on){ return setBillType(on ? "final" : "run"); }
 /* §16b: only the latest bill of the Work Order; once a later R/A exists, the later bills must be deleted first (newest first) */
 const canReshape = b => uRole === "bill" && !!b && ["draft","inch"].includes(b.status || "draft") && !(bwAll || []).some(x => x.id !== b.id && x.project_id === b.project_id && x.trade === b.trade && (x.ra_no || 0) > (b.ra_no || 0));
 function renderTypeBar(){
-  const el = $("bTypeBar"), b = bwBill, ok = canReshape(b); show(el, ok); if(!ok){ el.innerHTML = ""; return; }
+  const el = $("bTypeBar"), b = bwBill, ok = canReshape(b); show(el, ok); show($("bDel"), ok); sumFit(); if(!ok){ el.innerHTML = ""; return; }
   const t = billType(b), o = ordinal(b.ra_no);
   el.innerHTML = '<span class="btl">Kind of bill</span><div class="seg" role="radiogroup" aria-label="Kind of bill">' +
     [["run", o + " R/A"], ["final", o + " R/A & Final"]].map(([k, l]) => '<button type="button" role="radio" aria-checked="' + (k === t) + '" class="' + (k === t ? 'on' : '') + '" data-bt="' + k + '">' + esc(l) + '</button>').join("") +
-    '</div><button type="button" class="delbill" id="bDel" title="Delete this draft"><span aria-hidden="true">&#128465;</span><span class="dtx"> Delete this draft</span></button>';
+    '</div>';
   el.querySelectorAll("[data-bt]").forEach(x => x.onclick = () => sumSetType(x.dataset.bt));
-  $("bDel").onclick = () => deleteDraft();
 }
+$("bDel").onclick = () => deleteDraft();
 async function takeBackFirst(what){
   const b = bwBill; if((b.status || "draft") === "draft") return true;
   if(!(await uiConfirm("The " + billName(b) + " is with the Project In-Charge. To " + what + ", it is taken back to you first (it leaves the In-Charge's list until you send it again). Continue?", "Take back and continue"))) return false;
@@ -5116,6 +5148,7 @@ function openBillSum(){
   $("ubsHelp").innerHTML = b.is_final ? '<span><b>Final Bill:</b> the quantities of the earlier R/A bills come in by themselves with their MB page. Enter only the <b>Completed work</b> (new work since the last bill) with its MB reference. Pending dues are added as <b>(+) Completed due</b>. <b>This bill quantity (Total)</b> = earlier bills + Completed work + Completed due.</span>'
     : '<span>For each item, enter the MB reference, <b>Total Quantity</b> and <b>(-) Due for Incomplete</b>. To give a due kept in an earlier bill, press <b>Open All Summary Book</b>, open that bill and press <b>Add this due</b>. <b>This bill quantity</b> = Total − Due + Completed due. Sums like 20*30+15 work.</span>';
   $("ubsSub").textContent = p.name + " (" + (pcode(p)) + ") · " + bpTrade;
+  sumFail = false; clearTimeout(sumFlash); sumFlash = null;
   const inp = (k, ph, w, type) => '<input class="sumi hd" data-h="' + k + '" type="' + (type || "text") + '"' + (k === "mb_no" || k === "mb_page" ? ' inputmode="numeric"' : '') + ' value="' + esc(h[k] || "") + '" placeholder="' + ph + '" style="width:' + w + '" aria-label="' + ph + '">';
   $("sumHead").innerHTML =
     '<tr class="h1"><td colspan="6">Asset Developments &amp; Holdings Ltd.</td></tr><tr class="h2"><td colspan="6">91 Gulshan Avenue, Gulshan, Dhaka</td></tr>' +
@@ -5147,7 +5180,7 @@ function openBillSum(){
   $("ubsAuto").checked = sumAutoPref(); $("ubsAutoTxt").textContent = sumAutoPref() ? "On" : "Off";
   $("ubsBack").innerHTML = ico("left", 16) + (sumRO || sumChk ? "Labour Bill" : "Back");
   sumSaveState();
-  if(sumRO) $("ubsMsg").textContent = "View only: this bill has been sent.";
+  if(sumRO){ $("ubsSub").textContent += " · View only"; $("ubsMsg").textContent = "View only: this bill has been sent."; }
   if(sumChk) $("ubsMsg").textContent = b.is_final ? "Final Bill check: the earlier R/A quantities and dues are locked. Check only the Completed work and the new items (marked CHECK / NEW) against the MB. The engineer's numbers stay struck through in red."
     : "Check mode: change Total, Due or MB page where the site differs. The engineer's numbers stay struck through in red.";
   if(sumChk && b.is_final) $("ubsHelp").innerHTML = '<span><b>Final Bill check:</b> the earlier R/A quantities were checked in their own bills and the dues come in by themselves, so they are locked. Check only the items marked <b>CHECK</b> (Completed work) and <b>NEW</b> (first time in this bill) against the MB, and correct the quantity or the MB page if needed.</span>';
@@ -5410,22 +5443,36 @@ function sumLiveInfo(){
 let sumAutoT = null;
 const sumAutoPref = () => { try{ return localStorage.getItem("bms_sumAuto") !== "0"; }catch(_){ return true; } };
 const sumAutoOn = () => mbCarryOn() && sumAutoPref();
+/* the one button at the bottom right. AutoSave on: not there, only when a save did not work. AutoSave off: red "Save" -> green "✓ Saved" (1.5 s) -> "Edit Again".
+   The checker has no AutoSave: his button is always there, red or green */
+let sumFail = false, sumFlash = null, sumMsgT = null;
 function sumSaveState(){
   const b = $("ubsSave"); if(!b || !bwBill) return;
-  const saved = !bsDirty;
-  b.classList.toggle("saved", saved); b.innerHTML = saved ? "Saved &#10003;" : (sumChk ? "Save Corrections" : "Save Summary");
-  b.setAttribute("aria-label", saved ? "Saved" : b.textContent);
-  show($("ubsEdit"), sumFrozen && !sumRO);
-  const live = $("sumLive"); if(live) sumLiveInfo();
+  const saved = !bsDirty; if(saved) sumFail = false;
+  if(!sumFrozen && sumFlash){ clearTimeout(sumFlash); sumFlash = null; }
+  b.classList.toggle("saved", saved); b.innerHTML = saved ? "&#10003; Saved" : "Save"; b.setAttribute("aria-label", saved ? "Saved" : "Save");
+  show(b, !sumRO && (sumChk || (sumAutoOn() ? sumFail : !sumFrozen || !!sumFlash)));
+  show($("ubsEdit"), sumFrozen && !sumRO && !sumFlash);
+  if($("sumLive")) sumLiveInfo(); sumMsgPaint();
 }
+/* after a save with AutoSave off: green for a moment, then "Edit Again" in the same place */
+function sumSavedFlash(){ clearTimeout(sumFlash); sumFlash = setTimeout(() => { sumFlash = null; sumSaveState(); }, 1500); }
+/* messages: a small box beside the button. What the button or the top line already says is not repeated; news goes away by itself, a problem stays */
+function sumMsgPaint(){
+  const m = $("ubsMsg"), tx = m.textContent; clearTimeout(sumMsgT);
+  const bad = !!tx && (sumFail || /^(⚠|Could not)/.test(tx)), quiet = !tx || /^(Unsaved changes|Saving|✓ Saved|✓ Summary Book saved|You can edit again)/.test(tx);
+  m.classList.toggle("bad", bad); m.classList.toggle("off", quiet);
+  if(!quiet && !bad) sumMsgT = setTimeout(() => m.classList.add("off"), 5000);
+}
+new MutationObserver(sumMsgPaint).observe($("ubsMsg"), { childList:true, characterData:true, subtree:true });
 $("ubsAuto").onchange = e => { try{ localStorage.setItem("bms_sumAuto", e.target.checked ? "1" : "0"); }catch(_){} $("ubsAutoTxt").textContent = e.target.checked ? "On" : "Off";
-  if(e.target.checked){ sumFrozen = false; renderSumRows(); sumLock(); if(bsDirty) sumAutoSave(); toast("AutoSave is on: the Summary Book saves by itself"); }
-  else toast("AutoSave is off: press Save Summary to save"); };
-$("ubsEdit").onclick = () => { sumFrozen = false; renderSumRows(); sumLock(); $("ubsMsg").textContent = "You can edit again. Press Save Summary when done."; };
+  if(e.target.checked){ sumFrozen = false; renderSumRows(); sumLock(); if(bsDirty) sumAutoSave(); sumSaveState(); toast("AutoSave is on: the Summary Book saves by itself"); }
+  else toast("AutoSave is off: press Save to save"); sumSaveState(); };
+$("ubsEdit").onclick = () => { sumFrozen = false; renderSumRows(); sumLock(); $("ubsMsg").textContent = "You can edit again. Press Save when done."; sumSaveState(); };
 function sumAutoSave(){
   clearTimeout(sumAutoT); sumSaveState();
   if(!sumAutoOn()) return;
-  sumAutoT = setTimeout(async () => { if(!bsDirty || !sumOpen()) return; const okk = await saveSum(true); if(okk){ $("ubsMsg").textContent = "✓ Saved automatically " + new Date().toTimeString().slice(0, 5); sumLiveInfo(); } }, 1800);
+  sumAutoT = setTimeout(async () => { if(!bsDirty || !sumOpen()) return; const okk = await saveSum(true); if(!okk){ sumFail = true; sumSaveState(); } if(okk){ $("ubsMsg").textContent = "✓ Saved automatically " + new Date().toTimeString().slice(0, 5); sumLiveInfo(); } }, 1800);
 }
 /* Summary editor: items are grouped by their A4 page (same pages as the print). Each page has the Observation / Due for Final switches
    and "Mark this page as completed" (the page locks). Each item shows one line (This bill quantity) until a due is switched on. */
@@ -5548,7 +5595,7 @@ function renderSumRows(){
       else { if(!o) ck.orig[s.wo_row] = origOf(s); s.dc = o ? o.dc : ""; if(o && o.dc_src) s.dc_src = o.dc_src.map(y => Object.assign({}, y)); else delete s.dc_src; } }
     else if(s.due_only && isE(s.total) && !hasDue(s)) bwBill.summary.splice(i, 1);
     else { s.dc = ""; delete s.dc_src; if(bwBill.is_final){ s.dc_rm = true; delete s.dc_auto; } }
-    bsDirty = true; renderSumRows(); sumLock(); sumAutoSave(); $("ubsMsg").textContent = "Removed." + (sumAutoOn() && !sumChk ? "" : " Press " + (sumChk ? "Save Corrections" : "Save Summary") + " to keep this change.");
+    bsDirty = true; renderSumRows(); sumLock(); sumAutoSave(); $("ubsMsg").textContent = "Removed." + (sumAutoOn() && !sumChk ? "" : " Press Save to keep this change.");
   });
   renderDueBar();
   const done = sum.filter(s => !isE(s.total)).length;
@@ -5744,20 +5791,20 @@ async function saveSum(quiet){
   const over = sum.find(s => qn(s.dc) > r3(pendTot(s.wo_row)) + 0.0000005);
   if(over){ $("ubsMsg").textContent = over.code + " (" + over.floor + "): Completed due " + nq(qn(over.dc)) + " is more than the pending due " + nq(pendTot(over.wo_row)) + " " + over.unit + "."; return false; }
   const overS = dcOverSrc(sum); if(overS){ $("ubsMsg").textContent = overS; return false; }
-  $("ubsSave").disabled = true; $("ubsMsg").textContent = "Saving...";
-  try{ await saveBillDraft(sum, bwBill.header || {}); bsDirty = false; if(quiet !== true){ if(!sumAutoPref() && mbCarryOn()) sumFrozen = true; renderSumRows(); sumLock(); $("ubsMsg").textContent = sumFrozen ? "✓ Saved. Press Edit Again to change anything." : "✓ Summary Book saved."; } sumSaveState(); return true; }
+  $("ubsSave").disabled = true; $("ubsSave").textContent = "Saving…"; $("ubsMsg").textContent = "Saving...";
+  try{ await saveBillDraft(sum, bwBill.header || {}); bsDirty = false; if(quiet !== true){ if(!sumAutoPref() && mbCarryOn()){ sumFrozen = true; sumSavedFlash(); } renderSumRows(); sumLock(); $("ubsMsg").textContent = sumFrozen ? "✓ Saved. Press Edit Again to change anything." : "✓ Summary Book saved."; } sumSaveState(); return true; }
   catch(e){ $("ubsMsg").textContent = "Could not save: " + e.message; return false; }
-  finally{ $("ubsSave").disabled = false; }
+  finally{ $("ubsSave").disabled = false; sumSaveState(); }
 }
 async function leaveSum(){
   if(!bsDirty) return true;
   const v = await uiChoose("The Summary Book has unsaved changes.", [{ label:"Save", value:"save", pri:true }, { label:"Discard", value:"drop" }, { label:"Stay here", value:null }]);
   if(!v) return false;
-  if(v === "save") return await saveSum();
+  if(v === "save"){ const ok = await saveSum(); if(!ok){ sumFail = true; sumSaveState(); } return ok; }
   const { data } = await sb.from("bills").select("*").eq("id", bwBill.id); if(data && data[0]) bwBill = data[0];
   bsDirty = false; return true;
 }
-$("ubsSave").onclick = () => { if(!bsDirty){ toast("Everything is saved"); return; } saveSum(); };
+$("ubsSave").onclick = () => { if(!bsDirty){ toast("Everything is saved"); return; } saveSum().then(ok => { if(!ok){ sumFail = true; sumSaveState(); } }); };
 $("ubsBack").onclick = async () => { if(sumRO) return openLabourBill("view"); if(sumChk){ if(await leaveSum()) openLabourBill("view"); return; } if(await leaveSum()) openTradeBills(bpTrade); };
 $("ubsAdd").onclick = async () => { if(await leaveSum()) openBillWO(undefined, { onlyNew: true }); };
 $("ubsWO").onclick = async () => { if(await leaveSum()) openBillWO(undefined, { onlyNew: false }); };
@@ -5780,11 +5827,11 @@ function renderSelBar(){
   const sum = bwBill ? bwBill.summary || [] : [], have = new Set(sum.filter(s => !selWhy(s)).map(s => s.wo_row));
   [...selSet].forEach(k => { if(!have.has(k)) selSet.delete(k); });
   const n = selSet.size, sb = $("ubsSel"), dl = $("ubsDel"), sa = $("ubsSelAll");
-  show(sb, ok); show(sa, ok && selOn); show(dl, ok);
+  show(sb, ok); show(sa, ok && selOn); show(dl, ok && selOn); $("ubsTop").classList.toggle("selm", ok && selOn); sumFit();
   const dq = $("ubsDue"); show(dq, ok && selOn && !bwBill.is_final); dq.disabled = !n;
   sb.querySelector(".stx").textContent = selOn ? "Cancel" : "Select"; sb.setAttribute("aria-pressed", String(selOn)); sb.classList.toggle("on", selOn);
   dl.disabled = !selOn || !n; dl.querySelector(".dtx").textContent = n ? "Delete (" + n + ")" : "Delete";
-  const vis = selVisible(); sa.textContent = vis.length && vis.every(k => selSet.has(k)) ? "Unselect all" : "Select all"; sa.disabled = !vis.length;
+  const vis = selVisible(); sa.querySelector(".atx").textContent = vis.length && vis.every(k => selSet.has(k)) ? "Unselect all" : "Select all"; sa.disabled = !vis.length;
   const bar = $("delBar"); if(bar && delUndo && ok === bar.classList.contains("hide")) showDelBar(ok ? true : "hide");   /* kept while frozen after Save, back on Edit Again */
 }
 function selVisible(){ const sum = bwBill.summary || []; return [...$("sumRows").querySelectorAll("input.selx:not(:disabled)")].filter(x => !x.closest("tr").hidden).map(x => x.dataset.sel).filter(k => sum.some(s => s.wo_row === k)); }
@@ -5797,7 +5844,7 @@ function showDelBar(on){
   show(bar, true);
   $("delUndo").onclick = undoDelete; $("delBarX").onclick = () => showDelBar(false);
 }
-$("ubsSel").onclick = () => { if(!selOk()) return; selOn = !selOn; selSet.clear(); renderSumRows(); sumLock(); };
+$("ubsSel").onclick = () => { if(!selOk()) return; selOn = !selOn; selSet.clear(); renderSumRows(); sumLock(); if(selOn) setUp(false); };
 $("ubsSelAll").onclick = () => { const vis = selVisible(), all = vis.length && vis.every(k => selSet.has(k)); vis.forEach(k => all ? selSet.delete(k) : selSet.add(k)); renderSumRows(); sumLock(); };
 $("sumRows").addEventListener("change", e => { const x = e.target; if(!x.classList || !x.classList.contains("selx")) return; if(x.checked) selSet.add(x.dataset.sel); else selSet.delete(x.dataset.sel); x.closest("tr").classList.toggle("selon", x.checked); renderSelBar(); });
 $("ubsDel").onclick = async () => {
@@ -5811,7 +5858,7 @@ $("ubsDel").onclick = async () => {
   const gone = new Set(pick.map(x => x.s.wo_row)); bwBill.summary = sum.filter(s => !gone.has(s.wo_row));
   selOn = false; selSet.clear();
   bsDirty = true; renderSumRows(); sumLock(); sumAutoSave(); showDelBar(true);
-  $("ubsMsg").textContent = "Deleted " + n + (n === 1 ? " item" : " items") + "." + (sumAutoOn() ? "" : " Press Save Summary to keep this change.");
+  $("ubsMsg").textContent = "Deleted " + n + (n === 1 ? " item" : " items") + "." + (sumAutoOn() ? "" : " Press Save to keep this change.");
 };
 function undoDelete(){
   if(!delUndo || !selOk()){ showDelBar(false); return; }
@@ -5820,7 +5867,7 @@ function undoDelete(){
   sum.sort((p, q) => order.indexOf(p.wo_row) - order.indexOf(q.wo_row));
   const n = delUndo.items.length - skip.length; delUndo = null; showDelBar(false);
   bsDirty = true; renderSumRows(); sumLock(); sumAutoSave();
-  $("ubsMsg").textContent = "Undone: " + n + (n === 1 ? " item is" : " items are") + " back." + (skip.length ? " " + skip.join(", ") + " was added again in the meantime, so it was left as it is." : "") + (sumAutoOn() ? "" : " Press Save Summary to keep this change.");
+  $("ubsMsg").textContent = "Undone: " + n + (n === 1 ? " item is" : " items are") + " back." + (skip.length ? " " + skip.join(", ") + " was added again in the meantime, so it was left as it is." : "") + (sumAutoOn() ? "" : " Press Save to keep this change.");
 }
 /* Batch 4 G: "View Due Qty" — the pending dues of the ticked items from earlier R/A bills, on one page (Bill Preparer, running bill, edit mode).
    Data = the existing due ledger (pendingNow); adding = the existing addDueHere. No calculation change. */
@@ -8475,10 +8522,10 @@ async function saveChk(){
   if(over){ $("ubsMsg").textContent = over.code + " (" + over.floor + "): Completed due " + nq(qn(over.dc)) + " is more than the pending due " + nq(pendTot(over.wo_row)) + " " + over.unit + "."; return false; }
   const overS = dcOverSrc(sum); if(overS){ $("ubsMsg").textContent = overS; return false; }
   const ck = chkObj(); histQty(ck, sum); Object.keys(ck.orig).forEach(k => { const s = sum.find(x => x.wo_row === k); if(!chkChanged(s || {}, ck.orig[k])){ delete ck.orig[k]; delete ck.reasons[k]; } });
-  $("ubsSave").disabled = true; $("ubsMsg").textContent = "Saving...";
+  $("ubsSave").disabled = true; $("ubsSave").textContent = "Saving…"; $("ubsMsg").textContent = "Saving...";
   const res = await sb.from("bills").update({ summary: sum, chk: ck }).eq("id", bwBill.id);
   $("ubsSave").disabled = false;
-  if(res && res.error){ $("ubsMsg").textContent = "Could not save: " + res.error.message; return false; }
+  if(res && res.error){ sumSaveState(); $("ubsMsg").textContent = "Could not save: " + res.error.message; return false; }
   bsDirty = false; renderSumRows(); sumLock(); sumSaveState(); $("ubsMsg").textContent = "✓ Corrections saved. " + Object.keys(ck.orig).length + " item(s) corrected.";
   try{ await cascadeDues(bwBill); }catch(e){ console.warn(e); }
   return true;
@@ -9597,7 +9644,7 @@ function pendingNow(){
 }
 function renderPrevBtns(){
   const b = bwBill, pv = $("ubsAllSb"), pd = $("ubsPend"); if(!pv || !b) return;
-  const has = prevSent().length > 0; show(pv, has); show($("ubsSrch"), has); show($("ubsAllLb"), has);   /* Batch 7 E: hidden in the 1st R/A */   /* Batch 7 C: hidden in the 1st R/A */
+  const has = prevSent().length > 0; show(pv, has); show($("ubsSrch"), has); show($("ubsAllLb"), has); sumFit();   /* Batch 7 E: hidden in the 1st R/A */   /* Batch 7 C: hidden in the 1st R/A */
   const ed = !b.is_final && ((uRole === "bill" && (b.status || "draft") === "draft" && !sumRO) || sumChk);
   const n = has ? pendingNow().filter(x => x.left > 0.0000005).length : 0;
   show(pd, has && (ed || n > 0)); $("ubsPendN").textContent = String(n); pd.classList.toggle("zero", !n);
@@ -11796,7 +11843,7 @@ function wireShell(){
     if(await leaveAny()){ b.dataset.pass = "1"; b.click(); delete b.dataset.pass; }
   }, true);
   const col = document.createElement("div"); col.id = "ncol"; col.className = "hide"; document.querySelector("#appView .page").append(col);
-  place(); wireScroll();
+  place(); wireScroll(); wireSumTop();
   new MutationObserver(ms => ms.forEach(m => m.type === "characterData" ? noEmoji(m.target) : m.addedNodes.forEach(noEmoji))).observe(document.body, { childList:true, subtree:true, characterData:true });
   noEmoji($("appView"));
   /* the menu follows every page change */
@@ -11806,6 +11853,7 @@ function wireShell(){
 }
 let uStep = "";
 function paintSide(){
+  sumTop();
   if(!me) return;
   const adm = adminMode(), con = me.role === "con";
   document.body.classList.toggle("adm", isStaff());
@@ -11831,13 +11879,35 @@ function paintSide(){
   $("meDesg").textContent = isStaff() ? ROLES[me.role] : con ? me.firm_name || "Contractor" : me.designation || "Employee";
 }
 
+/* ---------- Summary Book: its Back and tools stand in the top line, in the place of the search box, so the sheet starts higher ---------- */
+function sumTop(){
+  const bar = $("ubsTop"), on = vis("uBillSum") && !$("uBillSum").closest(".hide"), hd = document.querySelector("#appView .hdr"); if(!bar) return;
+  if(on !== (bar.parentElement === hd)) on ? hd.prepend(bar) : $("uBillSum").prepend(bar);
+  document.body.classList.toggle("insum", on); sumMore(false); sumFit();
+}
+/* one line always: first everything, then without the name beside the picture, then the lesser tools go under "..."; a small phone also gives the picture's place */
+let sumFitT = 0;
+function sumFit(){ if(!sumFitT) sumFitT = requestAnimationFrame(() => { sumFitT = 0;
+  const bar = $("ubsTop"), l = $("ubsBtns"), c = document.body.classList; if(!c.contains("insum")) return;
+  const over = () => l.scrollWidth > l.clientWidth + 1;
+  c.remove("sumnn", "sumna"); bar.classList.remove("fold"); if(over()) c.add("sumnn"); if(over()){ bar.classList.add("fold"); c.remove("sumnn"); if(over()) c.add("sumnn"); if(over()) c.add("sumna"); }
+  if(!bar.classList.contains("fold")) sumMore(false);
+}); }
+function sumMore(on){ $("ubsTop").classList.toggle("open", on); $("ubsDots").setAttribute("aria-expanded", String(on)); }
+function wireSumTop(){
+  $("ubsTop").querySelectorAll(".tic[data-ic]").forEach(x => { x.innerHTML = ico(x.dataset.ic, 20); });
+  $("ubsDots").onclick = e => { e.stopPropagation(); sumMore(!$("ubsTop").classList.contains("open")); };
+  document.addEventListener("click", () => sumMore(false)); document.addEventListener("keydown", e => { if(e.key === "Escape") sumMore(false); });
+  addEventListener("resize", sumFit); if(document.fonts && document.fonts.ready) document.fonts.ready.then(sumFit);
+}
+
 /* ---------- more room for the work: on scrolling down the top line, tools and the phone's bottom bar slide away, a small pull up brings them back ---------- */
 let scUp = false;
 function setUp(on){ if(on !== scUp){ scUp = on; document.body.classList.toggle("up", on); } }
 function pageChanged(){ setUp(false); document.body.classList.toggle("inwo", $("uBillWO").getClientRects().length > 0); const b = document.querySelector("#appView .body"); if(b) b._y = b.scrollTop; placeCol(); paintCol(); }
 function wireScroll(){
   const b = document.querySelector("#appView .body"); let run = 0, tick = false; b._y = 0;
-  const held = () => { const a = document.activeElement; return $("popMenu") || $("dueMenu") || seen($("mdl")) || document.querySelector(".fdlg") || $("ubNewMenu").classList.contains("open") || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== "checkbox" && a.closest(".hdr,.xtb,.pgtools,.xlsticky,.sumtools,.ubar,#accNav,.sicbar")); };
+  const held = () => { const a = document.activeElement; return document.querySelector("#ubsTop.open,.insum #ubsTop.selm") || $("popMenu") || $("dueMenu") || seen($("mdl")) || document.querySelector(".fdlg") || $("ubNewMenu").classList.contains("open") || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== "checkbox" && a.closest(".hdr,.xtb,.pgtools,.xlsticky,.sumtools,.ubar,#accNav,.sicbar")); };
   b.addEventListener("scroll", () => {
     if(tick) return; tick = true;
     requestAnimationFrame(() => { tick = false;
