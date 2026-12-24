@@ -23,7 +23,7 @@ if(/^https?:$/.test(location.protocol)){
   addEventListener("click", e => { if(!pwaAsk || !e.target.closest || !e.target.closest("#pwaInst button")) return; const a = pwaAsk; pwaAsk = null; pwaBtn(false); a.prompt(); });
 }</script>
 <script>/* Go-live P7: already signed in on this device: no flash of the login card while the app opens */
-try{ if(Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))){ const h = document.documentElement; h.classList.add("resume"); setTimeout(() => h.classList.remove("resume"), 15000); } }catch(_){}</script>
+try{ if(sessionStorage.getItem("bms_demo") || Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k))){ const h = document.documentElement; h.classList.add("resume"); setTimeout(() => h.classList.remove("resume"), 15000); } }catch(_){}</script>
 <script>addEventListener("load",()=>{const l=document.createElement("link");l.rel="stylesheet";l.href="https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5/index.css";document.head.appendChild(l);});</script>
 <!-- Go-live P7: one fixed version, checked by its fingerprint; a changed file is refused -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha256-TsO36HseQcOxHmL/OloGa7jzXMGKnwbql+A+1YlSt4I=" crossorigin="anonymous"></script>
@@ -1920,6 +1920,9 @@ table.sumt input.dcq:disabled{background:transparent;border-color:transparent}
 .glass #pwaInst{margin-top:10px}
 /* Go-live P7: opening while already signed in */
 .resume #loginView .glass{visibility:hidden}
+/* a refresh: the last page opens again behind this line, without a flash of the pages before it */
+.respot #appView .page{visibility:hidden}
+.respot #appView .body::before{content:"Loading\2026";position:fixed;left:0;right:0;top:46%;text-align:center;color:var(--tx);font-size:16px;font-weight:600;z-index:1}
 .resume #loginView::after{content:"Loading\2026";position:absolute;left:0;right:0;top:46%;text-align:center;color:var(--tx);font-size:16px;font-weight:600}
 
 /* =====================================================================
@@ -3581,7 +3584,7 @@ let sb = window.supabase ? window.supabase.createClient(URL_, KEY_) : null;
 
 /* ================= DEMO MODE (remove before going live) =================
    Every demo account signs in with "demo" + its number, e.g. AST-2240 / demo2240, AST-1550 / demo1550
-   Runs fully inside this page with sample data. Nothing is saved; a refresh resets it. */
+   Runs fully inside this page with sample data. The data stays in this browser; a refresh keeps the person signed in (ui/resume.js). */
 const DEMO_ID = "ast-2240", DEMO_PW = "demo2240";
 let DEMO = false;
 const DEMO_KEY = "bms-demo-data-v2";
@@ -3708,7 +3711,7 @@ function demoClient(loginId){
     auth: {
       getUser: async () => ({ data:{ user: DEMO ? { id:demoUid } : null } }),
       signInWithPassword: async ({ email, password }) => { const l = String(email).split("@")[0]; return { error: l === demoUser.login_id && password === ((db.demo_pw || {})[l] || "demo" + l.replace(/^(ast|c)-/, "")) ? null : { message:"Invalid login" } }; },
-      signOut: async () => { DEMO = false; sb = window.supabase ? window.supabase.createClient(URL_, KEY_) : null; return {}; }
+      signOut: async () => { DEMO = false; ssSet(DEMO_K, null); sb = window.supabase ? window.supabase.createClient(URL_, KEY_) : null; return {}; }
     },
     from: q,
     functions: { invoke: async (name, { body }) => { setTimeout(demoSave, 0);
@@ -3866,9 +3869,12 @@ async function login(e){
 
 async function enter(){
   uiReset(); liveDb();
-  const { data:{ user } } = await sb.auth.getUser();
-  if(!user){ show($("loginView"),true); show($("appView"),false); return; }
+  const { data:{ user }, error:uErr } = await sb.auth.getUser();
+  const noNet = e => !!e && (/fetch|network|load failed/i.test(e.name + " " + e.message) || e.status === 0 || e.status >= 500);   /* no answer from the server: the sign-in itself is kept */
+  const NO_NET = "No connection to the server. You are still signed in: check your internet and refresh the page.";
+  if(!user){ if(noNet(uErr)) note($("lmsg"), NO_NET, false); show($("loginView"),true); show($("appView"),false); return; }
   const { data, error } = await sb.from("profiles").select("*").eq("id", user.id).single();
+  if(noNet(error)){ note($("lmsg"), NO_NET, false); show($("loginView"),true); show($("appView"),false); return; }
   if(error || !data){
     note($("lmsg"),"Could not read your profile: " + (error ? error.message : "no record found"), false);
     await sb.auth.signOut(); show($("loginView"),true); show($("appView"),false); return;
@@ -3876,6 +3882,7 @@ async function enter(){
   me = data;
   if(me.deactivated_at){ await sb.auth.signOut(); me = null; note($("lmsg"), "This account is deactivated. Contact the Administrator.", false); show($("loginView"),true); show($("appView"),false); return; }
   if(me.must_change_pw && !(await forcePw())){ await sb.auth.signOut(); me = null; return; }
+  ssSet(DEMO_K, DEMO ? me.login_id : null);
   sb.from("profiles").update({ last_login:new Date().toISOString() }).eq("id", me.id).then(() => {});
   await loadLists().catch(() => {});
   guardDb(); ncList = []; dlgs = []; myOwnRoles = []; await loadDlgs().catch(() => {}); document.querySelectorAll(".ncount").forEach(x => x.remove());
@@ -8262,7 +8269,7 @@ async function loadInch(){
 const prjName = id => (myProjects.find(p => String(p.id) === String(id)) || {}).name || id;
 const waitTxt = at => { const d = Math.floor((Date.now() - new Date(at)) / 864e5); return d <= 0 ? "Sent today" : "Waiting " + d + (d === 1 ? " day" : " days"); };
 async function showInchPending(pid){
-  closePanel();
+  closePanel(); pendPid = pid || null;
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === "pending"));
   $("pdTitle").textContent = "Bills to Sign" + (pid ? " · " + prjName(pid) : "");
   showUser("pend"); $("pdMsg").textContent = ""; $("pdList").innerHTML = '<p class="muted">Loading...</p>';
@@ -8932,7 +8939,7 @@ function openHoBill(id, pid){
   openBillView(b, { label: my ? "My work" : $("rtPend").firstChild.textContent.trim(), back: () => my ? showMyWork() : uRole === "rate" ? showPending() : showHoPending(pid) });
 }
 async function showHoPending(pid){
-  closePanel();
+  closePanel(); pendPid = pid || null;
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === "pending"));
   $("pdTitle").textContent = ({ chk:"Bills to Check", sic:"Bills to Assign", apr:"Bills to Approve" }[uRole]) + (pid ? " · " + prjName(pid) : "");
   showUser("pend"); $("pdMsg").textContent = ""; $("pdList").innerHTML = '<p class="muted">Loading...</p>';
@@ -9359,7 +9366,7 @@ function conHome(){
   uRole = "con";
   show($("roleTabs"), true); show($("rtNotif"), true); show($("rtPend"), true); show($("rtTeam"), false);
   $("rtPend").firstChild.textContent = "Bills to Accept";
-  conBills = []; loadCon().then(() => { const n = conBills.filter(b => b.status === "contractor").length; if(n) showConPending(); else conShowProjects(); });
+  conBills = []; return loadCon().then(() => { const n = conBills.filter(b => b.status === "contractor").length; if(n) return showConPending(); conShowProjects(); });
 }
 function conShowProjects(){
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === "projects"));
@@ -9384,7 +9391,7 @@ async function loadCon(){
   return conBills;
 }
 async function showConPending(pid){
-  closePanel();
+  closePanel(); pendPid = pid || null;
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === "pending"));
   $("pdTitle").textContent = "Bills to Accept" + (pid ? " · " + prjName(pid) : "");
   showUser("pend"); $("pdMsg").textContent = ""; $("pdList").innerHTML = '<p class="muted">Loading...</p>';
@@ -12501,11 +12508,132 @@ function admSetup(){
   const st = showPane; showPane = function(n){ st(n); pageChanged(); };
 }
 
+/* ================= a refresh keeps the person signed in and brings back the page he was on (24-12-2026) =================
+   Only names and IDs of the page are kept, in this browser tab (sessionStorage); the page itself is opened again by the app's own functions,
+   so all data is read fresh and every role / project check stays. If the page is no longer there for him, he lands on the nearest page or Home. */
+const SPOT_K = "bms_spot", DEMO_K = "bms_demo";
+const ssGet = k => { try{ return sessionStorage.getItem(k); }catch(_){ return null; } };
+const ssSet = (k, v) => { try{ v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); }catch(_){} };
+let spotBusy = true, pendPid = null;   /* busy = the app is still opening: the kept page must not be overwritten */
+const scBody = () => document.querySelector("#appView .body");
+function spotNow(){
+  const s = { u:me.login_id, y:Math.round(scBody().scrollTop) };
+  if(isStaff() && vis("addView")) return Object.assign(s, { a:"form", id:projEdit && projEdit.id });
+  if(isStaff() && vis("adminView")){
+    const p = [...document.querySelectorAll("#adminView [data-pane]")].find(x => !x.classList.contains("hide")); s.a = p ? p.dataset.pane : "home";
+    if(s.a === "team") s.id = curProj && curProj.id;
+    if(s.a === "accounts" && vis("accDetail")) s.id = curAcc && curAcc.id;
+    if(s.a === "requests"){ s.k = reqKind; if(vis("rqDetail")) s.id = curReq && curReq.id; }
+    if(s.a === "trades"){ s.k = trdView; s.id = trdOne; }
+    if(s.a === "tools"){ const t = document.querySelector("#toolNav .subbtn.on"); s.k = t && t.dataset.tool; }
+    return s;
+  }
+  if(!vis("userView") || !uStep || uStep === "roles") return s;
+  Object.assign(s, { r:uRole, s:uStep, pid:wsProject && wsProject.id, bp:bpMode, z:[curStatus, curZone], tb:($("roleTabs").querySelector(".tab.on") || { dataset:{} }).dataset.rt || "" });
+  if(uStep === "projects") s.q = $("uSearch").value;
+  if(uStep === "pend"){ s.tm = $("rtTeam").classList.contains("on"); s.pp = pendPid; }
+  if(uStep === "est"){ s.tr = wsTrade; s.vo = viewOnly; }
+  if(uStep === "rate"){ s.id = rcCur && rcCur.id; s.f = rcFrom; }
+  if(["bills","billwo","billsum","labour"].includes(uStep)) s.tr = bpTrade;
+  if(uStep === "billwo") s.on = bwOnlyNew;
+  if(uStep === "billsum" || uStep === "labour"){ s.id = bwBill && bwBill.id; s.f = lbFrom; s.l = viewFrom && viewFrom.label; s.pp = pendPid; s.fr = uStep === "labour" && vis("pnModal") && /^FR form/.test($("pnTitle").textContent); }
+  return s;
+}
+function spotKeep(){ if(me && !spotBusy && !vis("loginView")) try{ ssSet(SPOT_K, JSON.stringify(spotNow())); }catch(_){} }
+/* open a role the way its card on Home does, and wait for its first list */
+async function spotRole(k){
+  if(k === "con") return me.role === "con";
+  if(isStaff()){ show($("adminTabs"), false); show($("adminView"), false); await loadMyRoles(); }
+  const c = document.querySelector('#uRoleGrid .rcard[data-role="' + k + '"]'); if(!c) return false;
+  const sp = showPending; let w = null; showPending = function(){ return w = sp.apply(this, arguments); };
+  try{ c.click(); }finally{ showPending = sp; }
+  await w; return true;
+}
+async function spotAdmin(s){
+  if(s.a === "home") return;
+  if(s.a === "form"){ await openList(); const p = s.id && allProjects.find(x => String(x.id) === String(s.id)); return s.id && !p ? undefined : openProjForm(p ? "edit" : "new", p || undefined); }
+  if(s.a === "projects") return openList();
+  if(s.a === "team"){ await openList(); return openTeam(s.id); }
+  if(s.a === "accounts") return s.id ? goAcc(s.id) : openAccounts();
+  if(s.a === "requests"){ await loadRequests(); openReqKind(s.k || "all"); if(s.id != null) openReq(s.id); return; }
+  if(s.a === "trades") return openTrades(s.k, s.id);
+  const ot = openTool; let w = null; openTool = n => w = ot(s.k || n);   /* Tools: straight to its own page, not Overview first */
+  try{ openTab(s.a); }finally{ openTool = ot; }
+  await w;
+}
+async function spotBill(s, k){
+  const { data } = await sb.from("bills").select("*").eq("id", s.id), b = (data || [])[0];
+  if(!b || String(b.project_id) !== String(s.pid) || b.trade !== s.tr || (k === "con" && ["draft","inch"].includes(b.status))) return openTradeBills(s.tr);
+  if(b.status === "draft"){   /* the Preparer's own draft */
+    if(k !== "bill") return openTradeBills(s.tr);
+    await openBillWO(); if(!bwBill || String(bwBill.id) !== String(s.id)) return;
+    if(s.s === "labour") return openLabourBill(s.f === "wo" ? "wo" : "sum");
+    if((bwBill.summary || []).length) openBillSum(); return;
+  }
+  const list = { con:showConPending, inch:showInchPending, rate:() => showPending() }[k] || showHoPending;
+  const from = k === "bill" || !s.l || s.l === s.tr + " Bills" ? { label:s.tr + " Bills", back:() => openTradeBills(s.tr) } : { label:s.l, back:() => s.l === "My work" ? showMyWork() : list(s.pp || undefined) };
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on"));
+  await openBillView(b, from);
+  if(s.s === "billsum") openBillSum(); else if(s.fr && $("lbFR") && vis("lbFR") && !$("lbFR").classList.contains("froff")) $("lbFR").click();
+}
+async function spotOpen(s){
+  if(s.a) return isStaff() ? spotAdmin(s) : undefined;
+  const k = s.r; if(!k || !(await spotRole(k))) return;
+  const mine = pid => k === "con" ? conMem.some(m => String(m.project_id) === String(pid)) : roleProjectsFor(k).some(p => String(p.id) === String(pid));
+  const list = () => { if(k === "con") conShowProjects(); else if(vis("roleTabs")) document.querySelector('#roleTabs [data-rt="projects"]').click(); };
+  if(s.s === "hint") return;
+  if(s.s === "pend"){ if(s.tm && ["sic","chk"].includes(k)) return k === "chk" ? showMyWork() : showTeam(); return k === "rate" ? undefined : ({ con:showConPending, inch:showInchPending }[k] || showHoPending)(s.pp && mine(s.pp) ? s.pp : undefined); }
+  if(s.s === "projects"){ list(); if(s.q){ $("uSearch").value = s.q; renderMyProjects(); } return; }
+  if(s.s === "rate"){ await openRateCheck(s.id, s.f); return; }
+  const p = myProjects.find(x => String(x.id) === String(s.pid)); if(!p || !mine(p.id)) return list();
+  if(s.z){ curStatus = s.z[0]; curZone = s.z[1]; }
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === "projects"));
+  if(k === "wo") return openWsProject(p.id, s.s === "est" ? s.tr : undefined);
+  if(k === "rate" && s.s === "trades") return openRateProject(p.id);
+  if(k === "con" && s.tr && !conTrades(p.id).includes(s.tr)) return openInchProject(p.id);
+  if(["billhome","inchp","work"].includes(s.s)) return openFromFeed(p.id);
+  if(s.s === "trades") { await openFromFeed(p.id); return s.bp ? openBpTrades(s.bp) : undefined; }
+  if(s.s === "est"){
+    await openFromFeed(p.id); if(k === "con") return openConWO(s.tr);
+    await openBpTrades(s.bp || "wo"); const t = [...$("uTrGrid").querySelectorAll(".trbtn.has")].find(x => x.dataset.trade === s.tr); if(t) t.click(); return;
+  }
+  wsProject = p; bpTrade = s.tr; bpMode = "bill";
+  if(s.s === "bills") return openTradeBills(s.tr);
+  if(s.s === "billwo") return k === "bill" ? openBillWO(undefined, { onlyNew:!!s.on }) : openTradeBills(s.tr);
+  return spotBill(s, k);
+}
+/* same page: the same tab is marked, and the "waiting" numbers come once the notices are read */
+function spotAfter(s){
+  if(!s.r || uStep !== s.s) return;
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === s.tb));
+  if(uStep === "projects" && uRole !== "con") refreshNc().then(() => { if(uStep === "projects") markWaiting(); }).catch(() => {});
+}
+/* back to the same height; stops as soon as the person moves the page himself */
+function spotScroll(y){
+  const b = scBody(); if(!y || !b) return; let n = 0, stop = false; const off = () => { stop = true; };
+  ["pointerdown","wheel","keydown"].forEach(e => addEventListener(e, off, { once:true, capture:true, passive:true }));
+  const go = () => { if(stop || n++ > 12 || !me) return; if(Math.abs(b.scrollTop - y) > 2){ b.scrollTop = y; b._y = b.scrollTop; } setTimeout(go, 150); }; go();
+}
+async function appStart(){
+  const id = ssGet(DEMO_K), root = document.documentElement; let s = null, y = 0;
+  try{ s = JSON.parse(ssGet(SPOT_K) || "null"); }catch(_){}
+  if(id){ const dc = demoClient(id); if(dc){ DEMO = true; sb = dc; } else ssSet(DEMO_K, null); }
+  const kept = !!(s && (s.a && s.a !== "home" || s.r));
+  if(kept){ root.classList.add("respot"); setTimeout(() => root.classList.remove("respot"), 15000); }
+  try{
+    if(sb) await enter();
+    if(me && s && s.u === me.login_id){ y = s.y; if(kept) try{ await spotOpen(s); spotAfter(s); }catch(e){ console.warn("Page not opened again:", e); } }
+  }finally{ spotBusy = false; root.classList.remove("respot"); }
+  spotScroll(y);
+}
+addEventListener("pagehide", spotKeep);
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") spotKeep(); });
+
 wireProjects(); wireAccounts(); wireNotify(); wireGeneral(); wireShell(); accSetup(); reqSetup(); admSetup(); roleSetup();
 applyIdType();
 if(sb) loadLists().catch(() => {});
 const resumed = () => document.documentElement.classList.remove("resume");
-if(sb) enter().catch(e => note($("lmsg"),"Startup problem: " + e.message,false)).finally(resumed); else resumed();
+appStart().catch(e => note($("lmsg"),"Startup problem: " + e.message,false)).finally(resumed);
 /* ================= Go-live P7: the device's Back button = one step back in the app =================
    It only presses the button that is already on the screen (Cancel / Close / the page's own back arrow), so every "unsaved changes" question still comes.
    BK_N history entries are laid down at a tap (browsers ignore entries made without one); at Home the first Back says so, the next one leaves. */
