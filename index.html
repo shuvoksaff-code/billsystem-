@@ -4268,18 +4268,20 @@ async function homeDigest(keys){
   const pn = pid => (myProjects.find(p => String(p.id) === String(pid)) || {}).name || pid;
   const days = s => { if(!s) return ""; const d = Math.floor((Date.now() - new Date(s).getTime()) / 864e5); return d <= 0 ? "today" : d === 1 ? "1 day" : d + " days"; };
   const items = [], cnt = {};
-  const add = (role, cls, tag, title, sub, when) => { items.push({ role, cls, tag, title, sub, when }); cnt[role] = (cnt[role] || 0) + 1; };
+  const add = (role, cls, tag, title, sub, when, x) => { items.push(Object.assign({ role, cls, tag, title, sub, when }, x || {})); cnt[role] = (cnt[role] || 0) + 1; };
   const B = bls || [];
   if(keys.includes("bill")){ const ok = inPrj("bill");
     B.filter(b => ok(b.project_id) && b.status === "draft").forEach(b => (b.disputes || []).length && b.sent_before
-      ? add("bill", "red", "Contractor disagreed", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "\u201C" + ((b.disputes[b.disputes.length - 1] || {}).text || "See the bill") + "\u201D", (b.disputes[b.disputes.length - 1] || {}).at)
-      : add("bill", "amb", b.is_final ? "Final bill draft" : "Draft", pn(b.project_id) + " · " + b.trade + " · " + billName(b), (b.summary || []).length + " items in the Summary Book", b.updated_at || b.created_at));
-    B.filter(b => ok(b.project_id) && (b.edit_reqs || []).some(r => r.status === "approved" && !r.seen)).forEach(b => add("bill", "blu", "Edit approved", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Your edit request was approved", null)); }
+      ? add("bill", "red", "Contractor disagreed", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "\u201C" + ((b.disputes[b.disputes.length - 1] || {}).text || "See the bill") + "\u201D", (b.disputes[b.disputes.length - 1] || {}).at, { bill:b.id })
+      : add("bill", "amb", b.is_final ? "Final bill draft" : "Draft", pn(b.project_id) + " · " + b.trade + " · " + billName(b), (b.summary || []).length + " items in the Summary Book", b.updated_at || b.created_at, { bill:b.id }));
+    B.filter(b => ok(b.project_id) && (b.edit_reqs || []).some(r => r.status === "approved" && r.decided_at && ageDays(r.decided_at) < 3)).forEach(b => add("bill", "blu", "Edit approved", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Your edit request was approved", null, { bill:b.id }));
+    B.filter(b => ok(b.project_id) && retWait(b)).forEach(b => add("bill", "red", "Returned by Head Office", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "\u201C" + (b.ret.note || "See the bill") + "\u201D", b.ret.at, { bill:b.id })); }
   if(keys.includes("inch")){ const ok = inPrj("inch"); B.filter(b => ok(b.project_id) && b.status === "inch").forEach(b => add("inch", "amb", "To sign", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), b.sent_at)); }
-  if(keys.includes("chk")) B.filter(b => b.status === "submitted").forEach(b => add("chk", "amb", "To check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say) + (b.chk && b.chk.visit ? " · site visit " + dmy(b.chk.visit) : ""), (b.con_sign || {}).at || b.submitted_at));
+  if(keys.includes("sic")){ const ok = inPrj("sic"); B.filter(b => ok(b.project_id) && b.status === "submitted" && !retWait(b) && !asgOf(b)).forEach(b => add("sic", "amb", "To assign", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), (b.con_sign || {}).at || b.submitted_at)); }
+  if(keys.includes("chk")) B.filter(b => b.status === "submitted" && !retWait(b) && chkMine(b)).forEach(b => add("chk", "amb", "To check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say) + (b.chk && b.chk.visit ? " · site visit " + dmy(b.chk.visit) : ""), (b.con_sign || {}).at || b.submitted_at));
   if(keys.includes("rate")){ B.filter(b => b.status === "checked").forEach(b => add("rate", "amb", "Bill rate check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), b.checked_at));
     const ok = inPrj("rate"); (rcs || []).filter(r => r.status === "pending" && ok(r.project_id)).forEach(r => add("rate", "blu", "Work Order", pn(r.project_id) + " · " + r.trade, "Waiting for your rate check", r.submitted_at)); }
-  if(keys.includes("wo")){ const ok = inPrj("wo"); (rcs || []).filter(r => r.status === "returned" && !r.resolved && ok(r.project_id)).forEach(r => add("wo", "red", "Returned", pn(r.project_id) + " · " + r.trade + " Work Order", "The Rate Checker marked cells to fix", r.returned_at)); }
+  if(keys.includes("wo")){ const ok = inPrj("wo"); (rcs || []).filter(r => r.status === "returned" && !r.resolved && ok(r.project_id)).forEach(r => add("wo", "red", "Returned", pn(r.project_id) + " · " + r.trade + " Work Order", "The Rate Checker marked cells to fix", r.returned_at, { pid:r.project_id, trade:r.trade })); }
   if(keys.includes("apr")) B.filter(b => b.status === "rated").forEach(b => add("apr", "amb", "To approve", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), b.rated_at));
   items.sort((a, b) => String(a.when || "").localeCompare(String(b.when || "")));
   $("uHelloSub").textContent = items.length ? (items.length === 1 ? "1 thing needs you today." : items.length + " things need you today.") : "You are all caught up. Choose a role to start.";
@@ -4289,7 +4291,18 @@ async function homeDigest(keys){
   box.innerHTML = '<div class="tdh"><b>Needs you</b><span>' + items.length + '</span></div>' + items.slice(0, 8).map((x, i) => '<button type="button" class="tdi ' + x.cls + '" data-tdi="' + i + '"><span class="tdt">' + esc(x.tag) + '</span><span class="tdb"><b>' + esc(x.title) + '</b><span>' + esc(x.sub) + '</span></span><span class="tdm"><em>' + esc(RN[x.role] || "") + '</em>' + (x.when ? '<small>' + esc(days(x.when)) + '</small>' : '') + '</span></button>').join("") +
     (items.length > 8 ? '<p class="muted" style="font-size:12.5px;margin:8px 4px 0">And ' + (items.length - 8) + ' more. Open the role to see all.</p>' : '');
   show(box, true);
-  box.querySelectorAll("[data-tdi]").forEach(b => b.onclick = () => { const it = items[Number(b.dataset.tdi)], c = document.querySelector('#uRoleGrid .rcard[data-role="' + it.role + '"]'); if(c) c.click(); });
+  box.querySelectorAll("[data-tdi]").forEach(b => b.onclick = () => { const it = items[Number(b.dataset.tdi)], c = document.querySelector('#uRoleGrid .rcard[data-role="' + it.role + '"]'); if(c) c.click(); openNeed(it); });
+}
+/* One line of "Needs you" / the bell: go on from the role page to the bill or Work Order itself (roles with a waiting list stay on that list) */
+async function openNeed(n){
+  const prj = pid => { const p = myProjects.find(x => String(x.id) === String(pid)); if(p){ curZone = p.zone; curStatus = p.status || "running"; } return p; };
+  if(n.role === "wo" && n.trade){ const p = prj(n.pid); if(p) await openWsProject(p.id, n.trade); return !!p; }
+  if(n.role !== "bill" || !n.bill) return false;
+  const { data } = await sb.from("bills").select("*").eq("id", n.bill), b = (data || [])[0], p = b && prj(b.project_id);
+  if(!p) return false;
+  await openBillHome(p); bpMode = "bill"; await openTradeBills(b.trade);
+  if(b.status === "draft") await openBillWO(); else await openBillView(b, { label: b.trade + " Bills", back: () => openTradeBills(b.trade) });
+  return true;
 }
 function showUser(step){
   ["roles","projects","work","hint","trades","est","pend","rate","inchp","billhome","bills","billwo","billsum","labour"].forEach(s => show($({roles:"uRoles",projects:"uProjects",work:"uWork",hint:"uHint",trades:"uTrades",est:"uEst",pend:"uPend",rate:"uRate",inchp:"uInch",billhome:"uBillHome",bills:"uBills",billwo:"uBillWO",billsum:"uBillSum",labour:"uBillLB"}[s]), step === s));
@@ -11190,7 +11203,7 @@ async function ncPending(){
   R.forEach(r => {
     if(r.status === "pending" && has("rate", r.project_id)){ add("rate", "wo:" + r.id, r.project_id, "Work Order to check", r.trade, r.submitted_at);
       if(ageDays(r.submitted_at) >= REMIND.wo) add("rate", "rem:wo:" + r.id, r.project_id, "Reminder: Work Order to check (" + ageDays(r.submitted_at) + " days)", r.trade, r.submitted_at); }
-    if(r.status === "returned" && !r.resolved && has("wo", r.project_id)) add("wo", "woret:" + r.id, r.project_id, "Work Order returned", r.trade, r.returned_at);
+    if(r.status === "returned" && !r.resolved && has("wo", r.project_id)) add("wo", "woret:" + r.id, r.project_id, "Work Order returned", r.trade, r.returned_at, { trade:r.trade });
   });
   dlgs.filter(d => d.reliever === me.id && d.status === "requested" && d.to_date >= todayStr()).forEach(d => add("account", "dl:" + d.id, null, "Answer a transfer request from " + pNm(d.owner), dlRole(d), d.created_at, { xfer:true }));
   const tom = new Date(Date.now() + 864e5).toLocaleDateString("en-CA");
@@ -11214,7 +11227,7 @@ async function syncNotices(){
   for(const x of pend){ let n = have.find(h => h.key === x.key);
     if(!n){ const row = { user_id:me.id, key:x.key, role:x.role, title:x.title, sub:x.sub, at:x.at, pid:x.pid || null }; const ins = await sb.from("notices").insert(row).select(); n = Object.assign({}, row, (ins.data || [])[0]); have.push(n); }
     else if(n.done_at){ await sb.from("notices").update({ done_at:null, seen_at:null }).eq("id", n.id); n.done_at = n.seen_at = null; }
-    Object.assign(n, { live:true, tab:x.tab, bill:x.bill, xfer:x.xfer, title:x.title });
+    Object.assign(n, { live:true, tab:x.tab, bill:x.bill, trade:x.trade, xfer:x.xfer, title:x.title });
   }
   for(const n of have) if(!n.info && !n.done_at && !keys.has(n.key)){ n.done_at = now; await sb.from("notices").update({ done_at:now }).eq("id", n.id); }
   return have.sort((a,b) => String(b.at).localeCompare(String(a.at)));
@@ -11269,6 +11282,7 @@ async function openTask(n){
   if(isStaff()){ show($("adminTabs"), false); show($("adminView"), false); }
   await loadMyRoles();
   const card = document.querySelector('#uRoleGrid .rcard[data-role="' + n.role + '"]'); if(card) card.click();
+  if(await openNeed(n)) return;
   const p = n.pid && myProjects.find(x => String(x.id) === String(n.pid));
   if(p && (n.role === "bill" || n.role === "wo")){ curZone = p.zone; curStatus = p.status || "running"; openFromFeed(p.id); }
 }
