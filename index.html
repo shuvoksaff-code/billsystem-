@@ -2403,6 +2403,15 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
 @media (min-width:700px){#appView .plbgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 #plbNo{font-size:14px;color:#25272B}#plbPrv,#plbNxt{min-width:44px}#plbPrv:disabled,#plbNxt:disabled{opacity:.35}#plbMsg:empty{display:none}
 #plbPrv,#plbNxt{justify-content:center;font-size:18px!important}#appView .plbpages .pl{color:#5A5E65}#appView .plbpages svg{box-shadow:0 1px 3px rgba(37,39,43,.18),0 8px 24px rgba(37,39,43,.10)}
+/* item page of a new bill (Nazmul 24-12-2026): search out, its 3 buttons in the top line, which stays fixed while scrolling (only on this page) */
+#ubwTop{display:none}body.inwo #ubwTop{display:flex;align-items:center;gap:8px;flex:1;min-width:0}body.inwo #appView #gsBtn{display:none}body.inwo.up #appView .gbar{transform:none}
+body.inwo #appView .me{margin-left:4px;flex:none}#appView #ubwTop button{height:44px;margin:0;flex:none;white-space:nowrap}#appView #ubwTop .back{margin-right:auto;flex:0 1 auto;min-width:0}#ubwBackTxt{overflow:hidden;text-overflow:ellipsis}
+#ubwCnt{font-style:normal;min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:20px;display:grid;place-items:center;background:#fff;color:#25272B;font-size:12px;font-weight:700}#ubwCnt.hide{display:none}
+#appView .wohd{margin:0 2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#5A5E65;font-size:12px}#appView .wohd b{margin-right:10px;color:#25272B;font-size:15px;font-weight:700}
+#appView .wmsg{position:sticky;top:0;z-index:8;margin:0 0 8px;padding:9px 12px;border-radius:11px;background:#E4F0EC;color:#1F5F50;font-size:13px;font-weight:600}#appView .wmsg.bad{background:#FDECEC;color:#B3141B}#appView .wmsg:empty{display:none}
+@media (max-width:899px){body.inwo #appView .meinfo{display:none!important}}
+@media (max-width:699px){body.inwo #hLogo,body.inwo #appView .me{display:none}body.inwo #ubwTop{gap:6px}#appView #ubwTop button{padding:0 9px!important;font-size:12.5px!important;gap:5px}#appView #ubwTop .tosum .ic{display:none}#ubwToSum{position:relative}#ubwCnt{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;background:#C8161D;color:#fff;font-size:11px}}
+@media (max-width:389px){#appView #ubwTop button{padding:0 7px!important;font-size:12px!important}#appView #ubwTop .back{gap:2px;padding:0 6px 0 3px!important}body.inwo #ubwTop{gap:5px}}
 
 </style>
 </head>
@@ -2777,19 +2786,14 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
             </div>
           </section>
           <section id="uBillWO" class="hide">
-            <div class="toprow">
+            <div id="ubwTop">
               <button class="back" id="ubwBack" type="button">&larr; <span id="ubwBackTxt">Bills</span></button>
-              <div class="topbtns">
-                <button class="tosum" id="ubwToSum" type="button">Go to Summary Book <span aria-hidden="true">&rarr;</span></button>
-                <button class="tosum lbb" id="ubwToLB" type="button">&#129534; View Labour Bill</button>
-              </div>
+              <button class="tosum" id="ubwToSum" type="button">&#128203; <span>Summary Book</span><i id="ubwCnt" class="hide">0</i></button>
+              <button class="tosum lbb" id="ubwToLB" type="button">&#129534; <span>View Labour Bill</span></button>
             </div>
-            <div class="pheadbar blhead">
-              <div class="nm"><b id="ubwName"></b><span id="ubwSub"></span></div>
-              <button class="cartbtn" id="ubwCart" type="button" aria-label="Open the Summary Book"><span class="ci">&#128203;</span><span class="tx">Summary Book</span><i id="ubwCnt">0</i></button>
-            </div>
+            <div class="wmsg" id="ubwMsg" role="status"></div>
+            <div class="wohd"><b id="ubwName"></b><span id="ubwSub"></span></div>
             <div class="xlwrap">
-              <div class="lockbar rq" id="ubwNote"><span>Tap <b>&#65291; Add</b> next to each item that is in this bill. It is added to the Summary Book, where you enter the quantities.</span></div>
               <div class="wofilt hide" id="ubwFilt"><span id="ubwFiltTx"></span><button type="button" id="ubwFiltAll">Show the whole Work Order</button></div>
               <label class="finbar hide" id="ubwFinBar"><input type="checkbox" id="ubwFinal" disabled><span><b>This is the Final Bill</b> (R/A &amp; Final). All items of the earlier bills come in with their quantities, every pending due is added, and no new due can be kept. After it is sent, no more bills can be made for this Work Order.</span></label>
               <div class="xlscroll">
@@ -2809,11 +2813,6 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
                 </table>
               </div>
               <div class="xlfoot"><span id="ubwFoot"></span></div>
-            </div>
-            <div class="savebar">
-              <button class="pbtn gbtn" id="ubwCancel" type="button">Cancel</button>
-              <button class="pbtn" id="ubwSave" type="button">Save Changes</button>
-              <div class="st2" id="ubwMsg"></div>
             </div>
           </section>
           <section id="uBillSum" class="hide">
@@ -3158,9 +3157,6 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
     <label class="fdopt"><input type="checkbox" id="fdRelabel" checked><span>Re-letter the remaining item codes so there are no gaps (e.g. 4(a), 4(b), 4(c)...)</span></label>
     <div class="mbtns"><button type="button" id="fdCancel">Cancel</button><button type="button" class="pri" id="fdOk" disabled>Confirm Deduction</button></div>
   </div>
-</div>
-<div class="mdl cartm hide" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-  <div class="cbox"><div class="chead"><b id="cartTitle"></b><button type="button" id="cartX" aria-label="Close">&#10005;</button></div><div class="cbody" id="cartBody"></div><div class="cfoot" id="cartFoot"></div></div>
 </div>
 <div class="mdl pnl hide" id="pnModal" role="dialog" aria-modal="true" aria-labelledby="pnTitle">
   <div class="mbox wide"><div class="pnhead"><b id="pnTitle"></b><button type="button" id="pnClose" aria-label="Close">&#10005;</button></div><div class="pnbody" id="pnBody"></div></div>
@@ -4927,6 +4923,7 @@ function bwChanges(){
   return { add, rm, n: add + rm };
 }
 async function openBillWO(want, opt){
+  if(bwSaving) await bwSaving;
   const p = wsProject, tr = bpTrade; bwOnlyNew = !!(opt && opt.onlyNew);
   const [{ data: wos }, { data: bls }] = await Promise.all([sb.from("work_orders").select("*").eq("project_id", p.id).eq("trade", tr), sb.from("bills").select("*").eq("project_id", p.id).eq("trade", tr)]);
   const raw = (wos || [])[0], wo = approvedWO(raw);
@@ -4941,12 +4938,12 @@ async function openBillWO(want, opt){
   bwType = billType(bwBill); bwFinal = bwType === "final";
   bwPeriodFrom = periodStart(bwFinal, wo, bwPfRun);
   bwNext = sq.next;
-  bwStage = bwSavedMap();
+  bwStage = bwSavedMap(); bwOld = new Set(bwStage.keys());
   $("ubwBackTxt").textContent = tr + " Bills";
   bwTitle();
   $("ubwSub").textContent = p.name + " (" + (pcode(p)) + ") · Work Order submitted " + dshort(wo.saved_at) + (wo.saved_by_name ? " by " + wo.saved_by_name : "");
   $("ubwTrade").textContent = tr; $("ubwProj").textContent = String(p.name).toUpperCase(); $("ubwDate").textContent = dmy(wo.wo_date); $("ubwWoNo").textContent = wo.wo_no || ""; $("ubwFirm").textContent = wo.firm_name || "";
-  $("ubwMsg").textContent = "";
+  bwMsg("");
   renderBillWO(); showUser("billwo");
   const sc = document.querySelector("#uBillWO .xlscroll"); if(sc) sc.scrollLeft = 0;
   if(want && want !== bwType){
@@ -4980,8 +4977,10 @@ async function setBillType(to, opt){
   const was = [bwType, bwFinal];
   bwType = to; bwFinal = to === "final"; bwPeriodFrom = periodStart(bwFinal, bwWO, bwPfRun);
   const hdr = Object.assign({}, (bwBill && bwBill.header) || { wo_no:"", wo_date:"", period_to:"", mb_no:"", mb_page:"" }, { period_from: bwPeriodFrom });
-  try{ await saveBillDraft(sum, hdr, bwFinal); }catch(e){ $("ubwMsg").textContent = "Could not save: " + e.message; [bwType, bwFinal] = was; bwTitle(); return false; }
-  bwStage = bwSavedMap(); bwTitle(); renderBillWO();
+  bwBusy = true;
+  try{ await saveBillDraft(sum, hdr, bwFinal); }catch(e){ bwMsg("Could not save: " + e.message, true); [bwType, bwFinal] = was; bwTitle(); return false; }
+  finally{ bwBusy = false; }
+  bwStage = bwSavedMap(); bwTitle(); renderBillWO(); bwMsg("");
   $("ubwMsg").textContent = to === "final" ? "✓ This is the Final Bill (" + o + " R/A & Final). " + sum.length + " items are in the Summary Book (earlier bills' items and pending dues were added)."
     : "✓ This is a running bill (" + o + " R/A).";
   return true;
@@ -5025,37 +5024,34 @@ async function deleteDraft(b){
   if(bwBill && bwBill.id === b.id){ bwBill = null; bsDirty = false; bwStage = new Map(); }
   await openTradeBills(bpTrade); toast("The " + o + " R/A draft was deleted");
 }
-let bwOnlyNew = false;
+let bwOnlyNew = false, bwOld = new Set();   /* bwOld = in the Summary Book when the page was opened: a row tapped now stays on the screen */
 function renderBillWO(){
-  const all = (bwWO.items || []).filter(r => String(r.desc || "").trim()), sv = bwSavedMap(), items = bwOnlyNew ? all.filter(r => !sv.has(r.id)) : all;
-  show($("ubwFilt"), bwOnlyNew); $("ubwFiltTx").textContent = items.length ? "Showing only the " + items.length + " items that are not in the Summary Book yet." : "Every Work Order item is already in the Summary Book.";
+  const all = (bwWO.items || []).filter(r => String(r.desc || "").trim()), sv = bwSavedMap(), items = bwOnlyNew ? all.filter(r => !bwOld.has(r.id)) : all, rest = all.filter(r => !sv.has(r.id)).length;
+  show($("ubwFilt"), bwOnlyNew); $("ubwFiltTx").textContent = rest ? "Showing only the items that were not in the Summary Book (" + rest + " left)." : "Every Work Order item is already in the Summary Book.";
   $("ubwRows").innerHTML = items.map((r, i) => {
     const on = bwStage.has(r.id), pend = on !== sv.has(r.id);
     return '<tr' + (on ? ' class="inbill"' : '') + '><td class="v">' + esc(r.code) + '</td><td class="v">' + esc(r.desc) + '</td><td class="v">' + esc(r.floor) + '</td><td class="v">' + esc(r.unit) + '</td><td class="v r">' + fmtQty(r.qty) + '</td><td class="v r">' + fmtQty(r.rate) + '</td>' +
       '<td class="addc"><button type="button" class="addb' + (on ? ' on' : '') + (pend ? ' pend' : '') + '" data-row="' + esc(r.id) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove " : "Add ") + esc(r.code + " " + r.desc + " " + r.floor) + '">' + (on ? "&#10003; Added" : "&#65291; Add") + '</button></td></tr>';
   }).join("");
-  const n = bwStage.size, ch = bwChanges();
-  $("ubwCnt").textContent = String(n); $("ubwCart").classList.toggle("has", n > 0);
-  $("ubwFoot").textContent = all.length + " Work Order items · " + n + " in the Summary Book" + (ch.n ? " · " + ch.n + " unsaved change" + (ch.n === 1 ? "" : "s") : "");
-  $("ubwSave").textContent = ch.n ? "Save Changes (" + ch.n + ")" : "Save Changes";
-  $("ubwSave").disabled = !ch.n; $("ubwSave").classList.toggle("dim", !ch.n);
+  const n = bwStage.size;
+  $("ubwCnt").textContent = String(n); show($("ubwCnt"), n > 0);
+  $("ubwFoot").textContent = all.length + " Work Order items · " + n + " in the Summary Book";
   $("ubwRows").querySelectorAll(".addb").forEach(b => b.onclick = () => stageToggle(b.dataset.row));
 }
 const tkLockedItem = id => !!((bwSavedMap().get(id) || {}).tklk);   /* §3: an item the checker ticked before a return can't be taken out of the bill */
 async function stageToggle(rowId){
+  if(bwBusy) return;
   if(bwStage.has(rowId)){
     const s = bwStage.get(rowId);
     if(tkLockedItem(rowId)){ await uiAlert(s.code + " " + s.desc + " (" + s.floor + ") was ticked as checked by Head Office, so it must stay in this bill."); return; }
     if(bwFinal && finPrevRows().has(rowId)){ await uiAlert(s.code + " " + s.desc + " (" + s.floor + ") was billed in earlier R/A bills, so it must stay in the Final Bill."); return; }
-    if(sumHasData(s) && !(await uiConfirm(s.code + " " + s.desc + " (" + s.floor + ") already has quantities in the Summary Book. Remove it from this bill? (It is only removed when you press Save Changes.)", "Remove"))) return;
+    if(sumHasData(s) && !(await uiConfirm(s.code + " " + s.desc + " (" + s.floor + ") already has quantities in the Summary Book. Remove this item from the bill? Its quantities and dues are removed too.", "Remove"))) return;
     bwStage.delete(rowId);
   } else {
     const sv = bwSavedMap(), r = bwWO.items.find(x => x.id === rowId); if(!r) return;
     bwStage.set(rowId, sv.get(rowId) || { wo_row: r.id, code: r.code || "", desc: r.desc || "", floor: r.floor || "", unit: r.unit || "", mb_no:"", mb_page:"", total:"", due:"" });
   }
-  renderBillWO();
-  if(!$("cartModal").classList.contains("hide")) renderCart();
-  const ch = bwChanges(); $("ubwMsg").textContent = ch.n ? ch.n + " unsaved change" + (ch.n === 1 ? "" : "s") + ". Press Save Changes to update the Summary Book." : "";
+  bwMsg(""); renderBillWO(); bwSaveNow();
 }
 async function saveBillDraft(summary, header, fin){
   const now = new Date().toISOString();
@@ -5063,9 +5059,9 @@ async function saveBillDraft(summary, header, fin){
     const rec = { project_id: wsProject.id, trade: bpTrade, ra_no: bwNext, is_final: fin == null ? bwFinal : !!fin, is_last: !bwFinal && (summary || []).some(x => qn(x.dfin) > 0), status:"draft", work_order_id: bwWO.id, summary: summary || [], header: header || { wo_no:"", wo_date:"", period_from:"", period_to:"", mb_no:"", mb_page:"" }, created_at: now, created_by: me.id, created_by_name: me.full_name, updated_at: now };
     const res = await sb.from("bills").insert(rec).select().single();
     if(res.error) throw new Error(res.error.message);
-    bwBill = res.data; return;
+    if(!bwBill) bwBill = res.data; return;
   }
-  let plan = {};
+  const bl = bwBill; let plan = {};
   if(header && uRole === "bill"){
     const { data } = await sb.from("bills").select("*").eq("id", bwBill.id), old = (((data || [])[0] || {}).header || {}).period_to || "", end = header.period_to || "";
     if(end !== old) plan = await nextFollow(bwBill, end, old);
@@ -5075,76 +5071,42 @@ async function saveBillDraft(summary, header, fin){
     }
   }
   const sm = summary || bwBill.summary || [], upd = { summary: sm, updated_at: now, is_last: !(fin != null ? !!fin : bwFinal) && sm.some(x => qn(x.dfin) > 0) }; if(header) upd.header = header; if(fin != null) upd.is_final = !!fin;
-  const res = await sb.from("bills").update(upd).eq("id", bwBill.id);
+  const res = await sb.from("bills").update(upd).eq("id", bl.id);
   if(res && res.error) throw new Error(res.error.message);
-  Object.assign(bwBill, upd);
+  Object.assign(bl, upd);
   const moved = await nextApply(plan); if(moved) toast("Period end saved" + moved);
 }
-async function saveBillWO(){
-  const ch = bwChanges(); if(!ch.n || bwBusy) return true;
-  bwBusy = true; $("ubwSave").disabled = true; $("ubwMsg").textContent = "Saving...";
-  const order = (bwWO.items || []).map(r => r.id);
-  const summary = [...bwStage.values()].sort((a, b) => order.indexOf(a.wo_row) - order.indexOf(b.wo_row));
-  try{
-    if(!summary.length && !bwBill){ bwBusy = false; return true; }
-    await saveBillDraft(summary);
-    bwStage = bwSavedMap(); renderBillWO();
-    $("ubwMsg").textContent = "✓ Saved. " + summary.length + (summary.length === 1 ? " item is" : " items are") + " in the Summary Book" + (ch.add ? " (" + ch.add + " added" : " (") + (ch.rm ? (ch.add ? ", " : "") + ch.rm + " removed)" : ")") + ".";
-    if(!$("cartModal").classList.contains("hide")) renderCart();
-    return true;
-  }catch(e){ $("ubwMsg").textContent = "Could not save: " + e.message; renderBillWO(); return false; }
-  finally{ bwBusy = false; }
+/* + Add / Added is saved by itself, one save at a time; what is tapped meanwhile goes into the next one. Not saved = the button goes back and a red line says so */
+let bwSaving = null;
+function bwMsg(t, bad){ $("ubwMsg").textContent = t || ""; $("ubwMsg").classList.toggle("bad", !!bad); }
+function bwSaveNow(){
+  if(bwSaving) return bwSaving;
+  if(!bwChanges().n) return Promise.resolve(true);
+  const wo = bwWO, order = (wo.items || []).map(r => r.id); let b = bwBill;
+  const here = () => bwWO === wo && bwBill === b && vis("uBillWO");
+  return bwSaving = (async () => {
+    try{
+      while(here() && bwChanges().n){
+        await saveBillDraft([...bwStage.values()].sort((x, y) => order.indexOf(x.wo_row) - order.indexOf(y.wo_row)));
+        if(!b) b = bwBill;
+      }
+      if(here()) renderBillWO();
+      return true;
+    }catch(e){
+      if(here()){ const n = bwChanges().n; bwStage = bwSavedMap(); renderBillWO(); bwMsg("Not saved: the last " + (n === 1 ? "change was" : n + " changes were") + " taken back. Check the internet and tap again. (" + e.message + ")", true); }
+      return false;
+    }finally{ bwSaving = null; }
+  })();
 }
-async function leaveBillWO(){
-  const ch = bwChanges(); if(!ch.n) return true;
-  const v = await uiChoose("You have " + ch.n + " unsaved change" + (ch.n === 1 ? "" : "s") + " (" + ch.add + " added, " + ch.rm + " removed).", [
-    { label:"Save changes", value:"save", pri:true }, { label:"Discard changes", value:"drop" }, { label:"Stay here", value:null }]);
-  if(!v) return false;
-  if(v === "save") return await saveBillWO();
-  bwStage = bwSavedMap(); return true;
-}
-$("ubwSave").onclick = saveBillWO;
+const leaveBillWO = () => bwSaveNow();   /* wait for a running save; not saved = stay here and see the message */
 
 $("ubwFiltAll").onclick = () => { bwOnlyNew = false; renderBillWO(); };
-$("ubwCancel").onclick = async () => {
-  const ch = bwChanges();
-  if(ch.n && !(await uiConfirm("Discard " + ch.n + " unsaved change" + (ch.n === 1 ? "" : "s") + "? The Summary Book stays as it was last saved.", "Discard"))) return;
-  bwStage = bwSavedMap(); openTradeBills(bpTrade);
-};
 $("ubwBack").onclick = async () => { if(await leaveBillWO()) openTradeBills(bpTrade); };
 $("ubwToSum").onclick = async () => {
   if(!(await leaveBillWO())) return;
-  if(!bwBill || !(bwBill.summary || []).length){ await uiAlert("The Summary Book is empty. Tap ＋ Add next to the items in this bill, then Save Changes."); return; }
+  if(!bwBill || !(bwBill.summary || []).length){ await uiAlert("The Summary Book is empty. Tap ＋ Add next to the items in this bill."); return; }
   openBillSum();
 };
-
-/* Summary preview popup: centred, scrollable, closes when tapping outside; items can be removed here */
-function renderCart(){
-  const order = (bwWO.items || []).map(r => r.id), sv = bwSavedMap();
-  const list = [...bwStage.values()].sort((a, b) => order.indexOf(a.wo_row) - order.indexOf(b.wo_row));
-  const rmd = [...sv.values()].filter(s => !bwStage.has(s.wo_row));
-  $("cartTitle").textContent = "Summary Book · " + list.length + (list.length === 1 ? " item" : " items");
-  $("cartBody").innerHTML = (list.length ? list.map(s => '<div class="citem" data-row="' + esc(s.wo_row) + '"><div class="cc">' + esc(s.code) + '</div><div class="ct"><b>' + esc(s.desc) + '</b><span>' + esc(s.floor) + ' · ' + esc(s.unit) + (sumHasData(s) ? ' · Qty entered' : '') + '</span>' + (sv.has(s.wo_row) ? '' : '<em>Not saved yet</em>') + '</div><button type="button" class="crm" data-rm="' + esc(s.wo_row) + '" aria-label="Remove ' + esc(s.code + " " + s.desc) + '">&#10005;</button></div>').join("")
-    : '<div class="cempty">Nothing added yet.<br>Tap <b>&#65291; Add</b> next to the Work Order items in this bill.</div>') +
-    (rmd.length ? '<div class="cnote">' + rmd.length + ' removed item' + (rmd.length === 1 ? '' : 's') + ' will leave the Summary Book when you save: ' + rmd.map(s => esc(s.code)).join(", ") + '</div>' : '');
-  const ch = bwChanges();
-  $("cartFoot").innerHTML = ch.n ? '<span>' + ch.n + ' unsaved change' + (ch.n === 1 ? '' : 's') + '</span><button type="button" class="cbtn pri" id="cartSave">Save Changes</button>' : '<span>' + (list.length ? "All saved" : "") + '</span><button type="button" class="cbtn" id="cartClose">Close</button>';
-  $("cartBody").querySelectorAll("[data-rm]").forEach(b => b.onclick = async () => {
-    const row = b.closest(".citem"), id = b.dataset.rm, s = bwStage.get(id);
-    if(tkLockedItem(id)){ await uiAlert(s.code + " " + s.desc + " (" + s.floor + ") was ticked as checked by Head Office, so it must stay in this bill."); return; }
-    if(sumHasData(s) && !(await uiConfirm(s.code + " already has quantities in the Summary Book. Remove it?", "Remove"))) return;
-    row.classList.add("out");
-    setTimeout(() => { bwStage.delete(id); renderBillWO(); renderCart(); }, 180);
-  });
-  if($("cartSave")) $("cartSave").onclick = async () => { await saveBillWO(); };
-  if($("cartClose")) $("cartClose").onclick = closeCart;
-}
-function openCart(){ renderCart(); show($("cartModal"), true); $("cartBody").scrollTop = 0; setTimeout(() => $("cartX").focus(), 30); }
-function closeCart(){ show($("cartModal"), false); $("ubwCart").focus(); }
-$("ubwCart").onclick = openCart;
-$("cartX").onclick = closeCart;
-$("cartModal").addEventListener("click", e => { if(e.target === $("cartModal")) closeCart(); });
-document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("cartModal").classList.contains("hide") && $("mdl").classList.contains("hide")) closeCart(); });
 
 /* ---------- Summary Book page (format of the paper Summary Book) ---------- */
 let bsDirty = false;
@@ -11823,6 +11785,7 @@ function wireShell(){
   /* top line: search, name + role, picture */
   const gs = $("gsBtn"); gs.innerHTML = ico("search", 19) + '<span>Search ID, name or project</span>'; top.prepend(gs);
   const me1 = top.querySelector(".me"); me1.append($("avatar"));
+  me1.before($("ubwTop"));   /* item page of a new bill: Back, Summary Book and View Labour Bill stand in the top line */
   const place = () => { mqPhone.matches ? top.prepend($("hLogo")) : $("sdLogo").append($("hLogo")); placeCol(); paintSide(); paintCol(); };
   mqPhone.addEventListener("change", place); mqCol.addEventListener("change", place);
   $("sdOut").onclick = () => $("logoutBtn").click();
@@ -11871,7 +11834,7 @@ function paintSide(){
 /* ---------- more room for the work: on scrolling down the top line, tools and the phone's bottom bar slide away, a small pull up brings them back ---------- */
 let scUp = false;
 function setUp(on){ if(on !== scUp){ scUp = on; document.body.classList.toggle("up", on); } }
-function pageChanged(){ setUp(false); const b = document.querySelector("#appView .body"); if(b) b._y = b.scrollTop; placeCol(); paintCol(); }
+function pageChanged(){ setUp(false); document.body.classList.toggle("inwo", $("uBillWO").getClientRects().length > 0); const b = document.querySelector("#appView .body"); if(b) b._y = b.scrollTop; placeCol(); paintCol(); }
 function wireScroll(){
   const b = document.querySelector("#appView .body"); let run = 0, tick = false; b._y = 0;
   const held = () => { const a = document.activeElement; return $("popMenu") || $("dueMenu") || seen($("mdl")) || document.querySelector(".fdlg") || $("ubNewMenu").classList.contains("open") || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== "checkbox" && a.closest(".hdr,.xtb,.pgtools,.xlsticky,.sumtools,.ubar,#accNav,.sicbar")); };
@@ -13973,7 +13936,7 @@ function stepBack(){   /* true = something was closed or a page was left (or the
     if(no) no.click(); else if(bs.length === 1) bs[0].click();
     return true;
   }
-  const x = [["pnModal","pnClose"], ["cartModal","cartX"], ["fdModal","fdCancel"]].find(([m]) => seen($(m))); if(x) return tap($(x[1]));
+  const x = [["pnModal","pnClose"], ["fdModal","fdCancel"]].find(([m]) => seen($(m))); if(x) return tap($(x[1]));
   const f = [...document.querySelectorAll(".fdlg")].pop();
   if(f){ if(f.id === "gsearch"){ f.remove(); return true; } const c = f.querySelector("[data-x],#xfX,#ncX") || [...f.querySelectorAll("button")].find(b => /^(cancel|close)/i.test(b.textContent.trim())); if(c) c.click(); return true; }
   if($("ubNewMenu").classList.contains("open")){ nbMenu(false); return true; }
