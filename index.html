@@ -448,9 +448,6 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-seri
 .sugg button small{color:var(--tx2);margin-left:6px}
 .rfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 /* user home */
-.uhello{margin:4px 0 16px}
-.uhello h2{margin:0;font-size:22px}
-.uhello p{margin:6px 0 0;color:var(--tx2);font-size:14.5px}
 .rgrid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:600px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1000px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -1127,8 +1124,6 @@ body{font-family:var(--font);font-feature-settings:"cv11","ss01";-webkit-font-sm
 #appView .pdm{color:var(--tx2);border-top-color:var(--bd)}
 #appView .rcard{border-radius:var(--r3);padding:16px 18px}
 #appView .rcard .rt span{color:var(--tx2)}
-#appView .uhello h2{font-size:26px;font-weight:700;letter-spacing:-.02em}
-#appView .uhello p{color:var(--tx2)}
 
 /* ---------- buttons ---------- */
 #appView .pbtn,.mdl .pbtn{border-radius:12px;font-weight:650;letter-spacing:.1px;background:var(--acc);box-shadow:0 8px 20px rgba(216,52,60,.22);transition:background .15s,transform .1s}
@@ -1256,10 +1251,6 @@ label.pnbtn{display:inline-flex;align-items:center;cursor:pointer}
 }
 
 /* ---------- Home: greeting + "Needs you" ---------- */
-#appView .uhello{margin:6px 0 18px}
-#appView .udate{margin:0 0 4px;font-size:13px;color:var(--tx3)}
-#appView .uhello h2{font-size:28px}
-#appView #uHelloSub{margin:6px 0 0;color:var(--tx2)}
 .today{margin:0 0 20px;padding:6px;border-radius:var(--r3);background:var(--s1);border:1px solid var(--bd)}
 .tdh{display:flex;align-items:center;gap:8px;padding:10px 12px 8px;font-size:14px}.tdh span{min-width:22px;height:20px;padding:0 7px;border-radius:99px;background:var(--acc);display:grid;place-items:center;font-size:11.5px;font-weight:800}
 .tdi{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:12px;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;border-radius:0}
@@ -2067,13 +2058,10 @@ mark{background:#F7DE9C;color:#25272B;border-radius:3px;padding:0}
 .xbh{position:relative;display:flex;align-items:center;gap:18px;padding:18px;background:linear-gradient(100deg,#E3E7ED,#D3DEEC)}
 .xsky{position:absolute;right:0;bottom:0;width:58%;height:100%;pointer-events:none}
 .xbt1{position:relative;flex:1;min-width:0}.xbt1>small{font-size:16px;display:block}
-.xbt1 h1,#appView .uhello h2{margin:0 0 6px;font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#25272B;overflow-wrap:anywhere}.xbt1 p,#appView .uhello p{margin:0;font-size:14px;color:#4A4E55}
+.xbt1 h1{margin:0 0 6px;font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#25272B;overflow-wrap:anywhere}.xbt1 p{margin:0;font-size:14px;color:#4A4E55}
 .xbn.deep .xbh{padding:14px 18px 16px}.xcr{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:13px;color:#5A5E65;min-width:0}.xcr>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #appView .xcr .back{margin:0;padding:0 2px 0 0;min-height:32px;border:0;background:none;color:#3F4246;font-size:13px;font-weight:600;gap:4px;border-radius:6px;flex:none}#appView .xcr .back:hover{background:none;text-decoration:underline}
 .xba,#accActs{position:relative;display:flex;flex-wrap:wrap;gap:9px}
-.xph{position:relative;width:116px;height:116px;border-radius:50%;background:#C3CAD4;color:#25272B;border:3px solid #fff;box-sizing:border-box;display:grid;place-items:center;font-size:34px;font-weight:700;overflow:hidden;flex:none}.xph img{width:100%;height:100%;object-fit:cover}
-.xdw{position:relative;display:flex;gap:10px;flex:none}.hero .xdw{flex-direction:column;gap:8px}
-.xdt,.xwx{background:#fff;border-radius:14px;padding:10px 14px}.xdt small,.xwx small{display:block;font-size:12px;color:#5A5E65}.xdt b{display:block;font-size:16px;margin-top:3px}.xwx{display:flex;align-items:center;gap:12px}.xwx .ic{color:#D98A00}.xwx b{font-size:20px;line-height:1.15}
 .xsts,.xfc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px}
 .xst{display:flex;align-items:flex-start;gap:9px;padding:12px 8px 12px 10px;border:2px solid transparent;border-radius:14px;background:#E9EBEE;color:#25272B;font:inherit;text-align:left;cursor:pointer;min-width:0}
 .xst:hover{filter:brightness(.98)}.xst.on{border-color:#3F4246}.xst>span:last-child{min-width:0;display:block}.xst b{display:block;font-size:13px;font-weight:600;line-height:1.3}.xst em{display:block;font-style:normal;font-size:26px;font-weight:700;line-height:1.2}.xst small{display:block;font-size:12px;color:#3F4246;line-height:1.35;overflow-wrap:anywhere}
@@ -2082,8 +2070,8 @@ mark{background:#F7DE9C;color:#25272B;border-radius:3px;padding:0}
 @media (max-width:899px){.xbn .xbt1 h1{font-size:26px}}
 @media (max-width:699px){
   .xbn{background:none;border:0;border-radius:0;overflow:visible;margin-bottom:12px}.xbh{border-radius:18px;overflow:hidden;padding:16px;flex-wrap:wrap;gap:14px}.xbn.deep .xbh{padding:12px 16px 16px}
-  .xbt1{flex:1 1 60%}.xbt1 h1,#appView .uhello h2{font-size:23px!important}.xbt1 p,#appView .uhello p{font-size:13px}.xbt1>small{font-size:14px}
-  .xph{width:76px;height:76px;font-size:24px}.xdw,.hero .xdw,#uDateW{flex:1 1 100%;flex-direction:row;display:flex}.xdw>*{flex:1 1 0;min-width:0}.xwx{gap:9px;padding:10px 12px}.xwx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xbt1{flex:1 1 60%}.xbt1 h1{font-size:23px!important}.xbt1 p{font-size:13px}.xbt1>small{font-size:14px}
+  
   .xsts,.xfc{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0 0}.xfc>div{background:#fff;border:1px solid #E6E8EC}
   .xba,#accActs{flex:1 1 100%}.xba>.xbt.dark,#accActs>.xbt.dark{flex:1}
 }
@@ -2216,7 +2204,7 @@ mark{background:#F7DE9C;color:#25272B;border-radius:3px;padding:0}
 .hbtns{display:none!important}
 
 /* round 2 */
-@media (max-width:1179px){#adHome{display:flex;flex-direction:column}#adHome>.hero{display:contents}#adHome .xbh{order:0;border-radius:18px;overflow:hidden}#adHome #ncSlot{order:1}#adHome .xsts{order:2;padding:12px 0}#adHome>*{order:3}}
+@media (max-width:1179px){#adHome{display:flex;flex-direction:column}#adHome>.hero{display:contents}#adHome .hb{order:0}#adHome #ncSlot{order:1}#adHome .xsts{order:2;padding:12px 0}#adHome>*{order:3}}
 #appView .redit .rh small,#appView .prow small,#appView .pheadbar small,#appView .pcard .pn small,#appView .gapcard small{color:#5A5E65;font-weight:400}
 .ddwrap{display:flex;gap:8px;align-items:center;width:100%;min-width:0}.gpanel .ddwrap .ddin,.fbox .ddwrap .ddin{flex:1;min-width:0}#appView .gpanel .ddcal,.fbox .ddcal,.mbox .ddcal{width:46px;height:46px;flex:none;border:1px solid #C9CDD3;border-radius:11px;background:#fff;color:#25272B;display:grid;place-items:center;padding:0}
 .xag{display:grid;gap:8px;align-content:start;min-width:0}.xag .fgrp{margin:6px 0 0!important}.xag.many{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}@media (max-width:899px){.xag.many{grid-template-columns:minmax(0,1fr)}}
@@ -2233,7 +2221,6 @@ mark{background:#F7DE9C;color:#25272B;border-radius:3px;padding:0}
 #appView .rgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}@media (max-width:899px){#appView .rgrid{grid-template-columns:minmax(0,1fr);gap:12px}}
 #appView .rcard{padding:16px;gap:13px}#appView .rcard .ri2,#appView .bhcard .bi{position:relative;flex:0 0 48px;width:48px;height:48px;border-radius:13px;background:#E9EBEE;color:#3F4246;box-shadow:none;display:grid;place-items:center}#appView :is(.ri2,.bi) .ic{width:24px;height:24px}#appView .rcard .rt b{font-size:16px;font-weight:700}#appView .rcard .rt span{font-size:12px;color:#5A5E65}#appView .rcard .rt em{background:#E9EBEE;color:#3F4246;font-weight:600;font-size:12px;padding:4px 10px}#appView .rcard .go,#appView .bhcard .ar{color:#5A5E65;opacity:1;font-size:24px}
 .rcn{background:#C8161D!important;color:#fff!important;font-size:12px!important;box-shadow:0 0 0 2px #fff!important}
-#appView .uhello{margin:0 0 14px;display:block}#appView .uhello #uDateW{display:flex;flex:none}
 @media (min-width:1180px){#appView #uRoles:has(>#uToday:not(.hide)):not(.hide){display:grid;grid-template-columns:minmax(0,1fr) 336px;column-gap:14px;align-items:start;align-content:start}#uRoles>*{grid-column:1;min-width:0}#uRoles>#uToday{grid-column:2;grid-row:1/span 12;position:sticky;top:4px}}
 #appView #uToday{margin:0 0 14px;padding:16px;border:1px solid #E6E8EC;border-radius:18px;background:#fff}.tdh{padding:0 0 8px;gap:10px}.tdh b{font-size:18px;font-weight:700}.tdh span{background:#C8161D;color:#fff;font-size:13px;height:auto;padding:2px 9px;border-radius:20px}
 .tdi{grid-template-columns:1fr auto;gap:4px 10px;padding:11px 0;border-top:1px solid #EDEEF1}.tdi:hover{background:none}.tdi:hover .tdb b{text-decoration:underline}.tdt{grid-column:1;justify-self:start;font-size:12px;font-weight:600}.tdb{grid-column:1}.tdb b,.tdb span{white-space:normal;overflow:visible}.tdb b{font-size:14px;font-weight:600}.tdb span{font-size:12px}.tdm{grid-column:2;grid-row:1/span 2;align-self:center}.tdm em{display:none}.tdm small{font-size:12px}
@@ -2276,7 +2263,7 @@ mark{background:#F7DE9C;color:#25272B;border-radius:3px;padding:0}
 .pnsec,.mbox h4{text-transform:none!important;letter-spacing:0!important}
 #appView #side :is(.dot,.nbadge,.ncount){right:auto}
 @media (min-width:1000px){#appView #side .rtabs{margin-left:8px;padding-left:6px;width:calc(100% - 8px)}#appView #side .rtabs .tab{padding:0 7px 0 8px;gap:8px}#appView #side .rtabs :is(.nbadge,.ncount){min-width:20px;height:20px;padding:0 5px}}
-@media (max-width:699px){#appView .uhello #uDateW{flex:1 1 100%}#uDateW .xdw{flex:1}#appView .toprow .tosum,#appView .toprow .back{padding:0 10px!important;font-size:12.5px!important}}
+@media (max-width:699px){#appView .toprow .tosum,#appView .toprow .back{padding:0 10px!important;font-size:12.5px!important}}
 .mychart .bar{fill:#A9B8CE}.mychart g.on .bar{fill:#3F4246}
 .tmday{background:#fff!important;border-color:#E6E8EC!important}.tmday.today{border:2px solid #3F4246!important}.tmh{font-size:12px!important;opacity:1!important;color:#5A5E65}.tmn{font-size:12px!important}
 .dmi small{font-size:12px}.sigline{color:#667085}
@@ -2440,6 +2427,18 @@ body.insum #appView .hdr .me{flex:none;margin-left:0;gap:10px}
 #appView .savebar.sbar2 .st2{order:0;flex:0 1 auto;min-width:0;text-align:left;padding:9px 14px;border-radius:12px;background:#fff;border:1px solid #DDE0E4;box-shadow:0 4px 14px rgba(37,39,43,.16)}
 #appView .savebar.sbar2 .st2.bad{background:#FDECEC;border-color:#E9B4B7;color:#B3141B;font-weight:600}#appView .savebar.sbar2 .st2.off{display:none}
 body.insum.sumna #appView .hdr .me{display:none}@media (max-width:699px){#appView .sbt.selm #ubsAutoW{display:none}#appView .sbt.selm .tosum{padding:0 4px!important}}
+/* ---------- Home banner (ui/home.js; look approved 25-12-2026, home-banner-mockup-v6) ---------- */
+.hb{position:relative;height:220px;box-sizing:border-box;border-radius:18px;overflow:hidden;color-scheme:only light;forced-color-adjust:none;isolation:isolate}
+.hbs,.hbo{position:absolute;inset:0;overflow:hidden}.hbo.nw{animation:hbfi .9s ease-out both}@keyframes hbfi{from{opacity:0}}
+.hbt{position:relative;display:flex;justify-content:space-between;gap:10px;padding:16px 18px;transition:color 1.4s;text-align:left}
+.hbl{display:flex;gap:12px;align-items:center;min-width:0;align-self:flex-start}.hbx{min-width:0}
+.hba{width:52px;height:52px;flex:none;box-sizing:border-box;border-radius:50%;background:#3F4246;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:600;border:2px solid #fff;overflow:hidden}.hba img{width:100%;height:100%;object-fit:cover}
+#appView .hbg{margin:0;font-family:var(--hbf);font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.01em;color:inherit;overflow-wrap:anywhere}#appView .hbu{margin:3px 0 0;font-size:13px;line-height:1.3;color:inherit;min-height:1.3em}
+.hb{--hbf:Sora,var(--font)}.hbr{text-align:right;flex:none}.hbd{font-family:var(--hbf);font-weight:800;font-size:12px;letter-spacing:.12em;margin-bottom:2px}.hbn{font-family:var(--hbf);font-size:17px;font-weight:800;line-height:1.1;white-space:nowrap}
+.hbw{font-size:15px;font-weight:600;margin-top:4px;line-height:1.2;display:flex;justify-content:flex-end;align-items:center;gap:5px}.hbc{font-size:12px;line-height:1.3}
+#uRoles>.hb,#conHb{margin:0 0 14px}@media (min-width:1180px){#adHome>.hero{border-color:transparent}}
+@media (max-width:560px){.hb{height:272px}#appView .hbg{font-size:13.5px}.hbn{font-size:15px}.hba{width:44px;height:44px}}
+@media (prefers-reduced-motion:reduce){.hbo.nw{animation:none}.hbt{transition:none}}
 
 </style>
 </head>
@@ -2668,7 +2667,7 @@ body.insum.sumna #appView .hdr .me{display:none}@media (max-width:699px){#appVie
         <div id="roleHome" class="gpanel hide"></div>
         <div id="userView" class="hide">
           <section id="uRoles">
-            <div class="uhello xbn hero"><div class="xbh"><div class="xph" id="uPhoto"></div><div class="xbt1"><p class="udate hide" id="uDate"></p><h2 id="uHello"></h2><p id="uHelloSub">Choose the role you want to work in.</p></div><div id="uDateW"></div></div></div>
+            <div class="hb"><div class="hbs" aria-hidden="true"></div><div class="hbt"><div class="hbl"><div class="hba" id="uPhoto"></div><div class="hbx"><h1 class="hbg" id="uHello"></h1><p class="hbu" id="uHelloSub"></p></div></div><div class="hbr"><div class="hbd"></div><div class="hbn"></div><div class="hbw"></div><div class="hbc"></div></div></div></div>
             <div class="today hide" id="uToday"></div>
             <div class="rgrid" id="uRoleGrid"></div>
           </section>
@@ -4730,9 +4729,6 @@ async function loadMyRoles(){
   myOwnRoles = (mem || []).filter(m => !m.removed_at && m.role !== "con");
   myRoles = myOwnRoles.concat(actingMems());
   myProjects = (prj || []).filter(p => p.id !== ALL_PRJ);
-  const hr = new Date().getHours(), first = String(me.full_name || "").replace(/^(Md\.?|Engr\.?|Mr\.?|Mrs\.?|Dr\.?)\s+/i, "").split(/\s+/)[0] || me.full_name;
-  $("uHello").textContent = (hr < 12 ? "Good morning, " : hr < 17 ? "Good afternoon, " : "Good evening, ") + first;
-  $("uDate").textContent = new Date().toLocaleDateString("en-GB", { weekday:"long" }) + ", " + dmy(new Date().toISOString().slice(0, 10));
   show($("userView"), true);
   conMem = (mem || []).filter(m => !m.removed_at && m.role === "con");
   document.querySelector('#roleTabs [data-rt="projects"]').textContent = me.role === "con" ? "My Projects" : "Projects";
@@ -4777,7 +4773,7 @@ async function homeDigest(keys){
   if(keys.includes("wo")){ const ok = inPrj("wo"); (rcs || []).filter(r => r.status === "returned" && !r.resolved && ok(r.project_id)).forEach(r => add("wo", "red", "Returned", pn(r.project_id) + " · " + r.trade + " Work Order", "The Rate Checker marked cells to fix", r.returned_at, { pid:r.project_id, trade:r.trade })); }
   if(keys.includes("apr")) B.filter(b => b.status === "rated").forEach(b => add("apr", "amb", "To approve", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), rateAt(b)));
   items.sort((a, b) => String(a.when || "").localeCompare(String(b.when || "")));
-  $("uHelloSub").textContent = items.length ? (items.length === 1 ? "1 thing needs you today." : items.length + " things need you today.") : "You are all caught up. Choose a role to start.";
+  $("uHelloSub").textContent = items.length ? (items.length === 1 ? "1 thing needs you today." : items.length + " things need you today.") : "You are all caught up.";
   document.querySelectorAll("#uRoleGrid .rcard").forEach(c => { const n = cnt[c.dataset.role] || 0; let e = c.querySelector(".rcn"); if(!e){ e = document.createElement("i"); e.className = "rcn"; c.querySelector(".ri2").appendChild(e); } e.textContent = n; show(e, n > 0); });
   if(!items.length){ show(box, false); return; }
   const RN = Object.fromEntries(EMP_ROLES.map(r => [r[0], r[1]]));
@@ -11767,27 +11763,10 @@ const xSky = '<svg class="xsky" aria-hidden="true" viewBox="0 0 420 120" preserv
 const xStat = (c, on) => '<button type="button" class="xst ' + (c.t || "") + (on ? " on" : "") + '" data-st="' + esc(c.k) + '" aria-pressed="' + !!on + '">' + xTile(c.i, "w") + '<span><b>' + esc(c.l) + '</b><em>' + esc(c.n) + '</em><small>' + esc(c.s || "") + '</small></span></button>';
 const xStats = (l, on) => '<div class="xsts">' + l.map(c => xStat(c, on === c.k)).join("") + '</div>';
 
-/* ---------- date and Dhaka weather in the banner (weather: open-meteo.com, read at most every 30 minutes; without an answer only the date shows) ---------- */
-const WX = c => c === 0 ? ["Clear","sun"] : c <= 2 ? ["Partly cloudy","sun"] : c === 3 ? ["Cloudy","cloud"] : c <= 48 ? ["Fog","cloud"] : c <= 57 ? ["Drizzle","rain"] : c <= 67 || (c >= 80 && c <= 82) ? ["Rain","rain"] : c >= 95 ? ["Thunderstorm","rain"] : ["Cloudy","cloud"];
-IC.cloud = "M7 18a4 4 0 010-8 6 6 0 0111.500-1A4.500 4.500 0 0117.500 18z"; IC.rain = "M7 14a4 4 0 010-8 6 6 0 0111.500-1A4.500 4.500 0 0117.500 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3";
-let wxT = 0;
-function wxNow(){ let w = null; try{ w = JSON.parse(localStorage.getItem("bms_wx")); }catch(_){} return w && Date.now() - w.at < 3 * 36e5 ? w : null; }
-function wxLoad(){
-  const w = wxNow(); if((w && Date.now() - w.at < 18e5) || Date.now() - wxT < 3e5 || !/^https?:$/.test(location.protocol)) return; wxT = Date.now();
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=23.81&longitude=90.41&current=temperature_2m,weather_code&timezone=Asia%2FDhaka", { credentials:"omit", referrerPolicy:"no-referrer" }).then(r => r.ok ? r.json() : null).then(j => {
-    const c = j && j.current; if(!c || typeof c.temperature_2m !== "number") return;
-    try{ localStorage.setItem("bms_wx", JSON.stringify({ t:Math.round(c.temperature_2m), c:+c.weather_code || 0, at:Date.now() })); }catch(_){ return; }
-    document.querySelectorAll(".xdw").forEach(x => { x.outerHTML = xDate(); });
-  }).catch(() => {});
-}
-function xDate(){
-  wxLoad(); const d = new Date(), w = wxNow(), x = w && WX(w.c);
-  return '<div class="xdw"><div class="xdt"><small>' + d.toLocaleDateString("en-GB", { weekday:"long" }) + '</small><b>' + fmtD(d) + '</b></div>' + (w ? '<div class="xwx">' + ico(x[1], 30, 2) + '<span><b>' + w.t + '\u00B0C</b><small>' + x[0] + ' \u00B7 Dhaka</small></span></div>' : '') + '</div>';
-}
 /* page banner: { back:[text, attr], here, t, s, pills, acts, stats, facts } */
 function xBanner(o){
   return '<section class="xbn' + (o.back ? " deep" : "") + '"><div class="xbh">' + xSky + '<div class="xbt1">' + (o.back ? '<div class="xcr"><button type="button" class="back" ' + (o.back[1] || "") + '>' + ico("left", 16) + '<span>' + esc(o.back[0]) + '</span></button><span>/ ' + esc(o.here || o.t) + '</span></div>' : '') +
-    '<h1>' + esc(o.t) + '</h1><p>' + esc(o.s || "") + '</p>' + (o.pills ? '<div class="xpls">' + o.pills + '</div>' : '') + '</div>' + (o.back ? (o.acts ? '<div class="xba">' + o.acts + '</div>' : '') : xDate()) + '</div>' + (o.stats || "") +
+    '<h1>' + esc(o.t) + '</h1><p>' + esc(o.s || "") + '</p>' + (o.pills ? '<div class="xpls">' + o.pills + '</div>' : '') + '</div>' + (o.back && o.acts ? '<div class="xba">' + o.acts + '</div>' : '') + '</div>' + (o.stats || "") +
     (o.facts ? '<div class="xfc">' + o.facts.map(f => '<div><small>' + esc(f[0]) + '</small><b>' + f[1] + '</b></div>').join("") + '</div>' : '') + '</section>';
 }
 
@@ -11953,7 +11932,7 @@ function paintCol(){
   const c = $("ncol"), pg = document.querySelector("#appView .page"); if(!c || !me) return;
   if(!isStaff() || !adminMode()) return paintRoleCol();
   const list = admNeeds(), own = ncFor(list), pageOn = ncPage !== "all" || ncWhat;
-  const nt = document.querySelector('#adminTabs [data-tab="notifications"]'); let bd = nt.querySelector(".ncount"); if(!bd){ bd = document.createElement("i"); nt.appendChild(bd); } if(bd){ bd.textContent = list.length || ""; bd.className = "ncount num" + (list.length ? "" : " hide"); }
+  const nt = document.querySelector('#adminTabs [data-tab="notifications"]'); let bd = nt.querySelector(".ncount"); if(!bd){ bd = document.createElement("i"); nt.appendChild(bd); } hbSub($("adHome"), hbNeed(list.length)); if(bd){ bd.textContent = list.length || ""; bd.className = "ncount num" + (list.length ? "" : " hide"); }
   const full = !document.querySelector('#adminView [data-pane="notifications"]').classList.contains("hide");
   show(c, !full && vis("adminView")); pg.classList.toggle("two", !full && vis("adminView"));
   if(full){ paintNoticePage(list); return; }
@@ -12178,8 +12157,7 @@ const prjPick = async title => { const v = await uiForm(title, [{ k:"p", label:"
 
 /* ---------- Home ---------- */
 const HO_ROLES = [["wo","Work Order Preparer"],["rate","Rate Checker"],["sic","Sectional In-Charge"],["chk","Checking Officer"],["apr","Approver"]];
-const greet = () => { const h = new Date().getHours(); return h < 12 ? "Good morning," : h < 17 ? "Good afternoon," : "Good evening,"; };
-const xHero = (role, stats) => '<section class="xbn hero"><div class="xbh">' + xSky + '<div class="xph">' + avIn(me) + '</div><div class="xbt1"><small>' + greet() + '</small><h1>' + esc(me.full_name || upId(me.login_id)) + '</h1><p>' + esc(role) + ' \u00B7 ' + esc(upId(me.login_id)) + '</p></div>' + xDate() + '</div>' + (stats || "") + '</section>';
+const xHero = stats => '<section class="xbn hero">' + hbHtml() + stats + '</section>';
 const idList = l => l.length ? esc(idOf(l[0])) + (l.length > 1 ? ' <small>+' + (l.length - 1) + '</small>' : '') : xPill("Missing", "red");
 const conFig = f => f.trades.length ? (f.ok < f.trades.length ? xPill(f.ok + " of " + f.trades.length + " trades", "red") : esc(f.ok + " of " + f.trades.length)) : f.act ? esc(f.act + " active") : '<span class="xmu">No Work Order</span>';
 async function renderAdHome(){
@@ -12207,7 +12185,10 @@ async function renderAdHome(){
   const sys = '<section class="xcd">' + xHead("Security and system", xLink("Tools", 'data-h="tools"')) + xRow("lock", "Locked accounts", lk.length ? lk.join(", ") : "On this device", xPill(lk.length, lk.length ? "red" : "")) + xRow("save", "Last backup", bk ? fmtD(new Date(bk)) : "None on this device yet", bk ? xPill(bd ? bd + (bd === 1 ? " day ago" : " days ago") : "Today", bd > 7 ? "amb" : "") : xPill("Due", "amb")) + xRow("shield", "Admin access", adm + (adm === 1 ? " Admin" : " Admins") + " \u00B7 " + mod + (mod === 1 ? " Moderator" : " Moderators"), al.length ? xPill("Changed", "red") : xPill("No change")) + '</section>';
   const alert = al.length ? '<section class="xcd wide xal">' + xHead("Security alerts", xBtn("Seen", "", "check", 'id="adSeen"'), al.length) + al.map(actRow).join("") + '</section>' : "";
   $("appView").append($("ncol"));   /* keep the notifications card while the page is drawn again */
-  $("adHome").innerHTML = xHero(ROLES[me.role], stats) + '<div id="ncSlot"></div><div class="xgr">' + alert + teams + accC + dlC + qa + sys + '</div>';
+  const top = $("adHome").querySelector(":scope>.hero"), rest = '<div id="ncSlot"></div><div class="xgr">' + alert + teams + accC + dlC + qa + sys + '</div>';
+  if(top){ while(top.nextSibling) top.nextSibling.remove(); top.querySelector(".xsts").outerHTML = stats; $("adHome").insertAdjacentHTML("beforeend", rest); }   /* the banner stays, the city does not start again */
+  else $("adHome").innerHTML = xHero(stats) + rest;
+  hbWire($("adHome"));
   placeCol(); paintCol(); paintRecent();
   const H = $("adHome"), go = { prj:() => openList(), emp:() => openAccFilter("emp"), con:() => openAccFilter("con"), trd:() => openTab("trades"), dl:transfersList, tools:() => openTab("tools") };
   H.querySelectorAll("[data-st]").forEach(b => b.onclick = go[b.dataset.st]); H.querySelectorAll("[data-h]").forEach(b => b.onclick = go[b.dataset.h]);
@@ -12614,24 +12595,179 @@ function trdPage(t){
   if($("tpCon")) $("tpCon").onclick = async () => { const p = await prjPick("Give contractor access \u00B7 " + t.name); if(!p) return; await goTeam(p, "con"); $("conTrade").value = t.name; $("conTrade").dispatchEvent(new Event("change")); };
 }
 
+/* ================= Home banner: the city by Dhaka's real time of day and real weather (claude/ui-rulebook.md "Home banner") =================
+   Drawing, colours and motion = home-banner-mockup-v6 (approved 25-12-2026). Every moving thing has its own layer and only transform / opacity move:
+   never animate parts inside one big SVG and never fade colours (that flickered on his tab).
+   The picture stands in a shadow root, so its styles never meet the app's. One card per Home: Admin (#adHome), the other staff (#uRoles), contractor (#conHb). */
+IC.moon = "M20 14.5A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"; IC.cloud = "M7 18a4 4 0 010-8 6 6 0 0111.500-1A4.500 4.500 0 0117.500 18z"; IC.rain = "M7 14a4 4 0 010-8 6 6 0 0111.500-1A4.500 4.500 0 0117.500 14zM8 17l-1 3M12 17l-1 3M16 17l-1 3"; IC.storm = "M7 14a4 4 0 010-8 6 6 0 0111.500-1A4.500 4.500 0 0117.500 14M13 11l-3 5h4l-3 5"; IC.fog = "M5 5h3M12 5h7M3 10h11M18 10h3M5 15h3M12 15h7M3 20h11M18 20h3";
+
+/* ---------- Dhaka: clock, sunrise and sunset (calculated here, works without internet) ---------- */
+const hbNow = () => new Date(Date.now() + 216e5);   /* read with getUTC...: Dhaka is always UTC+6 */
+function hbSun(d){   /* [sunrise, sunset] in minutes after midnight, Dhaka time (NOAA formula) */
+  const R = Math.PI / 180, la = 23.81 * R, n = Math.floor((d - Date.UTC(d.getUTCFullYear(), 0, 1)) / 864e5), g = 2 * Math.PI / 365 * n, c = Math.cos, s = Math.sin;
+  const eq = 229.18 * (.000075 + .001868 * c(g) - .032077 * s(g) - .014615 * c(2 * g) - .040849 * s(2 * g)), de = .006918 - .399912 * c(g) + .070257 * s(g) - .006758 * c(2 * g) + .000907 * s(2 * g) - .002697 * c(3 * g) + .00148 * s(3 * g);
+  const ha = Math.acos(c(90.833 * R) / (c(la) * c(de)) - Math.tan(la) * Math.tan(de)) / R, noon = 1080 - 4 * 90.41 - eq;
+  return [noon - 4 * ha, noon + 4 * ha];
+}
+/* scene: 0 morning, 1 noon, 2 evening, 3 night */
+function hbTime(){ const d = hbNow(), m = d.getUTCHours() * 60 + d.getUTCMinutes(), [r, s] = hbSun(d); return { d, m, t:m < r - 25 || m >= s + 25 ? 3 : m < r + 150 ? 0 : m < s - 45 ? 1 : 2, eve:m < 240 || m >= s - 45 }; }
+const hbFirst = () => String(me.full_name || "").replace(/^(Md\.?|Engr\.?|Mr\.?|Mrs\.?|Dr\.?)\s+/i, "").split(/\s+/)[0] || me.full_name || upId(me.login_id);
+const hbHello = () => { const x = hbTime(); return (x.eve ? "Good evening, " : x.m < 720 ? "Good morning, " : "Good afternoon, ") + hbFirst(); };
+
+/* ---------- Dhaka weather (open-meteo.com): one answer for the words, the temperature and the scene ---------- */
+const hbCode = c => c <= 1 ? 0 : c === 2 ? 1 : c === 45 || c === 48 ? 5 : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) ? 3 : c >= 95 && c <= 99 ? 4 : 2;
+let hbW = null, hbTry = 0;
+function hbWx(){ if(!hbW) try{ hbW = JSON.parse(localStorage.getItem("bms_wx")); }catch(_){} const a = hbW ? Date.now() - hbW.at : -1; return a >= 0 && a < 36e5 && typeof hbW.t === "number" ? hbW : null; }
+function hbLoad(old){   /* old = read again when the last answer is older than this */
+  const w = hbWx(); if((w && Date.now() - w.at < old) || Math.abs(Date.now() - hbTry) < 3e5 || !/^https?:$/.test(location.protocol)) return; hbTry = Date.now();
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=23.81&longitude=90.41&current=temperature_2m,weather_code&timezone=Asia%2FDhaka", { credentials:"omit", referrerPolicy:"no-referrer", cache:"no-store" }).then(r => r.ok ? r.json() : null).then(j => {
+    const c = j && j.current; if(!c || typeof c.temperature_2m !== "number" || typeof c.weather_code !== "number") return;
+    hbW = { t:Math.round(c.temperature_2m), c:c.weather_code, at:Date.now() }; try{ localStorage.setItem("bms_wx", JSON.stringify(hbW)); }catch(_){}
+    hbAll();
+  }).catch(() => {});
+}
+
+/* ---------- the drawing (made once, when the first Home opens) ---------- */
+let hbA = null;
+function hbArt(){
+  if(hbA) return hbA;
+  const G=220;let sd=7;const R=()=>(sd=sd*16807%2147483647)/2147483647;const L1=["","",""],L2=["","",""],red=["","",""];
+function b(k,x,w,h,l){const t=G-h,r=x+w;let d,top=t+6,e=()=>[x,r],q="";
+if(k=="flat"){d=`M${x} 220V${t}H${r}V220z`;q=`<path class="l${l}" d="M${x+w*.2} ${t+1}v-5h${w*.32}v5z"/>`}
+if(k=="tank"){d=`M${x} 220V${t}H${r}V220z`;q=`<path class="l${l}" d="M${x+w*.58} ${t+1}v-4h-1v-5h${w*.28}v5h-1v4zM${x+w*.14} ${t+1}v-3h${w*.22}v3z"/>`}
+if(k=="slant"){d=`M${x} 220V${t+w*.7}L${r} ${t}V220z`;top=t+w*.7+4}
+if(k=="arch"){d=`M${x} 220V${t+w*.5}A${w/2} ${w/2} 0 0 1 ${r} ${t+w*.5}V220z`;top=t+w*.5}
+if(k=="sail"){d=`M${x} 220V${t}Q${r} ${t+h*.08} ${r} ${t+h*.55}V220z`;top=t+h*.4}
+if(k=="crown"){d=`M${x} 220V${t+9}h${w*.18}V${t+4}h${w*.18}V${t}h${w*.28}v4h${w*.18}v5H${r}V220z`;top=t+14}
+if(k=="step"){const a=x+w*.14,c=x+w*.3,y1=t+h*.42,y2=t+h*.17;d=`M${x} 220V${y1}H${a}V${y2}H${c}V${t}H${r-w*.3}V${y2}H${r-w*.14}V${y1}H${r}V220z`;e=y=>y>y1+3?[x,r]:y>y2+3?[a,r-w*.14]:[c,r-w*.3]}
+if(k=="taper"){d=`M${x} 220L${x+w*.24} ${t+h*.1}L${x+w*.5} ${t}L${r-w*.24} ${t+h*.1}L${r} 220z`;top=t+h*.14;e=y=>{const i=w*.24*(G-y)/h;return[x+i,r-i]}}
+if(k=="step"||k=="taper"||k=="crown"){const m=x+w/2,z=k=="crown"?12:18;q+=`<path class="l${l}" d="M${m-.8} ${t+2}L${m} ${t-z}L${m+.8} ${t+2}z"/>`;red[l]+=`<circle cx="${m}" cy="${t-z}" r="1.5"/>`}
+let s=l==0?6:5;for(let y=top;y<206;y+=s){const[i,j]=e(y);for(let c=i+3;c<j-3;c+=4){const v=R();if(v<(l==0?.16:.3)){const p=`M${c.toFixed(1)} ${y.toFixed(1)}h1.7`;v<.03?L2[l]+=p:L1[l]+=p}}}
+return q+`<path class="l${l}" d="${d}"/><path d="${d}" fill="url(#${h>85?"mu":"fl"})"/><path d="${d}" fill="url(#${r<400?"gR":"gL"})"/>`}
+const lay=(a,l)=>a.map(v=>b(v[0],v[1],v[2],v[3],l)).join("");
+const far=lay([["flat",-4,26,62],["slant",24,18,84],["flat",44,30,56],["arch",78,20,92],["flat",100,28,66],["step",132,24,104],["flat",158,30,58],["sail",192,20,88],["flat",214,34,60],["flat",300,24,76],["crown",326,20,98],["flat",348,26,62],["slant",376,18,72],["flat",396,28,54],["arch",426,20,96],["taper",450,26,118],["flat",482,22,86],["slant",506,20,110],["flat",534,24,90],["sail",560,20,102],["flat",582,28,70],["arch",612,18,84],["flat",632,30,62],["slant",664,18,78],["flat",682,24,58]],0);
+const mid=lay([["flat",8,24,48],["sail",34,20,70],["flat",56,32,42],["crown",92,22,78],["flat",116,34,46],["flat",176,22,66],["arch",200,18,56],["flat",318,30,50],["slant",350,18,62],["flat",412,24,58],["step",438,32,138],["flat",472,20,78],["sail",494,24,112],["taper",524,34,146],["flat",560,24,84],["crown",588,24,94],["flat",616,24,56],["arch",642,22,70],["flat",668,36,48]],1);
+const near=lay([["tank",-2,34,30],["flat",34,22,42],["tank",58,40,24],["flat",100,26,38],["tank",128,30,28],["arch",160,20,46],["tank",182,44,24],["tank",300,36,30],["flat",338,26,44],["tank",366,38,24],["flat",406,24,36],["tank",432,34,28],["slant",468,20,56],["tank",490,36,30],["flat",528,24,48],["tank",554,38,26],["flat",594,22,42],["tank",618,36,28],["flat",656,20,40],["tank",678,30,26]],2);
+let fr="";for(let y=138;y<216;y+=9)fr+=`M242 ${y}h40v2h-40z`;for(let x=242;x<283;x+=12.6)fr+=`M${x} 134h1.8V220h-1.8z`;
+let tr="";for(let x=-4;x<710;x+=7+R()*9){const r=3+R()*3.6;tr+=`<circle cx="${x.toFixed(1)}" cy="${(218-r*.7).toFixed(1)}" r="${r.toFixed(1)}"/>`}
+let ry="";for(let i=0;i<12;i++)ry+=`<path transform="rotate(${i*30})" d="M-3 -34L0 -58L3 -34z"/>`;
+let st="";let st2="";for(let i=0;i<46;i++){const c=`<circle cx="${(R()*700).toFixed(0)}" cy="${(R()*130).toFixed(0)}" r="${(.5+R()*.8).toFixed(1)}"/>`;i%5?st+=c:st2+=c}
+const cl=(x,y,s,o)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M0 0h74a11 11 0 0 0 1-22a16 16 0 0 0-25-9a21 21 0 0 0-38 6a13 13 0 0 0-12 25z"/></g>`;
+let r1="",r2="",sp=["",""];for(let i=0;i<240;i++){const x=R()*760,y=R()*300-300,g=i%2;for(const o of[0,300]){const p=`M${(x-(o?45:0)).toFixed(0)} ${(y+o).toFixed(0)}l${g?"-2 13":"-1.4 9"}`;g?r1+=p:r2+=p}}
+for(let i=0;i<22;i++)sp[i%2]+=`<ellipse cx="${(R()*700).toFixed(0)}" cy="${(212+R()*6).toFixed(0)}" rx="${(3+R()*3).toFixed(1)}" ry="1"/>`;
+const bank=(y,s,g)=>{let q="";for(let x=-60;x<770;x+=g)q+=`<circle cx="${(x+R()*12).toFixed(0)}" cy="${(y+R()*14).toFixed(0)}" r="${(s+R()*16).toFixed(0)}"/>`;return `<path d="M-90 -120h900V${y+6}h-900z"/>`+q};
+const bk1=bank(34,20,34),bk2=bank(2,18,30);
+  /* the second half of a very wide card is the mirrored city; two buildings stand where the crane is, so there is one crane only */
+  const A = [L1.slice(), L2.slice()], fill = lay([["flat",238,26,58],["arch",262,22,70]],1), B = [L1.slice(), L2.slice()];
+  return hbA = { far, mid, near, fr, tr, ry, st, st2, cl, r1, r2, sp, bk1, bk2, red, A, B, fill };
+}
+const HB_CSS = `.C{position:absolute;right:0;bottom:0;width:var(--cw);aspect-ratio:700/220}.C.m{right:var(--cw)}.cut{clip-path:inset(-90px 0 0 0)}.F{position:absolute;inset:0;transform:scaleX(-1)}.L{position:absolute;inset:0}svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.l0{fill:var(--c0)}.l1{fill:var(--c1)}.l2{fill:var(--c2)}.tr{fill:var(--c3)}
+.orb,.up,.cl,.bd,.wg,.jb,.ry,.r1,.r2{will-change:transform}.bk,.ls{will-change:opacity}
+.orb{transform:translateY(var(--b))}.rise .orb{animation:mv 3s cubic-bezier(.3,.1,.2,1) both}.rise .up{animation:up 1.4s cubic-bezier(.33,0,.2,1) both}
+.cl{animation:dr 38s ease-in-out infinite alternate}.bd{animation:fl var(--fd) linear infinite}.wg{position:absolute;animation:wg .7s ease-in-out infinite alternate;transform-origin:50% 100%}
+.jb{transform-origin:38.857% 0;animation:jb 14s ease-in-out infinite alternate}.bk{animation:bk 2.4s ease-in-out infinite}.ry{transform-origin:56.571% 0;animation:sp 90s linear infinite}
+.r1{animation:rn .85s linear infinite}.r2{animation:rn 1.25s linear infinite}.ls{opacity:0;animation:ls 8s linear infinite}
+@keyframes mv{from{transform:translateY(var(--a))}}@keyframes up{from{transform:translateY(46px)}}@keyframes rn{to{transform:translate(-6.4286%,136.3636%)}}
+@keyframes dr{from{transform:translateX(-30px)}to{transform:translateX(50px)}}@keyframes fl{from{transform:translate(var(--fx),20px)}to{transform:translate(760px,-14px)}}
+@keyframes ls{0%,100%,62%,68%{opacity:0}63%{opacity:.75}65%{opacity:.15}66%{opacity:.5}}@keyframes wg{to{transform:scaleY(.35)}}@keyframes jb{to{transform:scaleX(.55)}}@keyframes bk{50%{opacity:.15}}@keyframes sp{to{transform:rotate(360deg)}}
+.off *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}`;
+const hbV=(q,a="")=>`<svg viewBox="0 0 700 220" ${a}>${q}</svg>`,hbL=(c,q,st="")=>`<div class="L ${c}" style="${st}">${q}</div>`;
+const hbBird=(x,y,s,d)=>`<svg class="wg" viewBox="-9 -7 18 8" style="inset:auto;left:${x}px;top:${y}px;width:${18*s}px;height:${8*s}px;animation-delay:${d}s"><path d="M-8 -5Q-3 -6 0 0Q3 -6 8 -5" fill="none" stroke="var(--c3)" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const HB_DEFS=`<defs><linearGradient id="gL"><stop offset="0" style="stop-color:var(--lit)" stop-opacity=".34"/><stop offset=".45" style="stop-color:var(--lit)" stop-opacity="0"/><stop offset=".5" stop-color="#0a1024" stop-opacity="0"/><stop offset="1" stop-color="#0a1024" stop-opacity=".24"/></linearGradient><linearGradient id="gR" href="#gL" x1="1" x2="0"/>
+<linearGradient id="hz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--hz)" stop-opacity="0"/><stop offset="1" style="stop-color:var(--hz)" stop-opacity=".85"/></linearGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fog)" stop-opacity="0"/><stop offset=".45" style="stop-color:var(--fog)" stop-opacity=".8"/><stop offset="1" style="stop-color:var(--fog)" stop-opacity=".55"/></linearGradient><radialGradient id="fe"><stop offset="0" style="stop-color:var(--fog)" stop-opacity=".9"/><stop offset="1" style="stop-color:var(--fog)" stop-opacity="0"/></radialGradient>
+<radialGradient id="gw"><stop offset="0" style="stop-color:var(--gw)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--gw)" stop-opacity="0"/></radialGradient>
+<pattern id="mu" width="4" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h1v8h-1z" fill="#fff" opacity=".13"/></pattern><pattern id="fl" width="8" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h8v1h-8z" fill="#fff" opacity=".12"/></pattern></defs>`;
+const HB_S=[["Good morning","#C9A9A6","#9A7F8C","#5E5468","#463F52","#FFD9A0","#FFC48A","#FFC46B","#FFB03B",0,0],["Good afternoon","#A9C9E0","#7FA3BF","#4F718C","#2F6B57","#FFFFFF","#E4F2FB","#FFF0A8","#FFD534",0,0],["Good evening","#B0708A","#76496F","#3F2A4D","#2C1D3A","#FFB27A","#FF9A62","#FF7B4A","#FF5A36",0,.55],["Good evening","#34437A","#222E5C","#18244E","#0B1229","#8FA6E8","#33427A","#AFC3FF","",0,1]];
+const HB_Q=[["#8FB6DC","#F3D9C6","#FFB774"],["#5FAEEB","#BFE2FA","#EAF6FD"],["#6B5B95","#D9798A","#FFA45C"],["#0A1230","#1B2A57","#3B4A80"]];
+const HB_W=[["Clear","sun",0,1,1,0,0],["Partly cloudy","cloud",.12,1,1,.85,0],["Cloudy","cloud",.72,.97,.3,0,1],["Rain","cloud-rain",.88,.5,0,0,1],["Thunderstorm","cloud-storm",.9,.36,0,0,1],["Fog","mist",.6,1,.5,0,0]];
+const hbP=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),hbLum=p=>.3*p[0]+.59*p[1]+.11*p[2];
+
+/* ---------- the card: hbHtml = its texts, hbDraw = the scene ---------- */
+const hbHtml = () => '<div class="hb"><div class="hbs" aria-hidden="true"></div><div class="hbt"><div class="hbl"><div class="hba"></div><div class="hbx"><h1 class="hbg"></h1><p class="hbu"></p></div></div><div class="hbr"><div class="hbd"></div><div class="hbn"></div><div class="hbw"></div><div class="hbc"></div></div></div></div>';
+const hbSub = (el, t) => { const p = el && el.querySelector(".hbu"); if(p && p.textContent !== t) p.textContent = t; };
+const hbNeed = n => n ? (n === 1 ? "1 thing needs you today." : n + " things need you today.") : "You are all caught up.";
+function hbDraw(el, T, X, w, W){
+  const A = hbArt(), s = HB_S[T], v = HB_W[X], n = T === 3, big = W >= 700, y = [[210,142],[150,big?58:88],[90,146],[200,big?62:88]][T], wet = X === 3 || X === 4, Cw = Math.max(700, Math.min(W, 760));
+  const f=(c,b=0)=>{const p=hbP(c),m=n?1-(1-v[3])*.4:v[3],L=hbLum(p)*m,t=[L*.93+b,L+b,L*1.09+b],z=n?[70,82,112]:[232,236,240];return p.map((a,i)=>{let q=a+(t[i]-a)*v[2]*(n?.5:1);if(X==5)q+=(z[i]-q)*.3;return Math.round(Math.max(0,Math.min(255,q)))})},g=(c,b)=>`rgb(${f(c,b)})`;
+  const q=HB_Q[T],pc=u=>(u/2.2).toFixed(2)+"%",k=Math.max(s[10],wet?.75:X==5||X==2?.35:0)*(X==5?.6:1),ck=n?v[5]*.12:T==2?v[5]*.45:v[5],rays=T==1&&X<2;
+  const sky = `linear-gradient(${g(q[0])},${g(q[1])} 58%,${g(q[2])} 92%)`;
+  el.style.background = sky; el.querySelector(".hbt").style.color = (hbLum(f(q[0]))+hbLum(f(q[1])))/2>138&&!(T==2&&X<5)?"#16202B":"#fff";
+  if(!W) return;   /* the page is not on the screen yet: only the sky, the city comes when it opens */
+  const key = [T, X, big, W > Cw].join(), dp = devicePixelRatio || 1, cw = (W > Cw ? W - Math.round((W - Cw) * dp) / dp : Cw) + "px";   /* the two halves meet on a whole pixel, so no line shows between them */
+  if(el._key === key){ el.querySelector(".hbs").lastChild.style.setProperty("--cw", cw); return; }
+  const vs={"--k1":g(q[0],n?20:X==2?22:12),"--k2":g(q[0],n?10:X==2?6:-6),"--fog":n?"#5A688C":T==2?"#E3D3D2":"#EEF1F3","--a":pc(y[0]),"--b":pc(y[1]),"--cw":cw,"--fx":-60-Math.max(0,Math.ceil(W-Cw))+"px"};["--c0","--c1","--c2","--c3","--lit","--hz","--gw"].forEach((a,j)=>vs[a]=g(s[j+1]));
+  const V=hbV,L=hbL,far=A.far,near=A.near,fly=t=>`--fd:${Math.round(t*(820+Math.max(0,W-Cw))/820)}s`;
+  const wide = W > Cw, two = h => h + (wide ? `<g transform="scale(-1 1)">${h}</g>` : "");   /* two(): the same sky things once more, mirrored, for the left half of a very wide card */
+  const sky2 = V(HB_DEFS) + `
+${n&&X<2?L("",V(two(A.st),`fill="#fff" opacity="${X?.5:.9}"`))+L("bk",V(two(A.st2),'fill="#fff"')):""}
+${v[4]?L("orb",V('<circle cx="396" r="92" fill="url(#gw)"/>',`opacity="${v[4]}"`)+(rays?L("ry",V(`<g transform="translate(396 0)" fill="#FFF3B8" opacity=".8">${A.ry}</g>`)):"")+V(n?'<path d="M402 -21A21 21 0 1 0 415 9A17.5 17.5 0 0 1 402 -21Z" fill="#FBF4D9"/>':`<circle cx="396" r="25" fill="${v[2]>.5?"#FFF1D6":s[8]}"/>`,`opacity="${v[4]}"`)):""}
+${v[6]?L("cl",V(two(A.bk1),'style="fill:var(--k1)"'),"animation-duration:70s")+L("cl",V(two(A.bk2),'style="fill:var(--k2)"'),"animation-direction:alternate-reverse;animation-duration:54s"):""}
+${X==4?L("ls",V('<path d="M560 34L538 78L552 78L534 122L572 68L557 68L574 34z" fill="#FFF6C8"/>')):""}
+${ck?L("cl",V(two(A.cl(300,112,.8,.75)+A.cl(470,76,.6,.7)+A.cl(110,120,.9,.7)),`fill="#fff" opacity="${ck}"`))+L("cl",V(two(A.cl(210,92,.5,.6)+A.cl(590,128,.7,.6)),`fill="#fff" opacity="${ck}"`),"animation-duration:60s;animation-direction:alternate-reverse"):""}
+${!n&&X<2?L("bd",hbBird(0,96,.8,0)+hbBird(20,88,.6,.2)+hbBird(-18,86,.55,.4)+hbBird(38,99,.5,.1),fly(26)):""}${n&&X<3?L("bd",L("bk",V('<circle cy="84" r="1.6" fill="#FF6B6B"/>'),"animation-duration:1.1s")+V('<circle cx="6" cy="83" r="1.1" fill="#fff"/>'),fly(34)):""}`;
+  /* one city; m = the mirrored left half of a very wide card (without the crane) */
+  const city = m => { const [L1,L2] = m ? A.B : A.A, lt=h=>m?h.replaceAll("url(#gR)","url(#gL)"):h, lit=(l,k)=>k?`<path d="${L1[l]+(l==2?"":L2[l])}" stroke="#FFD98A" stroke-width="2" opacity="${.85*k}"/>`:"";
+    return (m ? '<div class="F">' : "") + `
+${L("up",V(lt(far)+lit(0,k)+(k?`<g fill="#FF5A5A" opacity="${k}">${A.red[0]}</g>`:"")))}${V('<path d="M0 130h700v90H0z" fill="url(#hz)"/>')}
+${m?L("up",V(lt(A.mid+A.fill)+lit(1,k)),"animation-delay:.1s"):L("up",V(A.mid+lit(1,k)+'<path class="l2" d="'+A.fr+'"/><path class="l2" d="M271 220V96h2.400V220zM270 97L272 88L274 97z"/>')+L("jb",V('<path class="l2" d="M250 97h72v2h-72zM250 99h9v6h-9zM272 88L320 97.500L272 90zM304 99h.9v24h-.9zM301 123h7v4h-7z"/>'))+(k?L("bk",V(A.red[1],`fill="#FF5A5A" opacity="${k}"`)):""),"animation-delay:.1s")}${V('<path d="M0 165h700v55H0z" fill="url(#hz)" opacity=".7"/>')}
+${X==5?L("",V('<path d="M0 40h700v180H0z" fill="url(#fg)"/>','opacity=".8"'))+L("cl",V('<ellipse cx="160" cy="150" rx="210" ry="26"/><ellipse cx="560" cy="172" rx="240" ry="28"/>','fill="url(#fe)" opacity=".8"'),"animation-duration:24s")+L("cl",V('<ellipse cx="400" cy="128" rx="230" ry="22"/><ellipse cx="80" cy="192" rx="220" ry="24"/>','fill="url(#fe)" opacity=".8"'),"animation-duration:32s;animation-direction:alternate-reverse"):""}
+${L("up",V(lt(near)+lit(2,k)+`<g class="tr">${A.tr}<path d="M0 217h700v3H0z"/></g>`)+(k?L("bk",V(`<path d="${L2[2]}" stroke="#FFF1C4" stroke-width="2" opacity="${k}"/>`),"animation-duration:5s"):""),"animation-delay:.2s")}` + (m ? "</div>" : "") + `
+${wet?L("r2",V(`<path d="${A.r2}" stroke-width=".8" opacity=".4"/>`,'stroke="#DCE9F7" fill="none" stroke-linecap="round"'))+L("r1",V(`<path d="${A.r1}" stroke-width="1.2" opacity=".55"/>`,'stroke="#DCE9F7" fill="none" stroke-linecap="round"'))+[0,1].map(i=>L("bk",V(A.sp[i],'stroke="#DCE9F7" stroke-width=".8" fill="none"'),`animation-duration:${i?1.1:.8}s`)).join(""):""}`; };
+  const sv = el.querySelector(".hbs"), old = [...sv.children], rise = !old.length || el._hid, box = document.createElement("div");
+  box.className = "hbo" + (old.length && !el._hid ? " nw" : ""); box.style.background = sky; for(const a in vs) box.style.setProperty(a, vs[a]);
+  box.attachShadow({ mode:"open" }).innerHTML = `<style>${HB_CSS}</style><div class="A${rise?" rise":""}"><div class="C">${sky2}</div>${wide ? '<div class="C m cut">' + city(1) + '</div>' : ""}<div class="C${wide ? " cut" : ""}">${city(0)}</div>${X==4?'<div class="L ls" style="background:#DDE6FF"></div>':""}</div>`;
+  if(el._hid) old.splice(0).forEach(e => e.remove());
+  sv.append(box); el._key = key; el._hid = false;
+  if(old.length) setTimeout(() => { old.forEach(e => e.remove()); box.classList.remove("nw"); }, 950);
+}
+function hbPaint(el){
+  if(!me) return;
+  const x = hbTime(), w = hbWx(), X = w ? hbCode(w.c) : 0, set = (c, h) => { const e = el.querySelector(c); if(e._h !== h){ e._h = h; e.innerHTML = h; } };
+  set(".hba", avIn(me)); set(".hbg", esc(hbHello()));
+  set(".hbd", ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"][x.d.getUTCDay()]);
+  set(".hbn", x.d.getUTCDate() + " " + "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(" ")[x.d.getUTCMonth()] + " " + x.d.getUTCFullYear());
+  set(".hbw", w ? ico(X === 0 && x.t === 3 ? "moon" : ["sun","cloud","cloud","rain","storm","fog"][X], 17, 2) + w.t + "\u00B0C" : ""); set(".hbc", w ? (X === 0 && x.t === 1 ? "Sunny" : HB_W[X][0]) + " \u00B7 Dhaka" : "");
+  hbDraw(el, x.t, X, w, el.clientWidth);
+}
+/* cards on the screen: time looked at every minute, weather read when Home opens and every 30 minutes; nothing runs when Home is left */
+const hbSeen = new Set(); let hbTimer = 0;
+const hbAll = () => hbSeen.forEach(hbPaint);
+const hbTick = () => { if(document.hidden) return; hbAll(); hbLoad(18e5); };
+const hbSize = new ResizeObserver(l => l.forEach(({ target:el, contentRect:r }) => {
+  if(!r.width || !el.isConnected){ hbSeen.delete(el); el._hid = true; const b = el.querySelector(".hbs").lastChild; if(b && b.shadowRoot) b.shadowRoot.querySelector(".A").classList.add("rise"); if(!el.isConnected) hbSize.unobserve(el); }
+  else { const open = !hbSeen.has(el); hbSeen.add(el); hbPaint(el); el._hid = false; if(open) hbLoad(6e5); }
+  if(hbSeen.size && !hbTimer) hbTimer = setInterval(hbTick, 6e4); else if(!hbSeen.size && hbTimer){ clearInterval(hbTimer); hbTimer = 0; }
+}));
+const hbView = new IntersectionObserver(l => l.forEach(({ target:el, isIntersecting:on }) => { el.querySelectorAll(".hbo").forEach(b => b.shadowRoot.querySelector(".A").classList.toggle("off", !on)); }));
+function hbWire(root){ const el = root.querySelector(".hb"); if(!el) return; hbPaint(el); if(!el._on){ el._on = true; hbSize.observe(el); hbView.observe(el); } }
+document.addEventListener("visibilitychange", hbTick);
+function homeSetup(){
+  $("uProjects").insertAdjacentHTML("afterbegin", '<div id="conHb" class="hide">' + hbHtml() + '</div>');
+  const lm = loadMyRoles; loadMyRoles = async function(){ const con = me.role === "con"; hbSub($("uRoles"), ""); show($("conHb"), con); show(document.querySelector("#uProjects>.rolebn"), !con); hbWire(con ? $("conHb") : $("uRoles")); await lm(); if(me && !con && !myRoles.length) hbSub($("uRoles"), "No role has been given to you yet."); };
+  const lc = loadCon; loadCon = async function(){ const r = await lc(), n = conBills.filter(conTodo).length; hbSub($("conHb"), n ? (n === 1 ? "1 bill needs your answer." : n + " bills need your answer.") : "You are all caught up."); return r; };
+}
+
 /* ================= the other roles: banners, tool card, search, counters ================= */
 /* the page's own back button, title and buttons move into one banner; every id stays */
 function roleHeads(){
   document.querySelectorAll("#appView .back").forEach(b => { const n = b.firstChild; if(n && n.nodeType === 3){ n.data = n.data.replace(/^\s*\u2190\s*/, ""); b.insertAdjacentHTML("afterbegin", ico("left", 16)); } });
-  const head = (sec, back, title, acts, date) => {
+  const head = (sec, back, title, acts) => {
     const s = $(sec), h = document.createElement("div"); h.className = "xbn rolebn" + (back ? " deep" : "");
     h.innerHTML = '<div class="xbh">' + xSky + '<div class="xbt1">' + (back ? '<div class="xcr"></div>' : '') + '<div class="xnm2"></div></div>' + (acts ? '<div class="xba"></div>' : '') + '</div>';
-    if(back) h.querySelector(".xcr").append($(back)); h.querySelector(".xnm2").append(...title); if(acts) h.querySelector(".xba").append(...acts); if(date) h.querySelector(".xbh").insertAdjacentHTML("beforeend", xDate());
+    if(back) h.querySelector(".xcr").append($(back)); h.querySelector(".xnm2").append(...title); if(acts) h.querySelector(".xba").append(...acts);
     s.prepend(h); return h;
   };
   const nm = s => { const b = document.querySelector("#" + s + " .pheadbar"), n = b.querySelector(".nm"); b.classList.add("hide"); return [n]; };
   const pb = document.querySelector("#uBills .pheadbar"); head("uBills", "ubBack", nm("uBills"), [...pb.children].filter(x => !x.classList.contains("nm")));
   head("uTrades", "uTrBack", nm("uTrades")); head("uInch", "uiBack", nm("uInch"));
   /* project list: banner, then one tool card with search and view */
-  const u = document.querySelector("#uProjects .ubar"); head("uProjects", "uBack", [$("uRoleTitle"), $("uCount")], null, true);
+  const u = document.querySelector("#uProjects .ubar"); head("uProjects", "uBack", [$("uRoleTitle"), $("uCount")]);
   const t = document.createElement("div"); t.className = "xcd xtb"; t.append(u.querySelector(".search"), $("uView")); $("uFeed").before(t); u.remove(); const pt = document.querySelector("#uProjects .ptools"); if(pt) pt.remove();
   /* waiting lists */
-  const g = document.querySelector("#uPend > .gpanel"); head("uPend", null, [$("pdTitle"), $("pdNote")], null, true); g.classList.replace("gpanel", "xpend"); ["pdTitle","pdNote"].forEach(i => $(i).removeAttribute("style"));
+  const g = document.querySelector("#uPend > .gpanel"); head("uPend", null, [$("pdTitle"), $("pdNote")]); g.classList.replace("gpanel", "xpend"); ["pdTitle","pdNote"].forEach(i => $(i).removeAttribute("style"));
   document.querySelector("#uTrades .gpanel h2").removeAttribute("style"); document.querySelector("#icOv h2").innerHTML = "Project Overview"; ["icOv"].forEach(i => { $(i).removeAttribute("style"); $(i).querySelector("h2").removeAttribute("style"); });
 }
 /* trades without anything to show go under one line, so the trades with work come first */
@@ -13839,7 +13975,6 @@ function admSetup(){
   document.querySelectorAll("#toolNav .subbtn").forEach(b => b.onclick = () => openTool(b.dataset.tool));
   const pf = openProjForm; openProjForm = function(mode, p){ if($("popMenu")) closeMenu(); pf(mode, p); show($("pteam"), mode === "new"); ["pinch","pbillp"].forEach(i => { $(i + "N").textContent = ""; }); formBanner(); };
   ["pinch","pbillp"].forEach(i => $(i).addEventListener("input", () => pfCheck(i)));
-  const lm = loadMyRoles; loadMyRoles = async function(){ $("uPhoto").innerHTML = avIn(me); $("uDateW").innerHTML = xDate(); const h = document.querySelector("#uRoles .xbh"); if(!h.querySelector(".xsky")) h.insertAdjacentHTML("afterbegin", xSky); await lm(); };
   const ob = openBox; openBox = function(k, on){ ob(k, on); if(k !== "con" || !on || !curProj) return; const h = tradeRows.filter(t => t.status === "hidden" && (teamWos.some(w => w.trade === t.name) || members.some(m => m.trade === t.name))); h.forEach(t => { if(![...$("conTrade").options].some(o => o.value === t.name)) $("conTrade").add(new Option(t.name)); }); };
   const nt = document.createElement("button"); nt.type = "button"; nt.className = "ditem"; nt.id = "navTrades"; nt.textContent = "Trades"; $("navTools").before(nt); nt.onclick = () => { show($("drawer"), false); goView("home"); openTab("trades"); };
   const np = document.createElement("button"); np.type = "button"; np.className = "ditem hide"; np.id = "navPrjS"; np.textContent = "Projects"; $("navProjects").after(np); np.onclick = () => { show($("drawer"), false); document.querySelector('#roleTabs [data-rt="projects"]').click(); };
@@ -13985,7 +14120,7 @@ async function appStart(){
 addEventListener("pagehide", spotKeep);
 document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") spotKeep(); });
 
-wireProjects(); wireAccounts(); wireNotify(); wireGeneral(); wireShell(); accSetup(); reqSetup(); admSetup(); roleSetup();
+wireProjects(); wireAccounts(); wireNotify(); wireGeneral(); wireShell(); accSetup(); reqSetup(); admSetup(); roleSetup(); homeSetup();
 applyIdType();
 if(sb) loadLists().catch(() => {});
 const resumed = () => document.documentElement.classList.remove("resume");
