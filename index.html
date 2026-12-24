@@ -2322,6 +2322,76 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
   .bpit,.bpit tbody{display:block}.bpit thead{display:none}.bpit tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 14px;padding:10px 0;border-top:1px solid #EDEEF1}.bpit tr:first-child{border-top:0}.bpit td,.bpit td.l{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:2px 0;border:0;white-space:normal;text-align:right}.bpit td.nm{grid-column:1/-1;display:block;text-align:left}.bpit td[data-l]::before{content:attr(data-l);color:#5A5E65;font-size:12px;font-weight:400}.bpit .bpbr{display:none}
 }
 
+/* Sectional In-Charge: Bills to Assign, Assign panel, Program */
+#appView .tab[data-rt=prog]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v14H4zM4 10h16M4 15h16M10 5v14'/%3E%3C/svg%3E")}
+@media (max-width:699px){body.insic #appView #side .rtabs .tab:is([data-rt=projects],[data-rt=team],[data-rt=rep]){display:none!important}}
+#pdList>:is(#sicBar,#sicSelBar,#sicCards){grid-column:1/-1;margin:0;min-width:0}#sicBar select{flex:1 1 110px;min-width:0;height:44px;min-height:44px;padding:0 8px;border:1px solid #C9CDD3;border-radius:11px;background:#fff;color:#25272B;font:600 13px/1.2 var(--font)}
+#sicSelBar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}#sicSelBar.hide{display:none}#sicSelBar b{flex:1 1 110px;font-size:14px}#sicCards .sichd{margin:4px 0 10px;font-size:15px;font-weight:700}
+.asc{padding:12px 8px 12px 16px}.ash{display:flex;align-items:center;gap:10px}.ash h2{margin:0;font-size:16px;font-weight:700;line-height:1.3}.ash .xtx{flex:1;min-width:0}.ash .xtx span{font-size:12px;color:#5A5E65}#appView .ask{width:26px;height:44px;margin:0;display:flex;align-items:center;flex:none;cursor:pointer}.asc .asl{margin-left:36px}
+.asr{display:flex;align-items:center;gap:8px;border-bottom:1px solid #EDEEF1}.asr:last-child{border-bottom:0}.asb{flex:1;min-width:0;min-height:52px;padding:8px 0;border:0;background:none;color:#25272B;font:inherit;text-align:left;cursor:pointer}.asb:hover b{text-decoration:underline}.asb small{display:block;font-size:12px;line-height:1.45;color:#5A5E65}.asb .asn{color:#2F5488;font-weight:600}
+.ast{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px}.ast b{font-weight:600}.asf{font:600 12px/1 var(--font);border:1px solid #3F4246;border-radius:20px;padding:4px 9px;color:#25272B}.xbt.asm{border-color:transparent;background:none}.xbt.asm:hover{background:#F1F2F4}
+#pnBody .asz{margin:0 0 12px;font-size:13px;color:#5A5E65}.asq{display:block;margin:16px 0 4px;font-size:13px;font-weight:700;color:#25272B}#pnBody .asg1{margin:8px 0 0;font-size:13px;color:#5A5E65}
+.asx{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;font-size:14px}.asx b{flex:1;font-weight:600}.asx span{font-size:12px;color:#5A5E65}:is(.asx,.asp) input{width:20px;height:20px;min-height:0;margin:0;flex:none;accent-color:#3F4246}
+.asp{display:flex;flex-wrap:wrap;align-items:center;gap:6px 11px;margin-top:8px;padding:9px 12px;border:1px solid #DDE0E4;border-radius:12px;cursor:pointer}.asp.on{padding:8px 11px;border:2px solid #3F4246;background:#F7F8F9}.asp>span{flex:1 1 180px;min-width:0}.asp b{display:block;font-size:14px;font-weight:700}.asp small{display:block;font-size:12px;line-height:1.45;color:#5A5E65}.asp i{display:flex;flex-wrap:wrap;gap:5px;font-style:normal}.asp:focus-within{box-shadow:0 0 0 3px rgba(63,66,70,.14)}
+.asd{display:flex;gap:7px}.asd button{flex:1;min-width:0;height:54px;padding:0;border:1px solid #DDE0E4;border-radius:12px;background:#fff;color:#25272B;font:inherit;cursor:pointer}.asd span{display:block;font-size:12px}.asd b{display:block;font-size:15px;font-weight:700}.asd [aria-pressed=true]{background:#3F4246;border-color:#3F4246;color:#fff}.asd :disabled{background:#F1F2F4;color:#5A5E65;cursor:default}.asd .cal{flex:0 0 54px;display:grid;place-items:center}
+#pnModal:has(.asa) .mbox.wide{max-width:560px}#pnModal:has(.asz) .pnhead{margin-bottom:0}#asgDw{margin-top:8px}.asi{width:100%;box-sizing:border-box;margin:4px 0 0}.asa{display:flex;gap:9px;position:sticky;bottom:0;margin-top:8px;padding:10px 0 2px;background:#fff}.asa .xbt{flex:1}.asa .xbt.dark{flex:2}
+.pgn{display:flex;gap:4px;margin-right:auto}.pgt .xseg button{min-height:38px;padding:0 14px;white-space:nowrap;overflow-wrap:normal}
+.pgw>div{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.pgw b{margin-right:4px;font-size:14px}.pgw .pge{margin-top:10px;padding-top:10px;border-top:1px solid #EDEEF1}.pgc{min-height:44px;padding:0 14px;border:1px solid #C9CDD3;border-radius:22px;background:#fff;color:#25272B;font:600 13px/1.2 var(--font);cursor:pointer}.pgc:hover{background:#F1F2F4}.pgc.stop{border-color:#C8161D;color:#B3141B}.pgc.red{border-color:#E9B4B7;color:#B3141B}
+.pgs{padding:14px 12px}:is(.pgs,.pgmo) h2{margin:0 0 6px;font-size:16px;font-weight:700}.pgtb{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;color:#25272B}.pgtb th{text-align:left;font-size:12px;font-weight:600;color:#5A5E65}.pgtb thead th{padding:0 3px 8px;vertical-align:bottom}.pgtb thead b{display:block;font-size:14px;font-weight:600}.pgtb :is(th,td):first-child{width:16%;padding-left:0}.pgtb :is(th,td):last-child{width:6%}.pgtb.fri :is(th,td):last-child{width:13%}.pgtb thead :is(.now,.sel),.pgtb thead :is(.now,.sel) b{color:#25272B;font-weight:700}.pgtb thead .sel b{text-decoration:underline;text-underline-offset:4px}
+.pgtb tbody :is(th,td){border-top:1px solid #EDEEF1;padding:6px 3px;vertical-align:top}.pgtb tbody th{padding:10px 4px 6px 0;font-size:13px;font-weight:700;line-height:1.3;color:#25272B;overflow-wrap:anywhere}.pgtb small{display:block;font-size:12px;font-weight:400;color:#5A5E65}
+.pgv{display:block;width:100%;min-height:58px;box-sizing:border-box;padding:6px 7px;border:0;border-radius:10px;background:#E9EBEE;color:#25272B;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}.pgv b{display:block;font-size:12px;font-weight:700;line-height:1.25;hyphens:auto}.pgtb .pgv{padding:6px 4px 6px 5px}.pgtb .pgv b{letter-spacing:-.25px}.pgv span{display:block;font-size:12px;line-height:1.35}.pgv.grn{background:#E4F0EC;color:#1F5F50}.pgv.blu{background:#E5EDF8;color:#2F5488}.pgv.amb{background:#FBF0DC;color:#7A5200}.pgv.red{background:#FDECEC;color:#B3141B}.pgv.stop{background:#C8161D;color:#fff}.pgv:hover{filter:brightness(.96)}:is(.pgv,.pgl)+:is(.pgv,.pgl){margin-top:5px}
+.pgp{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:58px;padding:0;border:1px dashed #C9CDD3;border-radius:10px;background:none;color:#5A5E65;font:600 13px/1.2 var(--font);cursor:pointer}.pgp:hover{background:#F7F8F9;border-color:#3F4246}.pgf{min-height:58px;border-radius:10px;background:#F1F2F4}.pgl{display:flex;align-items:center;justify-content:center;min-height:58px;box-sizing:border-box;border:1px dashed #C9A85A;border-radius:10px;color:#7A5200;font-size:12px;font-weight:600}.pgv+.pgl,.pgl:has(+.pgv){min-height:32px}
+.pgph{display:none}.pgch{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}.pgch::-webkit-scrollbar{display:none}.pgch button{flex:none;width:58px;height:64px;padding:0;border:1px solid #DDE0E4;border-radius:14px;background:#fff;color:#25272B;font:inherit;cursor:pointer}.pgch :is(span,small){display:block;font-size:12px}.pgch b{display:block;font-size:16px;font-weight:700}.pgch .off{background:#F1F2F4;color:#5A5E65}.pgch .on{background:#3F4246;border-color:#3F4246;color:#fff}
+.pgx{padding:11px 0;border-top:1px solid #EDEEF1}.pgx>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px;font-size:14px}.pgx>div:first-child span{font-size:12px;color:#5A5E65;white-space:nowrap}.pgx :is(.pgp,.pgl){min-height:46px}.pgx .pgv{min-height:52px;padding:8px 10px}.pgno{margin:0;font-size:13px;color:#5A5E65}
+.pgm{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.pgm i{font:600 12px/1.6 var(--font);color:#5A5E65}.pgm button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:78px;padding:7px;border:1px solid #E6E8EC;border-radius:11px;background:#fff;color:#25272B;font:inherit;text-align:left;cursor:pointer;min-width:0}.pgm button:hover{border-color:#3F4246}.pgm .off{background:#F1F2F4;color:#5A5E65}.pgm .now{border:2px solid #3F4246;padding:6px}.pgm b{font-size:14px}.pgm small{font-size:12px;font-weight:600}.pgm .bad{color:#B3141B}.pgm .lv{color:#7A5200}.pgm em{font-style:normal}
+#asNc:empty,#asNc:has(>#ncol.hide),#pgNc:empty,#pgNc:has(>#ncol.hide){display:none}#asNc{margin-top:14px}:is(#asNc,#pgNc) #ncol{margin:0}
+@media (max-width:899px){.pgs{padding:12px 8px}.pgtb :is(th,td):last-child{width:4%}}
+@media (max-width:699px){.pgwk{display:none}.pgph{display:block}.asc{padding:12px 14px 14px}.asc .asl{margin-left:0}.ash{display:contents}.ash>.xbt{order:2}.asc>.asl{order:1}
+  .asc{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 10px;align-items:center}.asc>.asl{grid-column:1/-1}.ash>.xbt{grid-column:1/-1;margin-top:8px}#sicBar #sfTy{flex-basis:100%}#sicBar .xsr,.pgt .xsr{flex-basis:100%}.pgt>.xbt{flex:1}.pgw b{width:100%}.pgm{gap:4px}.pgm button{min-height:62px;padding:5px;align-items:center}.pgm .now{padding:4px}.pgm em{display:none}.pgm .xpl{padding:3px 8px}.pgm i{text-align:center}#asNc{margin-top:12px}}
+@page prog{size:A4 landscape;margin:11mm}
+@media print{#printArea.prg{page:prog}#printArea .pgpr{font:11px/1.35 Arial,sans-serif;color:#000}.pgpr header{display:flex;align-items:center;gap:14px;margin-bottom:8px}.pgpr header img{height:38px}.pgpr h1{margin:0;font-size:17px}.pgpr p{margin:2px 0 0}.pgpr section{break-inside:avoid;margin-top:10px}.pgpr h2{margin:0 0 4px;font-size:13px}.pgpr table{width:100%;border-collapse:collapse;table-layout:fixed}.pgpr :is(th,td){border:1px solid #555;padding:4px 5px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.pgpr thead th{background:#EDEEF1;print-color-adjust:exact;-webkit-print-color-adjust:exact}.pgpr td{height:34px}.pgpr td div+div{margin-top:5px}.pgpr em{font-style:italic}}
+
+/* Sectional In-Charge: All Bills */
+.rgtb{display:block!important}.rgtb>div{display:flex;gap:9px}.rgtb .xsr{flex:1;min-width:0}.rgtb>.rgsl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:9px}.rgsl select{width:100%;min-width:0;height:44px;min-height:44px;margin:0;padding:0 8px;border:1px solid #C9CDD3;border-radius:11px;background:#fff;color:#25272B;font:600 13px/1.2 var(--font);text-overflow:ellipsis}
+.rgl .xhd{flex-wrap:wrap}.rgl .xhd .xmu{margin-left:auto}.rgch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.rgch [aria-pressed=true]{background:#3F4246;border-color:#3F4246;color:#fff}.rgm{padding-top:12px;text-align:center}.rgm .xbt{display:inline-flex}
+.rgh,.rgw{display:grid;grid-template-columns:minmax(0,33fr) minmax(0,21fr) minmax(0,28fr) minmax(34px,6fr) minmax(74px,12fr);gap:0 10px}.rgh{padding:2px 0 8px;font-size:12px;font-weight:600;color:#5A5E65}:is(.rgh,.rgw)>:nth-child(n+4){text-align:right}
+.rgr{border-top:1px solid #EDEEF1}.rgb{display:block;width:100%;min-height:56px;padding:9px 0;border:0;background:none;color:#25272B;font:inherit;font-size:14px;line-height:1.4;text-align:left;cursor:pointer;overflow-wrap:anywhere}.rgb:hover .rgn b{text-decoration:underline}.rgw{align-items:center;font-variant-numeric:tabular-nums}.rgw>span:nth-child(2){font-size:13px}.rgb small{display:block;font-size:12px;line-height:1.45;color:#5A5E65}.rgw .xpl+small{margin-top:3px}
+.rgn{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}.rgn b{font-weight:700}.rgb .bad{color:#B3141B;font-weight:700}.rgp{display:none}
+.rgo{margin:0 0 11px;padding:14px;border-radius:12px;background:#F7F8F9}.rgst{display:flex;margin:0 0 12px;padding:0;list-style:none}.rgst li{position:relative;flex:1;min-width:0;padding-right:6px;font-size:13px;line-height:1.35}.rgst li::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:#D5D9DE}.rgst li:last-child::before{display:none}.rgst .done::before{background:#3F4246}.rgst i{position:relative;display:block;width:14px;height:14px;box-sizing:border-box;margin-bottom:6px;border:2px solid #C3C8CF;border-radius:50%;background:#fff}.rgst .done i{border-color:#3F4246;background:#3F4246}.rgst .now i{border:3px solid #2F5488}.rgst b{display:block;font-weight:600}.rgst span{font-size:12px;color:#5A5E65}
+.rga{display:flex;flex-wrap:wrap;gap:8px}#rgNc:empty,#rgNc:has(>#ncol.hide){display:none}#rgNc{margin-top:14px}#rgNc #ncol{margin:0}
+@media (max-width:699px){.rgh,.rgw{display:none}.rgp{display:block}.rgp .rgn:first-child{flex-wrap:nowrap;align-items:flex-start}.rgp .rgn:first-child b{flex:1;min-width:0}.rgp .rgn+.rgn{margin-top:3px;font-size:13px}.rgb .wh{font-weight:600}.rgb .wh:not(.bad){color:#25272B}.rgch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}.rgch::-webkit-scrollbar{display:none}.rgch button{flex:none}.rgsl{grid-template-columns:repeat(2,minmax(0,1fr))!important}#rgEx{width:44px;padding:0;justify-content:center}#rgEx span{display:none}
+  .rgst{display:block}.rgst li{display:flex;align-items:center;gap:9px;min-height:28px;padding:0}.rgst li::before{top:14px;bottom:-14px;left:6px;right:auto;width:2px;height:auto}.rgst i{flex:none;margin:0}.rgst b{flex:1}#rgNc{margin-top:12px}}
+@media print{#printArea .rgpr{padding-right:1px}#printArea .rgpr table{table-layout:auto}.rgpr td{height:auto!important}.rgpr thead{display:table-header-group}.rgpr tr{break-inside:avoid}.rgpr :is(th,td):is(:nth-child(1),:nth-child(8),:nth-child(10)){text-align:right;white-space:nowrap}.rgpr :is(th,td):nth-child(9){white-space:nowrap}}
+
+/* Sectional In-Charge: Team */
+#pdList>#tmBox{grid-column:1/-1;min-width:0}.tmt{width:100%;border-collapse:separate;border-spacing:0;color:#25272B;font-variant-numeric:tabular-nums}.tmt :is(th,td){padding:8px 5px;border-top:1px solid #EDEEF1;font-size:13px;text-align:right;vertical-align:middle}.tmt th:first-child{padding-left:0;text-align:left}.tmt :is(th,td):last-child{padding-right:0}.tmt thead th{padding-top:4px;border-top:0;font-size:12px;font-weight:600;line-height:1.3;color:#5A5E65;vertical-align:bottom}.tmt tfoot :is(th,td){border-top:2px solid #3F4246;font-weight:700}
+.tmr{cursor:pointer}.tmr:hover .tmn b{text-decoration-color:#25272B}.tmr th>div{display:flex;flex-direction:column;align-items:flex-start}.tmr th>div>span{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 3px 23px}.tmn{display:flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:#25272B;font:700 14px/1.3 var(--font);text-align:left;cursor:pointer}.tmn b{font-weight:700;text-decoration:underline;text-decoration-color:#C3C8CF;text-underline-offset:4px}.tmn svg{flex:none}.tmt .tk{white-space:nowrap}
+.tmt .tmx td{padding:0 0 10px;font-variant-numeric:normal;border-top:0;text-align:left}.tmo{padding:12px 14px 14px;border-radius:12px;background:#F7F8F9}.tmo h3{margin:14px 0 4px;font-size:13px;font-weight:700}.tmo h3:first-child{margin-top:0}.tmz{margin:4px 0;font-size:13px;color:#5A5E65}.tmp{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.tmp .pgc{text-align:left}.tmf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin:6px 0 14px}.tmf small{display:block;font-size:12px;color:#5A5E65}.tmf b{font-size:15px}
+.tmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.tmg>*{min-width:0;margin:0!important}.tmg>#tmLv:empty{display:none}.tmg>#tmLv:empty+*{grid-column:1/-1}
+@media (max-width:899px){.tmg{grid-template-columns:minmax(0,1fr);gap:12px}.tmt :is(th,td){padding-left:3px;padding-right:3px}}
+@media (max-width:699px){.tmt,.tmt tbody{display:block}.tmt :is(thead,tfoot){display:none}.tmr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:6px 0 12px;border-top:1px solid #EDEEF1}.tmr:first-child{border-top:0}.tmt .tmr :is(th,td){padding:0;border:0;text-align:left}.tmr th{grid-column:1/-1}.tmt .tmr td{font-size:15px;font-weight:700}.tmr td::before{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:#5A5E65}.tmr .tk{grid-column:span 2}.tmr .ovn{font-size:15px}
+  .tmt .tmr .ovn{position:relative;display:block;min-height:0;padding:0;line-height:1.35;text-align:left}.tmr .ovn::after{content:"";position:absolute;inset:-18px 0 -8px}
+  .tmr th>div{flex-flow:row wrap;align-items:center;justify-content:space-between;gap:0 8px}.tmr th>div>span{margin:0}.tmt .tmx,.tmt .tmx td{display:block}.tmo{padding:12px}.tmf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Sectional In-Charge: Monthly Report */
+#appView .tab[data-rt=rep]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z'/%3E%3C/svg%3E")}
+.rptb .ovmn{margin-right:auto}.rptb .xbt:disabled{opacity:.4;cursor:default}
+.rpa{box-sizing:border-box;max-width:680px;margin:0 auto;padding:36px 44px;border:1px solid #D5D9DE;background:#fff;color:#25272B;font:13px/1.4 var(--font);font-variant-numeric:tabular-nums}
+.rpa header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:2px solid #3F4246}.rpa header img{width:110px;height:auto}.rpa header>div{margin-left:auto;text-align:right}.rpa h2{margin:0;font-size:18px;font-weight:700;line-height:1.3}.rpa p{margin:0;font-size:12px;line-height:1.45;color:#5A5E65}.rpa h3{margin:18px 0 4px;font-size:14px;font-weight:700}.rpa .rpn{padding:8px 0}
+.rpt{width:100%;border-collapse:collapse;table-layout:fixed;color:#25272B}.rpt :is(th,td){padding:5px 4px;border-top:1px solid #EDEEF1;font-size:12px;font-weight:400;line-height:1.35;text-align:right;overflow-wrap:anywhere}.rpt :is(th,td):first-child{padding-left:0;text-align:left;font-weight:600}.rpt :is(th,td):last-child{padding-right:0}.rpt.m :is(th,td){padding-top:6px;padding-bottom:6px;font-size:13px}
+.rpt thead tr th{overflow-wrap:normal;padding:4px 4px 8px;border:0;font-size:12px;font-weight:600;color:#5A5E65;vertical-align:bottom}.rpt thead tr th:first-child{padding-left:0}.rpt thead tr th:last-child{padding-right:0}.rpt tfoot tr :is(th,td){border-top:2px solid #3F4246;font-weight:700}.rpt.p tbody td:last-child{font-weight:700}
+.rpt.m th:first-child{width:43%}.rpt.p th:first-child{width:32%}.rpt.p th:nth-child(5){width:10%}.rpt.p th:nth-child(6){width:11%}.rpt.c th:first-child{width:34%}.rpt.c th:nth-child(3){width:12%}.rpt.c th:nth-child(5){width:24%}.rps{display:none}
+.rpc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;margin-top:8px}.rpc>div{display:flex;flex-direction:column;align-items:center;min-width:0;font-size:12px}.rpc b{font-weight:600;line-height:1.5}.rpc i{width:min(26px,72%);border-radius:4px 4px 0 0;background:#A9B0B9}.rpc .on i{background:#3F4246}.rpc span{width:100%;padding-top:4px;border-top:1px solid #C3C8CF;color:#5A5E65;text-align:center}.rpc .on span{color:#25272B;font-weight:700}.rpc u{text-decoration:none}
+.rpa footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-top:22px;font-size:12px;color:#5A5E65}#rpNc:empty,#rpNc:has(>#ncol.hide){display:none}#rpNc{margin-top:14px}#rpNc #ncol{margin:0}
+@media screen and (max-width:699px){.rptb .ovmn{flex-basis:100%;margin:0}.rptb>.xbt{flex:1;justify-content:center}.rpa{padding:18px 14px;border-radius:0}.rpa header img{width:84px}.rpa h2{font-size:15px}.rpl{display:none}.rps{display:inline}.rpc u{display:none}.rpt.p th:first-child{width:30%}.rpt.p th:nth-child(5){width:13%}.rpt.p th:nth-child(6){width:12%}.rpt.c th:first-child{width:30%}.rpt.c th:nth-child(5){width:27%}#rpNc{margin-top:12px}}
+@page report{size:A4 portrait;margin:13mm 14mm 15mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font:11px Arial,sans-serif;color:#5A5E65}}
+@media print{#printArea .rpa{page:report;max-width:none;padding:0;border:0;color:#000;font-family:Arial,sans-serif}#printArea .rpa .rpt{color:#000}.rpt tfoot{display:table-row-group}.rpt tr,.rpy,.rpa header{break-inside:avoid}.rpa h3{break-after:avoid}.rpc i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+/* Sectional In-Charge: View FR in All Bills, Leave card */
+.xbt.froff{color:#5A5E65;background:#F1F2F4;border-color:#E6E8EC;cursor:help}
+.lvc{margin:0}.lvc .xtl.amb{background:#FBF0DC;color:#7A5200}.lvc .xhd{flex-wrap:wrap;gap:8px}.lvc .xrw .xbt{flex:none}.lvd{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.lvd>div{min-width:0}.lvd label{display:block}#lvW:not(:empty){margin-top:12px}
+@media (max-width:480px){.lvd{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -2505,7 +2575,9 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
         <button class="tab" data-rt="projects" type="button">Projects</button>
         <button class="tab hide" data-rt="notif" id="rtNotif" type="button">Notifications<i class="nbadge hide" id="nBadge">0</i></button>
         <button class="tab hide" data-rt="pending" id="rtPend" type="button">Pending Work Orders<i class="nbadge hide" id="pBadge">0</i></button>
+        <button class="tab hide" data-rt="prog" id="rtProg" type="button" data-s="Program">Program</button>
         <button class="tab hide" data-rt="team" id="rtTeam" type="button">Team</button>
+        <button class="tab hide" data-rt="rep" id="rtRep" type="button" data-s="Report">Monthly Report</button>
       </nav>
       <div class="subnav hide" id="reqNav">
         <button class="subbtn" data-kind="signup" type="button"><span>New Account Requests</span><i class="dot hide" id="dotNew"></i></button>
@@ -2578,11 +2650,14 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
           </section>
           <section id="uOver" class="hide"></section>
           <section id="uPrep" class="hide"></section>
+          <section id="uProg" class="hide"><div id="pgBox"></div><div id="pgNc"></div></section>
+          <section id="uReg" class="hide"><div id="rgBox"></div><div id="rgNc"></div></section>
+          <section id="uRep" class="hide"><div id="rpBox"></div><div id="rpNc"></div></section>
           <section id="uPend" class="hide">
             <div class="gpanel">
               <h2 style="margin:0 0 4px" id="pdTitle">Pending Work Orders</h2>
               <p class="note" style="margin:0 0 14px" id="pdNote"></p><p class="note" id="pdMsg" style="color:#B3141B"></p>
-              <div class="pdgrid" id="pdList"></div>
+              <div class="pdgrid" id="pdList"></div><div id="asNc"></div>
             </div>
           </section>
           <section id="uRate" class="hide">
@@ -4631,10 +4706,10 @@ async function homeDigest(keys){
   if(keys.includes("inch")){ const ok = inPrj("inch"); B.filter(b => ok(b.project_id) && b.status === "inch").forEach(b => add("inch", "amb", "To sign", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), b.sent_at)); }
   if(keys.includes("sic")){ const ok = inPrj("sic"); B.filter(b => ok(b.project_id) && b.status === "submitted" && !retWait(b) && !asgOf(b)).forEach(b => add("sic", "amb", "To assign", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), (b.con_sign || {}).at || b.submitted_at)); }
   if(keys.includes("chk")) B.filter(b => b.status === "submitted" && !retWait(b) && chkMine(b)).forEach(b => add("chk", "amb", "To check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say) + (b.chk && b.chk.visit ? " · site visit " + dmy(b.chk.visit) : ""), (b.con_sign || {}).at || b.submitted_at));
-  if(keys.includes("rate")){ B.filter(b => b.status === "checked").forEach(b => add("rate", "amb", "Bill rate check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), b.checked_at));
+  if(keys.includes("rate")){ B.filter(b => b.status === "checked").forEach(b => add("rate", "amb", "Bill rate check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), chkAt(b)));
     const ok = inPrj("rate"); (rcs || []).filter(r => r.status === "pending" && ok(r.project_id)).forEach(r => add("rate", "blu", "Work Order", pn(r.project_id) + " · " + r.trade, "Waiting for your rate check", r.submitted_at)); }
   if(keys.includes("wo")){ const ok = inPrj("wo"); (rcs || []).filter(r => r.status === "returned" && !r.resolved && ok(r.project_id)).forEach(r => add("wo", "red", "Returned", pn(r.project_id) + " · " + r.trade + " Work Order", "The Rate Checker marked cells to fix", r.returned_at, { pid:r.project_id, trade:r.trade })); }
-  if(keys.includes("apr")) B.filter(b => b.status === "rated").forEach(b => add("apr", "amb", "To approve", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), b.rated_at));
+  if(keys.includes("apr")) B.filter(b => b.status === "rated").forEach(b => add("apr", "amb", "To approve", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), rateAt(b)));
   items.sort((a, b) => String(a.when || "").localeCompare(String(b.when || "")));
   $("uHelloSub").textContent = items.length ? (items.length === 1 ? "1 thing needs you today." : items.length + " things need you today.") : "You are all caught up. Choose a role to start.";
   document.querySelectorAll("#uRoleGrid .rcard").forEach(c => { const n = cnt[c.dataset.role] || 0; let e = c.querySelector(".rcn"); if(!e){ e = document.createElement("i"); e.className = "rcn"; c.querySelector(".ri2").appendChild(e); } e.textContent = n; show(e, n > 0); });
@@ -4649,7 +4724,7 @@ async function homeDigest(keys){
 async function openNeed(n){
   const prj = pid => { const p = myProjects.find(x => String(x.id) === String(pid)); if(p){ curZone = p.zone; curStatus = p.status || "running"; } return p; };
   if(n.role === "wo" && n.trade){ const p = prj(n.pid); if(p) await openWsProject(p.id, n.trade); return !!p; }
-  if(n.role === "sic" && uRole === "sic"){ await showHoPending(); return true; }
+  if(n.role === "sic" && uRole === "sic"){ if(!(n.bill && await sicOpen(n.bill))) await showHoPending(); return true; }
   if(n.role !== "bill" || !n.bill) return false;
   const { data } = await sb.from("bills").select("*").eq("id", n.bill), b = (data || [])[0], p = b && prj(b.project_id);
   if(!p) return false;
@@ -4658,7 +4733,7 @@ async function openNeed(n){
   return true;
 }
 function showUser(step){
-  ["roles","projects","work","hint","trades","est","pend","over","prep","rate","inchp","bills","billwo","billsum","labour"].forEach(s => show($({roles:"uRoles",projects:"uProjects",work:"uWork",hint:"uHint",trades:"uTrades",est:"uEst",pend:"uPend",over:"uOver",prep:"uPrep",rate:"uRate",inchp:"uInch",bills:"uBills",billwo:"uBillWO",billsum:"uBillSum",labour:"uBillLB"}[s]), step === s));
+  ["roles","projects","work","hint","trades","est","pend","over","prep","prog","reg","rep","rate","inchp","bills","billwo","billsum","labour"].forEach(s => show($({roles:"uRoles",projects:"uProjects",work:"uWork",hint:"uHint",trades:"uTrades",est:"uEst",pend:"uPend",over:"uOver",prep:"uPrep",prog:"uProg",reg:"uReg",rep:"uRep",rate:"uRate",inchp:"uInch",bills:"uBills",billwo:"uBillWO",billsum:"uBillSum",labour:"uBillLB"}[s]), step === s));
   if(step === "roles") show($("roleTabs"), false);
   $("pageTitle").textContent = step === "roles" ? "Home" : (PROJ_ROLE[uRole] || "Home");
   document.querySelector(".body").scrollTop = 0;
@@ -4749,7 +4824,7 @@ async function renderBillTrades(){
   $("uTrGrid").innerHTML = trList([...(data || []), ...(wos || [])]).map(tr => {
     const list = all.filter(b => b.trade === tr).sort((a, b) => (b.ra_no || 0) - (a.ra_no || 0));
     const last = list[0];
-    const info = last ? '<span class="bl1">Last: ' + esc(billName(last)) + '</span><span>Submitted ' + esc(dshort(last.submitted_at)) + '</span>' + (last.checked_at ? '<span>Checked ' + esc(dshort(last.checked_at)) + '</span>' : '<span>Not checked yet</span>') : '<span>No bills yet</span>';
+    const info = last ? '<span class="bl1">Last: ' + esc(billName(last)) + '</span><span>Submitted ' + esc(dshort(last.submitted_at)) + '</span>' + (chkOn(last) ? '<span>Checked ' + esc(dshort(chkAt(last))) + '</span>' : '<span>Not checked yet</span>') : '<span>No bills yet</span>';
     return '<button class="trbtn' + (last ? ' has' : '') + '" type="button" data-trade="' + esc(tr) + '"><b>' + esc(tr) + '</b>' + woL(tr) + info + (uRole === "bill" ? bpCard(p, tr, data, wos) : "") + '</button>';
   }).join("");
   $("uTrGrid").querySelectorAll(".trbtn").forEach(b => b.onclick = () => openTradeBills(b.dataset.trade));
@@ -4782,7 +4857,7 @@ async function openTradeBills(tr){
 }
 function previewBill(b){
   openPanel(billName(b) + " · " + wsProject.name + " · " + b.trade, '<p class="muted">The full bill preview will appear here once the bill format is built.</p>' +
-    '<div class="pnsec">Bill details</div><div class="lbrow"><div class="lbt">Status: <b>' + esc((BILL_ST[b.status] || [b.status])[0]) + '</b><br>Submitted: ' + esc(dts(b.submitted_at)) + (b.submitted_by_name ? ' by ' + esc(b.submitted_by_name) : '') + (b.checked_at ? '<br>Checked: ' + esc(dts(b.checked_at)) : '') + '</div></div>');
+    '<div class="pnsec">Bill details</div><div class="lbrow"><div class="lbt">Status: <b>' + esc((BILL_ST[b.status] || [b.status])[0]) + '</b><br>Submitted: ' + esc(dts(b.submitted_at)) + (b.submitted_by_name ? ' by ' + esc(b.submitted_by_name) : '') + (chkOn(b) ? '<br>Checked: ' + esc(dts(chkAt(b))) : '') + '</div></div>');
 }
 $("ubBack").onclick = () => uRole === "con" ? openInchProject(wsProject.id) : openBpTrades("bill");
 /* Create a New Bill: three kinds slide down (running / R/A & Final). N = bills sent + 1, or the open draft's number */
@@ -8362,8 +8437,8 @@ $("uiBack").onclick = () => showUser("projects");
 /* ---------- Head Office: Bill Checking Officer → Rate Checker → Approver ---------- */
 let sumChk = false, sumHist = {}, rateCmp = null, hoBills = [], hoWait = 0;
 const HO_ST = { chk:"submitted", sic:"submitted", rate:"checked", apr:"rated" };
-async function loadHo(){
-  const { data } = await sb.from("bills").select("*"); hoBills = data || [];
+async function loadHo(cols){
+  const { data } = await sb.from("bills").select(cols || "*"); hoBills = data || [];
   const st = HO_ST[uRole]; let n = uRole === "sic" ? sicBills().filter(toAssign).length : hoBills.filter(b => hoMine(b, st)).length;
   if(uRole === "chk") n += hoBills.filter(b => (b.edit_reqs || []).some(r => r.status === "pending")).length;
   hoWait = n;
@@ -8534,8 +8609,9 @@ function frPrint(fr, sg){
   const pg = document.createElement("style"); pg.textContent = "@page{size:8.5in 14in;margin:0}"; document.head.appendChild(pg);   // the paper FR is Legal size
   pa.innerHTML = frSheet(fr, sg); pa.classList.add("frprint"); try{ window.print(); }catch(_){} setTimeout(() => { pa.classList.remove("frprint"); pa.innerHTML = ""; pg.remove(); }, 500);
 }
-/* View FR button: hidden for Bill Preparer, In-Charge, Contractor, Sectional In-Charge; grey until the check is complete */
+/* View FR button: hidden for Bill Preparer, In-Charge, Contractor; Sectional In-Charge view only (ui/leave.js); grey until the check is complete */
 function frBtnState(b){
+  if(uRole === "sic") return sicFr(b);
   if(!["chk", "rate", "apr"].includes(uRole)) return null;
   if(uRole === "chk" && b.status === "submitted") return chkMine(b) && chkReady(b) && !retWait(b) ? "edit" : chkMine(b) ? "Complete check first" : null;
   if(!["checked", "rated", "approved"].includes(b.status)) return uRole === "chk" ? null : "Complete check first";
@@ -8546,10 +8622,10 @@ function frBtnUI(){
   show(el, !!s); if(!s) return;
   const on = s === "edit" || s === "view", tip = on ? "View FR" : s;
   el.classList.toggle("froff", !on); el.title = tip; el.dataset.tip = tip; el.setAttribute("aria-disabled", on ? "false" : "true");
-  el.onclick = () => on ? openFR(s === "edit") : uiAlert(s === "No FR" ? "This bill has no FR form (it was sent before the FR form started)." : "Complete the check first. The FR opens after Check complete.");
+  el.onclick = () => on ? openFR(s === "edit") : uiAlert(uRole === "sic" ? FR_WHY[s] : s === "No FR" ? "This bill has no FR form (it was sent before the FR form started)." : "Complete the check first. The FR opens after Check complete.");
 }
-function openFR(edit){
-  const b = bwBill, d = lbData; if(!b) return;
+function openFR(edit, seen){
+  const b = seen || bwBill, d = lbData; if(!b) return;
   if(!edit){ const fr = (b.chk || {}).fr; if(!fr) return;
     openPanel("FR form · " + billName(b), '<div class="dgf frp"><div class="frwrap">' + frSheet(fr, (b.chk_sign || {}).img) + '</div><div class="dgrow" style="margin-top:10px"><button type="button" class="pnbtn" id="frClose">Close</button><button type="button" class="pnbtn pri" id="frPrintB">&#128424; Print (Legal)</button></div></div>');
     $("frClose").onclick = closePanel; $("frPrintB").onclick = () => frPrint(fr, (b.chk_sign || {}).img); frFit(); return; }
@@ -8683,6 +8759,10 @@ async function decideReq(id, yes){
 /* ---------- 3C: Sectional In-Charge, Start checking, Return to Project, Hold ---------- */
 const asgOf = b => ((b && b.chk) || {}).asg || null;
 const retWait = b => !!(b && b.ret && b.ret.state === "wait");
+/* since when a bill is with the Rate Checker / the Approver: the time of the signature before it (there is no column checked_at or rated_at) */
+const chkAt = b => (b.chk_sign || {}).at, rateAt = b => (b.rate_sign || {}).at;
+/* checked now: a bill that was reopened or returned keeps the old signature, but is not checked */
+const chkOn = b => ["checked","rated","approved"].includes(b.status);
 /* who checked the bill: the signature holds the checker's login ID */
 const chkBy = (b, p) => { const id = (b.chk_sign || {}).id; return !!id && !!p && upId(id) === upId(p.login_id); };
 async function chkUid(b){ const { data } = await sb.from("profiles").select("*"); return ((data || []).find(p => chkBy(b, p)) || {}).id; }
@@ -8690,8 +8770,8 @@ const onHold = b => !!(b && b.hold && !b.hold.off_at);
 const chkStarted = b => !!(((b && b.chk) || {}).started_at);
 const isPaused = b => chkStarted(b) && !!b.chk.pause;
 const chkMine = b => { const a = asgOf(b); return !!a && !!me && a.to === me.id; };
-/* which Head Office bills are this role's work: the checker only his assigned ones; the Sectional In-Charge every submitted bill */
-const hoMine = (b, st) => b.status === st && (uRole !== "chk" || chkMine(b));
+/* which Head Office bills are this role's work: the checker only his assigned ones; the Sectional In-Charge those without a checker */
+const hoMine = (b, st) => b.status === st && (uRole === "sic" ? toAssign(b) : uRole !== "chk" || chkMine(b));
 /* §16d: bills of one Work Order are checked oldest first */
 const olderOpen = (b, all) => (all || []).filter(x => x.id !== b.id && String(x.project_id) === String(b.project_id) && x.trade === b.trade && (x.ra_no || 0) < (b.ra_no || 0) && !["checked","rated","approved"].includes(x.status));
 const billTag = b => prjName(b.project_id) + " · " + b.trade + " · " + ordinal(b.ra_no) + " R/A";
@@ -8707,37 +8787,6 @@ async function saveBillPatch(b, patch, ev, note){
   Object.assign(b, patch); if(ev) await logBillEv(b, ev, note || ""); return true;
 }
 async function reloadBillView(b){ const { data } = await sb.from("bills").select("*").eq("id", b.id); const nb = (data || [])[0] || b; await openBillView(nb, viewFrom); }
-/* §4 Sectional In-Charge: assign a checker and the check date (the "program") */
-async function assignPop(b, after){
-  await Promise.all([loadSettings(), loadDlgs()]);
-  const [{ data: mem }, { data: pr }, { data: all }] = await Promise.all([sb.from("project_members").select("*"), sb.from("profiles").select("*"), sb.from("bills").select("*")]);
-  const ids = [...new Set((mem || []).filter(m => !m.removed_at && m.role === "chk" && (m.project_id === ALL_PRJ || String(m.project_id) === String(b.project_id))).map(m => m.user_id))];
-  const ppl = ids.map(id => (pr || []).find(p => p.id === id)).filter(Boolean);
-  if(!ppl.length){ await uiAlert("No Bill Checking Officer is given for this project yet. Ask the Administrator to give the role."); return; }
-  const load = id => (all || []).filter(x => x.status === "submitted" && (asgOf(x) || {}).to === id).length;
-  const hist = ((b.chk || {}).asg_hist || []), cur = asgOf(b), prev = cur || hist[hist.length - 1];
-  const checkedHere = id => { const p = ppl.find(y => y.id === id); return (all || []).some(x => String(x.project_id) === String(b.project_id) && chkBy(x, p)); };
-  const pick = prev ? prev.to : ppl.slice().sort((x, y) => load(x.id) - load(y.id) || (checkedHere(y.id) ? 1 : 0) - (checkedHere(x.id) ? 1 : 0))[0].id;
-  const old = olderOpen(b, all || []), dflt = (cur && cur.date) || frFundDate(new Date());   /* the next working day */
-  openPanel((cur ? "Reassign · " : "Assign · ") + billTag(b),
-    (old.length ? '<div class="warnbox">&#9888; The ' + esc(ordinal(old[0].ra_no)) + ' R/A of this Work Order is not checked yet. Bills of one Work Order are checked oldest first, so this bill can be started only after it.</div>' : '') +
-    (cur && chkStarted(b) ? '<div class="warnbox">' + esc(cur.to_name) + ' has already started checking. Reassign only if the check is paused or the checker is on leave; the ticks are kept.</div>' : '') +
-    '<div class="asgf"><label>Bill Checking Officer<select id="asgTo">' + ppl.map(p => '<option value="' + esc(p.id) + '"' + (p.id === pick ? ' selected' : '') + '>' + esc(p.full_name + " (" + String(p.login_id || "").toUpperCase() + ") · " + load(p.id) + " assigned" + (checkedHere(p.id) ? " · checked this project before" : "")) + '</option>').join("") + '</select></label>' +
-    '<label>Check date<input type="date" id="asgDate" value="' + esc(dflt) + '"></label><label>Note to the checker (optional)<input id="asgNote" maxlength="200" value=""></label></div>' +
-    '<div class="pnbar"><button type="button" class="pri" id="asgOk">' + (cur ? 'Reassign' : prev ? 'Assign again' : 'Assign') + '</button></div>');
-  $("asgOk").onclick = async () => {
-    const to = $("asgTo").value, date = $("asgDate").value, p = ppl.find(x => x.id === to); if(!p || !date){ toast("Choose the checker and the date"); return; }
-    if(!(await asgWarn([p], date, 1, (all || []).filter(x => x.id !== b.id)))) return;
-    const a = { to, to_name: p.full_name, to_login: p.login_id || "", date, note: $("asgNote").value.trim(), by: me.id, by_name: me.full_name, at: new Date().toISOString() };
-    const ck = Object.assign({}, b.chk || {}, { asg: a, asg_hist: hist.concat([a]) });
-    if(cur && cur.to !== to) ck.reassigned = (ck.reassigned || 0) + 1;
-    if(!(await saveBillPatch(b, { chk: ck }, "assigned", p.full_name + " · " + dmy(date)))) return;
-    await notifyUser(to, "Bill assigned to you: " + billTag(b) + " · check date " + dmy(date) + (a.note ? " · “" + a.note + "”" : ""));
-    if(cur && cur.to !== to) await notifyUser(cur.to, "Bill reassigned to " + p.full_name + ": " + billTag(b));
-    await tellBill(b, ["bill","inch","con"], "Check date fixed: " + billTag(b) + " will be checked on " + dmy(date) + " by " + p.full_name + ".");
-    closePanel(); toast("✓ Assigned to " + p.full_name + " for " + dmy(date)); if(after) after();
-  };
-}
 /* §5 Start checking: before it the bill is view-only; an early start asks first; oldest R/A first */
 async function startChecking(){
   const b = bwBill, a = asgOf(b) || {};
@@ -8924,9 +8973,8 @@ async function answerProp(b, kind, after){
 }
 function hoCard(b){
   const c = b.calc || {}, ck = b.chk || {}, n = Object.keys(ck.orig || {}).length, eng = (ck.eng_calc || {}).say;
-  const a = asgOf(b), days = ageDays((b.con_sign || {}).at || b.submitted_at);
-  const tag = retWait(b) ? "Returned · waiting for the project" : uRole === "sic" ? (a ? (isPaused(b) ? "Paused · " : chkStarted(b) ? "Checking · " : "Assigned · ") + a.to_name + " · " + dmy(a.date) : "Not assigned · " + days + (days === 1 ? " day" : " days")) + ((b.rets || []).length ? " · Returned" : "")
-    : uRole === "chk" ? (chkReady(b) ? "Checked \u2013 FR pending" : isPaused(b) ? "Paused" : chkStarted(b) ? (n ? "Checking · " + n + " corrected" : "Checking") : a ? "Programmed " + dmy(a.date) : "Not visited") + (onHold(b) ? " · On hold" : "") : (onHold(b) ? "On hold · " : "") + waitTxt(uRole === "rate" ? (b.chk_sign || {}).at : (b.rate_sign || {}).at);
+  const a = asgOf(b);
+  const tag = retWait(b) ? "Returned · waiting for the project" : uRole === "chk" ? (chkReady(b) ? "Checked \u2013 FR pending" : isPaused(b) ? "Paused" : chkStarted(b) ? (n ? "Checking · " + n + " corrected" : "Checking") : a ? "Programmed " + dmy(a.date) : "Not visited") + (onHold(b) ? " · On hold" : "") : (onHold(b) ? "On hold · " : "") + waitTxt(uRole === "rate" ? (b.chk_sign || {}).at : (b.rate_sign || {}).at);
   const req = (b.edit_reqs || []).filter(r => r.status === "pending").length;
   return '<div class="pdcard"><div class="pdh"><b>' + esc(prjName(b.project_id)) + '</b><span class="rqchip">' + esc(req && uRole === "chk" && b.status !== "submitted" ? req + " edit request" + (req > 1 ? "s" : "") : tag) + '</span>' + flagChips(b) + '</div>' +
     '<div class="pdt">' + esc(b.trade) + ' · ' + esc(billName(b)) + '</div>' +
@@ -8937,8 +8985,6 @@ function hoCard(b){
     (uRole === "chk" && b.status === "submitted" ? '<button type="button" class="pbtn gry pdvis" data-visit="' + esc(b.id) + '">&#128197; ' + (ck.visit ? 'Check visit: ' + esc(dmy(ck.visit)) : 'Set check visit date') + '</button>' : '') +
     propBtns(b) +
     (uRole === "chk" && b.status === "submitted" && !retWait(b) ? (chkStarted(b) ? '<div class="pdm"><span>Checked so far</span><b>&#10003; ' + chkProg(b) + '</b></div>' : '') + '<button type="button" class="pbtn gry" data-bv="' + esc(b.id) + '">&#128221; Before visit</button>' : '') +
-    (uRole === "sic" && b.status === "submitted" && !retWait(b) ? '<label class="pdsel"><input type="checkbox" data-sel="' + esc(b.id) + '"' + (sicSel.has(String(b.id)) ? ' checked' : '') + '> Select</label><button type="button" class="pbtn gry" data-urg="' + esc(b.id) + '">&#9873; ' + (isUrgent(b) ? 'Remove urgent' : 'Mark urgent') + '</button>' : '') +
-    (uRole === "sic" && b.status === "submitted" && !retWait(b) ? '<button type="button" class="pbtn gry" data-asg="' + esc(b.id) + '">&#128100; ' + (a ? 'Reassign' : (b.chk && (b.chk.asg_hist || []).length ? 'Assign again' : 'Assign a checker')) + '</button>' : '') +
     '<button type="button" class="pbtn pdgo" data-hob="' + esc(b.id) + '">Open Bill &rarr;</button></div>';
 }
 /* Bill Checking Officer: plan the site visit from the list; the Bill Preparer sees it in the bill's status */
@@ -8964,12 +9010,12 @@ async function showHoPending(pid){
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === "pending"));
   $("pdTitle").textContent = ({ chk:"Bills to Check", sic:"Bills to Assign", apr:"Bills to Approve" }[uRole]) + (pid ? " · " + prjName(pid) : "");
   showUser("pend"); $("pdMsg").textContent = ""; $("pdList").innerHTML = '<p class="muted">Loading...</p>';
-  await loadHo();
+  await Promise.all([loadHo(), uRole === "sic" && loadSettings()]);
+  if(uRole === "sic") refreshNc().then(() => { if(uStep === "pend") paintCol(); });   /* the notices beside / under the list, also after a refresh or an assign */
   const st = HO_ST[uRole], list = hoBills.filter(b => (hoMine(b, st) || (uRole === "chk" && (b.edit_reqs || []).some(r => r.status === "pending"))) && (!pid || String(b.project_id) === String(pid)) && roleProjectsFor(uRole).some(p => String(p.id) === String(b.project_id))).sort((a, b) => String(a.submitted_at).localeCompare(String(b.submitted_at)));
   $("pdNote").textContent = list.length ? list.length + (list.length === 1 ? " bill is" : " bills are") + " waiting for you. The oldest is first." : "";
   if(!list.length){ $("pdList").innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="ico">&#10003;</div><h3>Nothing waiting</h3><p class="muted">' + (uRole === "chk" ? "When the Sectional In-Charge assigns a bill to you, it comes here for your check." : uRole === "sic" ? "When a contractor accepts a bill, it comes here to be assigned." : "When a bill is rate-checked, it comes here for your approval.") + '</p></div>'; return; }
   const held = uRole === "apr" ? list.filter(onHold) : [], act = list.filter(b => !held.includes(b));
-  if(uRole === "sic") act.sort((a, b) => (isUrgent(b) ? 1 : 0) - (isUrgent(a) ? 1 : 0) || (b.is_final ? 1 : 0) - (a.is_final ? 1 : 0));   /* Urgent first, then Final Bills */
   if(uRole === "sic") return sicPaint(act, pid);
   if(uRole === "chk") return chkHomePaint(act, pid);
   $("pdList").innerHTML = act.map(hoCard).join("") + (held.length ? '<h3 style="grid-column:1/-1;margin:10px 0 0;font-size:15px">On hold (' + held.length + ')</h3>' + held.map(hoCard).join("") : '');
@@ -9055,7 +9101,6 @@ async function openBeforeVisit(b){
 }
 /* §4 extras: Urgent flag, stuck-check alert, load/leave warning, bulk assign, search and filter */
 const STUCK_DAYS = 3;
-let sicSel = new Set(), sicF = { q:"", prj:"", trade:"", zone:"", type:"", state:"" };
 const isUrgent = b => !!((b && b.chk) || {}).urgent;
 const stuckDays = b => (b && b.status === "submitted" && !retWait(b) && chkStarted(b) && !isPaused(b) && !(b.chk || {}).reopened) ? ageDays(new Date(b.chk.started_at).getTime() + (b.chk.paused_ms || 0)) : 0;
 const flagChips = b => (isUrgent(b) && b.status === "submitted" ? '<span class="rqchip" style="background:#C8161D;color:#fff">Urgent</span>' : '') + (uRole === "sic" && stuckDays(b) >= STUCK_DAYS ? '<span class="rqchip" style="background:#C8161D;color:#fff">Stuck · ' + stuckDays(b) + ' days</span>' : '');
@@ -9076,69 +9121,7 @@ async function toggleUrgent(b, after){
   const a = asgOf(b); if(on && a) await notifyUser(a.to, "Urgent: " + billTag(b) + " · check date " + dmy(a.date) + ".");
   toast(on ? "Marked urgent" : "Urgent removed"); if(after) after();
 }
-function sicMatch(b){
-  const f = sicF, a = asgOf(b), pi = prjInfo(b.project_id), st = f.state;
-  if(f.q){ const hay = [prjName(b.project_id), b.trade, billName(b), (b.con_sign || {}).name, (b.prep_sign || {}).name, a && a.to_name].join(" ").toLowerCase(); if(!f.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w))) return false; }
-  if(f.prj && String(b.project_id) !== f.prj) return false;
-  if(f.trade && b.trade !== f.trade) return false;
-  if(f.zone && (pi.zone || "") !== f.zone) return false;
-  if(f.type === "final" && !b.is_final) return false; if(f.type === "run" && b.is_final) return false;
-  if(st === "ret" && !(b.rets || []).length) return false; if(st === "none" && a) return false;
-  if(st === "asg" && !(a && !chkStarted(b))) return false; if(st === "chk" && !chkStarted(b)) return false;
-  if(st === "urg" && !isUrgent(b)) return false; if(st === "stuck" && stuckDays(b) < STUCK_DAYS) return false;
-  return true;
-}
-const sicCount = act => { const n = act.filter(toAssign).length, r = act.length - n; return (n ? n + (n === 1 ? " bill needs" : " bills need") + " a checker" : "Every bill has a checker") + (r ? " \u00b7 " + r + " assigned or returned" : "") + "."; };
-function sicPaint(act, pid){
-  const uniq = a => [...new Set(a)].filter(Boolean).sort(), sel = (id, label, opts, v) => '<select id="' + id + '" aria-label="' + label + '"><option value="">' + label + '</option>' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join("") + '</select>';
-  const prjs = [...new Map(act.map(b => [String(b.project_id), prjName(b.project_id)])).entries()].sort((x, y) => x[1].localeCompare(y[1]));
-  $("pdList").innerHTML = '<div id="sicBar" class="sicbar" style="grid-column:1/-1"><input id="sfQ" type="search" placeholder="Search project, trade, contractor, checker" value="' + esc(sicF.q) + '">' +
-    sel("sfPrj", "All projects", prjs, sicF.prj) + sel("sfTr", "All trades", uniq(act.map(b => b.trade)).map(x => [x, x]), sicF.trade) + sel("sfZn", "All zones", uniq(act.map(b => prjInfo(b.project_id).zone)).map(x => [x, x]), sicF.zone) +
-    sel("sfTy", "Running and Final", [["run", "Running"], ["final", "Final"]], sicF.type) + sel("sfSt", "Any state", [["ret", "Returned"], ["none", "Not assigned"], ["asg", "Assigned"], ["chk", "Checking"], ["urg", "Urgent"], ["stuck", "Stuck"]], sicF.state) +
-    '<button type="button" class="pbtn gry" id="sfClr">Clear</button></div>' +
-    '<div id="sicSelBar" class="sicbar" style="grid-column:1/-1"><span id="sicSelN"></span><button type="button" class="pbtn gry" id="sicAll">Select shown</button><button type="button" class="pbtn gry" id="sicNone">Clear selection</button><button type="button" class="pbtn" id="sicBulk">Assign selected</button><label class="pdsel"><input type="checkbox" id="sicZg"' + (sicByZone() ? ' checked' : '') + '> Group by zone</label></div>' +
-    '<div id="sicCards" style="display:contents"></div>';
-  const ids = new Set(act.map(b => String(b.id))); sicSel.forEach(x => { if(!ids.has(x)) sicSel.delete(x); });
-  const cards = () => {
-    const shown = act.filter(sicMatch);
-    $("sicCards").innerHTML = shown.length ? (sicByZone() ? sicZoneHtml(shown) : shown.map(hoCard).join("")) : '<p class="muted" style="grid-column:1/-1">No bill matches the search.</p>';
-    $("pdNote").textContent = (shown.length === act.length ? sicCount(act) + " Urgent first, then Final Bills, then the oldest." : "Showing " + shown.length + " of " + act.length + " bills.");
-    $("sicSelN").textContent = sicSel.size ? sicSel.size + " selected" : "Select bills to assign them together"; show($("sicBulk"), sicSel.size > 0); show($("sicNone"), sicSel.size > 0);
-    const C = $("sicCards");
-    sicCardExtras(C, act, () => showHoPending(pid));
-    C.querySelectorAll("[data-hob]").forEach(x => x.onclick = () => openHoBill(x.dataset.hob, pid));
-    C.querySelectorAll("[data-asg]").forEach(x => x.onclick = () => { const b = hoBills.find(y => String(y.id) === x.dataset.asg); if(b) assignPop(b, () => showHoPending(pid)); });
-    C.querySelectorAll("[data-urg]").forEach(x => x.onclick = () => { const b = hoBills.find(y => String(y.id) === x.dataset.urg); if(b) toggleUrgent(b, () => showHoPending(pid)); });
-    C.querySelectorAll("[data-sel]").forEach(x => x.onchange = () => { x.checked ? sicSel.add(x.dataset.sel) : sicSel.delete(x.dataset.sel); $("sicSelN").textContent = sicSel.size ? sicSel.size + " selected" : "Select bills to assign them together"; show($("sicBulk"), sicSel.size > 0); show($("sicNone"), sicSel.size > 0); });
-    C.querySelectorAll("[data-prop]").forEach(x => x.onclick = e => { e.stopPropagation(); const b = hoBills.find(y => String(y.id) === x.dataset.prop); if(b) proposeDate(b, () => showHoPending(pid)); });
-    C.querySelectorAll("[data-propa]").forEach(x => x.onclick = e => { e.stopPropagation(); const [k, id] = x.dataset.propa.split(":"), b = hoBills.find(y => String(y.id) === id); if(b) answerProp(b, k, () => showHoPending(pid)); });
-  };
-  const flt = (id, k) => { $(id).onchange = () => { sicF[k] = $(id).value; cards(); }; };
-  flt("sfPrj", "prj"); flt("sfTr", "trade"); flt("sfZn", "zone"); flt("sfTy", "type"); flt("sfSt", "state");
-  $("sfQ").oninput = () => { sicF.q = $("sfQ").value; cards(); };
-  $("sfClr").onclick = () => { sicF = { q:"", prj:"", trade:"", zone:"", type:"", state:"" }; sicPaint(act, pid); };
-  $("sicAll").onclick = () => { act.filter(sicMatch).filter(b => !retWait(b)).forEach(b => sicSel.add(String(b.id))); cards(); };
-  $("sicNone").onclick = () => { sicSel.clear(); cards(); };
-  $("sicZg").onchange = () => { try{ localStorage.setItem("sicZone", $("sicZg").checked ? "1" : ""); }catch(_){} sicZg = $("sicZg").checked; cards(); };
-  $("sicBulk").onclick = () => { const list = act.filter(b => sicSel.has(String(b.id))); if(list.length) assignMany(list, () => { sicSel.clear(); showHoPending(pid); }); };
-  cards();
-}
-/* §4 extras: zone groups, one visit per project, note to the checker, bill timeline */
-let sicZg = null;
-const sicByZone = () => { if(sicZg === null){ try{ sicZg = !!localStorage.getItem("sicZone"); }catch(_){ sicZg = false; } } return sicZg; };
-function sicZoneHtml(list){
-  const g = new Map(); list.forEach(b => { const z = prjInfo(b.project_id).zone || ""; if(!g.has(z)) g.set(z, []); g.get(z).push(b); });
-  return [...g.entries()].sort((x, y) => String(x[0] ? zoneName(x[0]) : "~").localeCompare(String(y[0] ? zoneName(y[0]) : "~"))).map(([z, l]) => '<h3 class="sichd">' + esc(z ? zoneName(z) : "No zone") + ' (' + l.length + ')</h3>' + l.map(hoCard).join("")).join("");
-}
-function sicCardExtras(C, act, after){
-  C.querySelectorAll("[data-urg]").forEach(x => {
-    const b = act.find(y => String(y.id) === x.dataset.urg); if(!b) return;
-    const same = asgOf(b) ? [] : act.filter(y => String(y.project_id) === String(b.project_id) && !asgOf(y) && !chkStarted(y) && !retWait(y));
-    const add = (label, fn) => { const n = document.createElement("button"); n.type = "button"; n.className = "pbtn gry"; n.innerHTML = label; n.onclick = e => { e.stopPropagation(); fn(); }; x.parentNode.appendChild(n); };
-    if(same.length > 1) add("&#128205; " + same.length + " bills here: one visit", () => assignMany(same, after));
-    add("&#128340; Timeline", () => sicTimeline(b));
-  });
-}
+/* §4 extras: note to the checker, bill timeline */
 async function sicTimeline(b){
   openPanel("Timeline · " + billTag(b), '<p class="muted">Loading...</p>');
   const { data } = await sb.from("bill_events").select("*").eq("bill_id", b.id);
@@ -9159,39 +9142,12 @@ async function assignSave(b, p, date, note, notifyChecker){
   const a = { to: p.id, to_name: p.full_name, to_login: p.login_id || "", date, note, by: me.id, by_name: me.full_name, at: new Date().toISOString() };
   const ck = Object.assign({}, b.chk || {}, { asg: a, asg_hist: hist.concat([a]) });
   if(cur && cur.to !== p.id) ck.reassigned = (ck.reassigned || 0) + 1;
+  if(cur && propOpen(b)) ck.prop = Object.assign({}, ck.prop, { state: "changed", by_ans: me.id, ans_at: new Date().toISOString() });   /* a new date or checker answers the date the checker asked for */
   if(!(await saveBillPatch(b, { chk: ck }, "assigned", p.full_name + " · " + dmy(date)))) return false;
   if(notifyChecker) await notifyUser(p.id, "Bill assigned to you: " + billTag(b) + " · check date " + dmy(date) + (note ? " · “" + note + "”" : ""));
   if(cur && cur.to !== p.id) await notifyUser(cur.to, "Bill reassigned to " + p.full_name + ": " + billTag(b));
   await tellBill(b, ["bill","inch","con"], "Check date fixed: " + billTag(b) + " will be checked on " + dmy(date) + " by " + p.full_name + ".");
   return true;
-}
-/* bulk assign: one checker and one date for all the selected bills */
-async function assignMany(sel, after){
-  await Promise.all([loadSettings(), loadDlgs()]);
-  const free = sel.filter(b => !chkStarted(b)), skipped = sel.length - free.length;
-  if(!free.length){ await uiAlert("Checking has already started on the selected bills. Use Reassign on each bill."); return; }
-  const [{ data: mem }, { data: pr }, { data: all }] = await Promise.all([sb.from("project_members").select("*"), sb.from("profiles").select("*"), sb.from("bills").select("*")]);
-  const okFor = (id, b) => (mem || []).some(m => !m.removed_at && m.role === "chk" && m.user_id === id && (m.project_id === ALL_PRJ || String(m.project_id) === String(b.project_id)));
-  const ppl = (pr || []).filter(p => free.every(b => okFor(p.id, b)));
-  if(!ppl.length){ await uiAlert("No Bill Checking Officer is given for all the selected projects. Select bills of one project, or ask the Administrator to give the role."); return; }
-  const load = id => (all || []).filter(x => x.status === "submitted" && (asgOf(x) || {}).to === id).length;
-  const best = ppl.slice().sort((x, y) => load(x.id) - load(y.id))[0], dflt = frFundDate(new Date());
-  const olds = free.filter(b => olderOpen(b, all || []).length && !free.some(x => olderOpen(b, all || []).some(o => o.id === x.id)));
-  openPanel("Assign " + free.length + (free.length === 1 ? " bill" : " bills"),
-    (skipped ? '<div class="warnbox">' + skipped + (skipped === 1 ? " selected bill is" : " selected bills are") + ' already being checked and is left out.</div>' : '') +
-    (olds.length ? '<div class="warnbox">&#9888; ' + olds.length + (olds.length === 1 ? " bill has" : " bills have") + ' an earlier R/A of the same Work Order that is not checked yet. Bills of one Work Order are checked oldest first.</div>' : '') +
-    '<div class="pnsec">' + free.map(b => esc(billTag(b))).join("<br>") + '</div>' +
-    '<div class="asgf"><label>Bill Checking Officer<select id="asgTo">' + ppl.map(p => '<option value="' + esc(p.id) + '"' + (p.id === best.id ? ' selected' : '') + '>' + esc(p.full_name + " (" + String(p.login_id || "").toUpperCase() + ") · " + load(p.id) + " assigned") + '</option>').join("") + '</select></label>' +
-    '<label>Check date<input type="date" id="asgDate" value="' + esc(dflt) + '"></label><label>Note to the checker (optional)<input id="asgNote" maxlength="200" value=""></label></div>' +
-    '<div class="pnbar"><button type="button" class="pri" id="asgOk">Assign ' + free.length + '</button></div>');
-  $("asgOk").onclick = async () => {
-    const to = $("asgTo").value, date = $("asgDate").value, p = ppl.find(x => x.id === to); if(!p || !date){ toast("Choose the checker and the date"); return; }
-    if(!(await asgWarn([p], date, free.length, (all || []).filter(x => !free.some(f => f.id === x.id))))) return;
-    const note = $("asgNote").value.trim(); let done = 0;
-    for(const b of free) if(await assignSave(b, p, date, note, false)) done++;
-    if(done) await notifyUser(p.id, done + (done === 1 ? " bill is" : " bills are") + " assigned to you · check date " + dmy(date) + (note ? " · “" + note + "”" : ""));
-    closePanel(); toast("✓ " + done + " assigned to " + p.full_name + " for " + dmy(date)); if(after) after();
-  };
 }
 /* §4 Team page (Sectional In-Charge): load, unassigned bills, overdue, My work side by side, calendar, leave days, On hold, monthly report */
 let teamMonth = "", teamPpl = [];
@@ -9199,28 +9155,22 @@ const monthName = m => ["January","February","March","April","May","June","July"
 const ageCol = d => d >= (+appSet.sic_red || 14) ? "#dc2626" : d >= (+appSet.sic_orange || 7) ? "#ea580c" : "";
 const sicBills = () => hoBills.filter(b => roleProjectsFor("sic").some(p => String(p.id) === String(b.project_id)));
 const cutN = b => Object.keys((b.chk || {}).cuts || {}).length;
-const leaveOf = (id, iso) => dlgs.filter(d => d.owner === id && d.role === "chk" && (d.status === "accepted" || d.status === "pre_accepted") && d.from_date <= iso && d.to_date >= iso)[0] || null;
+const leaveOf = (id, iso) => dlgs.filter(d => d.owner === id && d.role === "chk" && (d.status === "accepted" || d.status === "pre_accepted") && d.from_date <= iso && d.to_date >= iso)[0] || offOf(id, iso);
+/* months in Dhaka time. Sectional In-Charge: checks and returns from the same moves as his Overview (tmWork, ui/team.js); a checker's own My work: first Send and own returns */
 function teamStats(c, mon, src){
+  const W = !src && uRole === "sic" && ovD ? tmWork(mon).get(c.id) || { chk:[], back:[] } : null, inM = t => !!t && ovDk(t).startsWith(mon);
   const all = src || sicBills(), mine = all.filter(b => b.status === "submitted" && !retWait(b) && (asgOf(b) || {}).to === c.id), today = todayStr();
-  const done = all.filter(b => chkBy(b, c) && String((b.chk || {}).first_done_at || "").startsWith(mon));
-  const retBy = b => (b.rets || []).filter(r => r.by === c.id && String(r.at || "").startsWith(mon)).length;
-  const rets = all.reduce((n, b) => n + retBy(b), 0);
+  const done = W ? [...new Set(W.chk.map(x => x.b))] : all.filter(b => chkBy(b, c) && inM((b.chk || {}).first_done_at));
+  const retBy = b => W ? W.back.filter(x => String(x.b.id) === String(b.id)).length : (b.rets || []).filter(r => r.by === c.id && inM(r.at)).length;
+  const rets = W ? W.back.length : all.reduce((n, b) => n + retBy(b), 0), checks = W ? W.chk.map(x => x.b) : done;
   const corr = b => { const e = (b.chk || {}).eng_calc; return e && e.say != null ? Math.max(0, r2(e.say - ((b.calc || {}).say || 0))) : 0; };
   const waits = b => Object.values((b.chk || {}).cuts || {}).some(x => x.sign === "eng" && !x.eng && !x.dispute);
   const late = b => !chkStarted(b) && (asgOf(b) || {}).date && asgOf(b).date < today;
-  const days = done.map(b => Math.max(0, Math.floor((new Date((b.chk || {}).first_done_at) - new Date((asgOf(b) || {}).at || (b.chk || {}).first_done_at)) / 864e5)));
-  const L = { assigned: mine.filter(b => !chkStarted(b)), checking: mine.filter(chkStarted), waitEng: mine.filter(waits), overdue: mine.filter(late), done, returned: all.filter(retBy), corrected: done.filter(corr), cuts: done.filter(cutN) };
+  const days = W ? W.chk.map(x => x.d).filter(d => d !== null) : done.map(b => Math.max(0, Math.floor((new Date((b.chk || {}).first_done_at) - new Date((asgOf(b) || {}).at || (b.chk || {}).first_done_at)) / 864e5)));
+  const L = { assigned: mine.filter(b => !chkStarted(b)), checking: mine.filter(chkStarted), waitEng: mine.filter(waits), overdue: mine.filter(late), done, checks, returned: all.filter(retBy), corrected: done.filter(corr), cuts: done.filter(cutN) };
   return { L, assigned: L.assigned.length, checking: L.checking.length, waitEng: L.waitEng.length, overdue: L.overdue.length,
-    checked: done.length, returned: rets, visits: done.length + rets, amount: done.reduce((s, b) => s + (+(b.calc || {}).say || 0), 0),
+    checked: checks.length, returned: rets, visits: checks.length + rets, days, amount: done.reduce((s, b) => s + (+(b.calc || {}).say || 0), 0),
     corrected: done.reduce((s, b) => s + corr(b), 0), cuts: done.reduce((s, b) => s + cutN(b), 0), avg: days.length ? (days.reduce((a, x) => a + x, 0) / days.length).toFixed(1) : "-" };
-}
-async function showTeam(){
-  closePanel();
-  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x.dataset.rt === "team"));
-  $("pdTitle").textContent = "Team"; showUser("pend"); $("pdMsg").textContent = ""; $("pdNote").textContent = ""; $("pdList").innerHTML = '<p class="muted">Loading...</p>';
-  await Promise.all([loadHo(), loadSettings(), loadDlgs(), loadTeamPpl()]);
-  if(!teamMonth) teamMonth = todayStr().slice(0, 7);
-  renderSicTeam();
 }
 async function loadTeamPpl(){
   const [{ data: mem }, { data: pr }] = await Promise.all([sb.from("project_members").select("*"), sb.from("profiles").select("*")]);
@@ -9228,37 +9178,7 @@ async function loadTeamPpl(){
   teamPpl = ids.map(id => (pr || []).find(p => p.id === id)).filter(Boolean).sort((a, b) => String(a.full_name).localeCompare(String(b.full_name)));
 }
 function teamBillRow(b, extra, noNote){ const a = asgOf(b) || {}; const tools = (!noNote && a.to && b.status === "submitted" ? '<button type="button" class="pbtn gry tmic" data-tnote="' + esc(b.id) + '" title="Note to the checker" aria-label="Note to the checker">&#9993;</button>' : '') + '<button type="button" class="pbtn gry tmic" data-tline="' + esc(b.id) + '" title="Timeline" aria-label="Timeline">&#128340;</button>'; return '<div class="tmrow" data-hob="' + esc(b.id) + '"><span class="tmmain"><b>' + esc(prjName(b.project_id)) + '</b> · ' + esc(b.trade) + ' · ' + esc(billName(b)) + (b.is_final ? ' <span class="rqchip">Final</span>' : '') + flagChips(b) + '</span>' + (extra || "") + tools + '</div>'; }
-function renderSicTeam(){
-  const today = todayStr(), all = sicBills(), mon = teamMonth, [yy, mm] = mon.split("-").map(Number);
-  const open = all.filter(b => b.status === "submitted" && !retWait(b));
-  const unas = open.filter(b => !asgOf(b)).sort((a, b) => String(a.con_sign && a.con_sign.at || a.submitted_at).localeCompare(String(b.con_sign && b.con_sign.at || b.submitted_at)));
-  const prog = open.filter(b => asgOf(b)).sort((a, b) => String(asgOf(a).date).localeCompare(String(asgOf(b).date)));
-  const held = all.filter(b => b.status === "rated" && onHold(b));
-  const S = teamPpl.map(c => [c, teamStats(c, mon)]);
-  const th = (t, s) => '<th' + (s ? ' class="' + s + '"' : '') + '>' + t + '</th>';
-  let h = '<div class="tmwrap">';
-  h += '<div class="tmbar"><button type="button" class="pbtn gry" id="tmPrev">&lsaquo;</button><b class="tmmon">' + esc(monthName(mon)) + '</b><button type="button" class="pbtn gry" id="tmNext">&rsaquo;</button><button type="button" class="pbtn" id="tmRep">&#128424; Monthly report</button></div>';
-  h += '<h3>Bills not assigned (' + unas.length + ')</h3>' + (unas.length ? unas.map(b => { const d = ageDays((b.con_sign || {}).at || b.submitted_at), c = ageCol(d); return teamBillRow(b, '<span class="rqchip" style="' + (c ? 'background:' + c + ';color:#fff' : '') + '">' + (d <= 0 ? "Today" : d + (d === 1 ? " day" : " days")) + '</span>'); }).join("") : '<p class="muted">Every bill is assigned.</p>');
-  h += '<h3>Programmed checks (' + prog.length + ')</h3>' + (prog.length ? prog.map(b => { const a = asgOf(b), od = !chkStarted(b) && a.date < today;
-    return teamBillRow(b, '<span class="tmsub">' + esc(a.to_name) + ' · ' + esc(dmy(a.date)) + '</span>' + (od ? '<span class="rqchip" style="background:#C8161D;color:#fff">Overdue</span>' : isPaused(b) ? '<span class="rqchip">Paused</span>' : chkStarted(b) ? '<span class="rqchip">' + (b.chk.early ? 'Started early' : 'Checking') + '</span>' : '<span class="rqchip">Assigned</span>')); }).join("") : '<p class="muted">Nothing programmed.</p>');
-  h += '<h3>Load and My work · ' + esc(monthName(mon)) + '</h3>';
-  if(!S.length) h += '<p class="muted">No Bill Checking Officer is given yet.</p>';
-  else h += '<div class="tmscroll"><table class="tmtab"><thead><tr>' + th("Checker", "l") + th("Assigned") + th("Checking") + th("Waiting for engineer") + th("Overdue") + th("Checked") + th("Returned") + th("Visits") + th("Amount checked") + th("Amount corrected") + th("Items cut") + th("Avg days") + '</tr></thead><tbody>' +
-    S.map(([c, s]) => { const lv = leaveOf(c.id, today); return '<tr><td class="l"><b>' + esc(c.full_name) + '</b>' + (lv ? ' <span class="rqchip">On leave</span>' : '') + '</td><td>' + s.assigned + '</td><td>' + s.checking + '</td><td>' + s.waitEng + '</td><td' + (s.overdue ? ' style="color:#dc2626;font-weight:800"' : '') + '>' + s.overdue + '</td><td>' + s.checked + '</td><td>' + s.returned + '</td><td>' + s.visits + '</td><td>' + esc(n2(s.amount)) + '</td><td>' + esc(n2(s.corrected)) + '</td><td>' + s.cuts + '</td><td>' + s.avg + '</td></tr>'; }).join("") + '</tbody></table></div>';
-  h += '<h3>Calendar · ' + esc(monthName(mon)) + '</h3>' + teamCal(mon, prog, teamPpl);
-  h += '<h3>On hold at the Approver (' + held.length + ')</h3>' + (held.length ? held.map(b => teamBillRow(b, '<span class="tmsub">' + esc((b.hold || {}).reason || "") + '</span><span class="rqchip">' + ageDays(b.hold.at) + ' days</span>')).join("") : '<p class="muted">No bill is on hold.</p>');
-  h += '</div>';
-  $("pdList").innerHTML = h;
-  $("pdList").querySelectorAll("[data-hob]").forEach(x => x.onclick = () => openHoBill(x.dataset.hob));
-  const mv = k => { const d = new Date(yy, mm - 1 + k, 1); teamMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderSicTeam(); };
-  const byId = id => all.find(y => String(y.id) === id);
-  $("pdList").querySelectorAll("[data-tnote]").forEach(x => x.onclick = e => { e.stopPropagation(); const b = byId(x.dataset.tnote); if(b) sicNote(b); });
-  $("pdList").querySelectorAll("[data-tline]").forEach(x => x.onclick = e => { e.stopPropagation(); const b = byId(x.dataset.tline); if(b) sicTimeline(b); });
-  $("tmPrev").onclick = () => mv(-1); $("tmNext").onclick = () => mv(1);
-  $("tmRep").onclick = () => teamReport(S, mon);
-  teamDays(prog, teamPpl);
-}
-/* calendar of programmed visits and leave days (Team page and the checker's My work) */
+/* calendar of programmed visits and leave days (the checker's My work) */
 function teamCal(mon, prog, ppl){
   const [yy, mm] = mon.split("-").map(Number), today = todayStr();
   const lead = (new Date(yy, mm - 1, 1).getDay() + 6) % 7, dim = new Date(yy, mm, 0).getDate();
@@ -11295,7 +11215,7 @@ const dlRole = d => PROJ_ROLE[d.role] + " · " + prjNm(d.project_id);
 /* a request the reliever never answered does not start; a pre-accepted one starts even without the final answer */
 const dlActive = d => (d.status === "accepted" || d.status === "pre_accepted") && d.from_date <= todayStr() && d.to_date >= todayStr();
 async function loadDlgs(){
-  const r = await sb.from("delegations").select("*"); dlgs = r && !r.error ? r.data || [] : [];
+  const [r] = await Promise.all([sb.from("delegations").select("*"), loadOffs()]); dlgs = r && !r.error ? r.data || [] : [];
   if(!people.length && dlgs.length){ const p = await sb.from("profiles").select("*"); people = p.data || []; }
   return dlgs;
 }
@@ -11480,8 +11400,8 @@ async function ncPending(){
     }
     if(retWait(b) && (has("bill", pid) || has("inch", pid))) bill(has("bill", pid) ? "bill" : "inch", b, "Returned by Head Office · press Accept", b.ret.at, 2);
     if(onHold(b) && b.status === "rated" && has("apr", pid) && ageDays(b.hold.at) >= 7) bill("apr", b, "Reminder: on hold for " + ageDays(b.hold.at) + " days", b.hold.at);
-    if(b.status === "checked" && has("rate", pid)) bill("rate", b, "Bill to rate check", b.checked_at, REMIND.checked);
-    if(b.status === "rated" && has("apr", pid)) bill("apr", b, "Bill to approve", b.rated_at, REMIND.rated);
+    if(b.status === "checked" && has("rate", pid)) bill("rate", b, "Bill to rate check", chkAt(b), REMIND.checked);
+    if(b.status === "rated" && has("apr", pid)) bill("apr", b, "Bill to approve", rateAt(b), REMIND.rated);
   });
   R.forEach(r => {
     if(r.status === "pending" && has("rate", r.project_id)){ add("rate", "wo:" + r.id, r.project_id, "Work Order to check", r.trade, r.submitted_at);
@@ -11584,7 +11504,7 @@ function wireNotify(){
 const lsGet = (k, d) => { try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(_){ return d; } };
 const lsSet = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(_){} };
 const WHATS_NEW = ["New look on every page: menu on the left, on a phone at the bottom", "Scroll down and the top bar and tools move away; pull up a little and they come back", "Notifications beside the list: each line opens the task itself"];
-const BACKUP_TABLES = ["profiles","projects","zones","trades","project_members","work_orders","estimates","rate_checks","bills","bill_events","access_requests","delegations","activity_log","app_settings","problems"];
+const BACKUP_TABLES = ["profiles","projects","zones","trades","project_members","work_orders","estimates","rate_checks","bills","bill_events","access_requests","delegations","leave_days","activity_log","app_settings","problems"];
 /* login lock: 5 wrong passwords = 15 minutes (online this must be enforced by the server) */
 const lockOf = id => { const l = lsGet("bms_lock", {})[id]; return l && l.until > Date.now() ? l : null; };
 function lockFail(id){ const all = lsGet("bms_lock", {}), l = all[id] || { n:0 }; if(l.until && l.until <= Date.now()) l.n = 0, l.until = 0; l.n++; if(l.n >= 5) l.until = Date.now() + 15 * 60000; all[id] = l; lsSet("bms_lock", all); return l; }
@@ -11700,7 +11620,7 @@ function afterHome(){ paintRecent(); if(typeof paintRoleStats === "function") pa
 /* ================= 3D: role home counters (§10-§15), view only ================= */
 let rsSeq = 0;
 function statDefs(B, R){
-  const days = b => ageDays(b.rated_at && b.status === "rated" ? b.rated_at : b.checked_at && b.status === "checked" ? b.checked_at : b.sent_at || b.submitted_at || b.updated_at || b.created_at);
+  const days = b => ageDays(rateAt(b) && b.status === "rated" ? rateAt(b) : chkAt(b) && b.status === "checked" ? chkAt(b) : b.sent_at || b.submitted_at || b.updated_at || b.created_at);
   const inPrj = role => { const ms = myRoles.filter(m => m.role === role); return pid => ms.some(m => m.project_id === ALL_PRJ || String(m.project_id) === String(pid)); };
   const pn = pid => (myProjects.find(p => String(p.id) === String(pid)) || {}).name || pid;
   const bi = (b, role) => ({ role, pid:b.project_id, title:pn(b.project_id) + " · " + b.trade + " · " + billName(b), sub:"Say " + n2((b.calc || {}).say), days:days(b), final:!!b.is_final });
@@ -11838,7 +11758,7 @@ function wireShell(){
   new MutationObserver(ms => ms.forEach(m => m.type === "characterData" ? noEmoji(m.target) : m.addedNodes.forEach(noEmoji))).observe(document.body, { childList:true, subtree:true, characterData:true });
   noEmoji($("appView"));
   /* the menu follows every page change */
-  const su = showUser; showUser = function(step){ su(step); uStep = step; paintSide(); pageChanged(); };
+  const su = showUser; showUser = function(step){ const st = $("pdSt"); if(st) st.remove(); su(step); uStep = step; paintSide(); pageChanged(); };
   const lr = loadMyRoles; loadMyRoles = async function(){ await lr(); paintSide(); };
   const gv = goView; goView = function(v){ gv(v); if(v === "add" && isStaff()){ show($("adminTabs"), true); document.querySelectorAll("#adminTabs .tab").forEach(b => b.classList.toggle("on", b.dataset.tab === "projects")); } paintSide(); pageChanged(); };
 }
@@ -11849,7 +11769,9 @@ function paintSide(){
   document.body.classList.toggle("adm", isStaff());
   const inR = uStep !== "roles" && !con && !adm, sic = uRole === "sic" && inR, bp = uRole === "bill" && inR, rt = $("roleTabs"), pj = rt.querySelector('[data-rt="projects"]');
   const own = sic || bp;
-  show($("rtOv"), own); show($("rtAll"), bp); show($("rtDue"), bp); if(own ? rt.lastElementChild !== pj : rt.children[1] !== pj) own ? rt.append(pj) : $("rtOv").after(pj);   /* Overview first, Projects last: Sectional In-Charge and Bill Preparer */
+  show($("rtOv"), own); show($("rtAll"), own); show($("rtDue"), bp); if(own ? rt.lastElementChild !== pj : rt.children[1] !== pj) own ? rt.append(pj) : $("rtOv").after(pj);   /* Overview first, Projects last: Sectional In-Charge and Bill Preparer */
+  const bf = sic ? $("rtProg") : $("rtOv"); if(own && bf.nextElementSibling !== $("rtAll")) bf.after($("rtAll"));   /* All Bills: after the Program, or after the Overview */
+  show($("rtProg"), sic); show($("rtRep"), sic); document.body.classList.toggle("insic", sic); ["navPrjS","navTeamS","navRepS"].forEach(i => show($(i), sic && mqPhone.matches));   /* Sectional In-Charge: on a phone "Team", "Monthly Report" and "Projects" are under More */
   show($("sdHome"), !adm && !con && !(own && mqPhone.matches)); show($("hBell"), !adm);
   const keys = adm || con ? [] : EMP_ROLES.map(r => r[0]).filter(k => myRoles.some(m => m.role === k));
   const cur = uStep === "roles" ? null : uRole;
@@ -11941,10 +11863,12 @@ function paintNoticePage(list){
 }
 let ncFilt = null;
 /* the other roles: the same column beside their lists (the sheets keep the whole width) */
-const RC_STEPS = ["projects","trades","bills","inchp","pend","over","prep"];
-const roleNeeds = () => ncList.filter(n => !n.done_at && !n.info).map(n => ({ g:/^Reminder|disagreed|^Returned|returned$|stuck|^Unassigned|not started/i.test(n.title) ? "stop" : "ap", i:n.xfer ? "swap" : ROLE_SVG[n.role] || (n.role === "con" ? "sign" : "bell"), t:n.title, s:n.sub || "", b:n.xfer || /^New check date/.test(n.title) ? "Answer" : n.role === "sic" && /assign/i.test(n.title) ? "Assign" : "Open", pg:[], run:() => openTask(n) }));
+const RC_STEPS = ["projects","trades","bills","inchp","pend","over","prep","prog","reg","rep"];
+/* where the card stands when there is no room beside the page */
+const rcSlot = () => mqCol.matches ? null : uStep === "over" ? $("ovNc") : uStep === "prep" ? $("bpNc") : uStep === "prog" ? $("pgNc") : uStep === "reg" ? $("rgNc") : uStep === "rep" ? $("rpNc") : uStep === "pend" && uRole === "sic" && ["rtPend","rtTeam"].some(i => $(i).classList.contains("on")) ? $("asNc") : null;
+const roleNeeds = () => ncList.filter(n => !n.done_at && !n.info).map(n => ({ g:/^Reminder|disagreed|^Returned|returned$|stuck|^Unassigned|not started/i.test(n.title) ? "stop" : "ap", i:n.xfer ? "swap" : ROLE_SVG[n.role] || (n.role === "con" ? "sign" : "bell"), t:n.title, s:n.sub || "", b:n.xfer || /^New check date/.test(n.title) ? "Answer" : n.role === "sic" && /assign/i.test(n.title) ? "Assign" : "Open", pg:[], run() { return n.role === "sic" ? sicTask(n, this.b) : openTask(n); } }));
 function paintRoleCol(){
-  const c = $("ncol"), pg = document.querySelector("#appView .page"), slot = mqCol.matches ? null : uStep === "over" ? $("ovNc") : uStep === "prep" ? $("bpNc") : null, on = (mqCol.matches || !!slot) && RC_STEPS.includes(uStep) && !!me && vis("userView");
+  const c = $("ncol"), pg = document.querySelector("#appView .page"), slot = rcSlot(), on = (mqCol.matches || !!slot) && RC_STEPS.includes(uStep) && !!me && vis("userView");
   show(c, on); pg.classList.toggle("two", on && !slot); if(!on) return;
   if(c.parentElement !== (slot || pg)) (slot || pg).append(c);
   const list = roleNeeds(), max = slot && !ncAll ? 3 : 0;
@@ -12564,12 +12488,12 @@ function ovState(b){
   return ovLate(b) ? ["Late", "stop"] : ["Assigned", ""];
 }
 const ovPill = b => xPill(...ovState(b));
-async function ovLoad(){
-  const [, , , ev] = await Promise.all([loadHo(), loadSettings(), loadDlgs(), sb.from("bill_events").select("id,bill_id,type,at"), loadTeamPpl()]);
+async function ovLoad(cols){
+  const [, , , ev] = await Promise.all([loadHo(cols), loadSettings(), loadDlgs(), sb.from("bill_events").select("id,bill_id,type,at"), loadTeamPpl()]);
   if(ev.error) throw new Error(ev.error.message);
-  const by = new Map(); (ev.data || []).forEach(e => { const k = String(e.bill_id); if(!by.has(k)) by.set(k, []); by.get(k).push(e); });
+  const by = new Map(), sent = new Map(); (ev.data || []).forEach(e => { const k = String(e.bill_id); if(!by.has(k)) by.set(k, []); by.get(k).push(e); if(e.type === "sent" && !(sent.get(k) <= e.at)) sent.set(k, e.at); });
   const R = sicBills().map(b => ovRoute(b, by.get(String(b.id)))), left = R.filter(r => r.left).map(r => ({ b:r.b, t:r.mv[r.mv.length - 1].t })).sort((x, y) => x.t - y.t);
-  ovD = { R, left, reop:new Set(R.filter(r => r.reop).map(r => r.b.id)), now:ovDk().slice(0, 7), first:R.reduce((m, r) => r.mv.length && r.mv[0].m < m ? r.mv[0].m : m, "9999-99") };
+  ovD = { R, left, sent, reop:new Set(R.filter(r => r.reop).map(r => r.b.id)), now:ovDk().slice(0, 7), first:R.reduce((m, r) => r.mv.length && r.mv[0].m < m ? r.mv[0].m : m, "9999-99") };
 }
 /* the stat cards split Left now in four parts, so they always add up to it */
 const OV_ST = { none:["Not assigned", b => toAssign(b)], prog:["Programmed", b => ovOpen(b) && !chkStarted(b)], chk:["Checking", b => ovOpen(b) && chkStarted(b)], ret:["Returned", b => retWait(b)] };
@@ -12616,21 +12540,24 @@ function ovPaint(){
   box.querySelectorAll("[data-ov]").forEach(x => x.onclick = () => ovGo(x.dataset.ov));
   box.querySelectorAll("[data-st]").forEach(x => x.onclick = () => ovGo("st:" + x.dataset.st));
   box.querySelectorAll("[data-mv]").forEach(x => x.onclick = () => { ovMon = monthShift(ovMon, +x.dataset.mv); ovPaint(); });
+  if($("ovPg")) $("ovPg").onclick = () => showProg();
   if($("ovBack")) $("ovBack").onclick = () => ovGo("");
   const bill = id => hoBills.find(b => String(b.id) === id), again = () => showOver(ovKey);
   box.querySelectorAll("[data-asg]").forEach(x => x.onclick = e => { e.stopPropagation(); const b = bill(x.dataset.asg); if(b) assignPop(b, again); });
-  box.querySelectorAll("[data-ob]").forEach(x => x.onclick = () => {
-    const b = bill(x.dataset.ob), key = ovKey; if(!b) return;
+  const open = b => { const key = ovKey;
     if(b.status === "draft") return sicTimeline(b);   /* a draft belongs to the project: only its history */
     closePanel(); document.querySelectorAll("#roleTabs .tab").forEach(t => t.classList.remove("on"));
-    openBillView(b, { label: key ? ovList(key).t : "Overview", ov: key, back: () => showOver(key) });
-  });
+    openBillView(b, { label: key ? ovList(key).t : "Overview", ov: key, back: () => showOver(key) }); };
+  box.querySelectorAll("[data-ob]").forEach(x => x.onclick = () => { const b = bill(x.dataset.ob); if(b) open(b); });
+  wireRows(box, again, open);
+  if($("ovQ")) $("ovQ").oninput = () => { const q = $("ovQ").value.toLowerCase().split(/\s+/).filter(Boolean); box.querySelectorAll(".ovr").forEach(r => show(r, q.every(w => r.dataset.q.includes(w)))); };
 }
 function ovListHtml(d){
   const n = d.l.length;
-  return xBanner({ back:["Overview", 'id="ovBack"'], here:d.t, t:d.t, s:(d.s ? d.s + ovSent("") : "") + n + (n === 1 ? " bill" : " bills") }) + '<section class="xcd ovl">' + (d.l.map(({ b, w }) => {
+  return xBanner({ back:["Overview", 'id="ovBack"'], here:d.t, t:d.t, s:(d.s ? d.s + ovSent("") : "") + n + (n === 1 ? " bill" : " bills") }) + (n > 6 ? '<div class="xcd xtb">' + xSearch("ovQ", "Search project, contractor or checker") + '</div>' : '') + '<section class="xcd ovl">' + (d.l.map(({ b, w }) => {
     const a = asgOf(b), say = (b.calc || {}).say;
-    return '<div class="ovr"><button type="button" class="xrb" data-ob="' + esc(b.id) + '">' + xRow(b.is_final ? "flag" : "doc", prjName(b.project_id), [b.trade, billName(b), w, a && b.status === "submitted" ? a.to_name + ", " + dmy(a.date) : "", say != null ? "Say " + n2(say) : ""].filter(Boolean).join(" \u00B7 "), toAssign(b) ? "" : ovPill(b)) + '</button>' + (toAssign(b) ? xBtn("Assign", "dark", "", 'data-asg="' + esc(b.id) + '"') : "") + '</div>';
+    const ask = a && b.status === "submitted" && !retWait(b) && propOpen(b);
+    return '<div class="ovr" data-q="' + esc([prjName(b.project_id), b.trade, billName(b), firmOf(b), a && a.to_name].join(" ").toLowerCase()) + '"><button type="button" class="xrb" data-ob="' + esc(b.id) + '">' + xRow(b.is_final ? "flag" : "doc", prjName(b.project_id), [b.trade, billName(b), w, a && b.status === "submitted" ? a.to_name + ", " + dmy(a.date) : "", ask ? "New date asked: " + dmy(ask.date) : "", isUrgent(b) && b.status === "submitted" ? "Urgent" : "", say != null ? "Say " + n2(say) : ""].filter(Boolean).join(" \u00B7 "), toAssign(b) ? "" : ovPill(b)) + '</button>' + (toAssign(b) ? xBtn("Assign", "dark", "", 'data-asg="' + esc(b.id) + '"') : "") + moreBtn(b) + '</div>';
   }).join("") || '<p class="xno">' + ico("check", 18) + 'No bill here.</p>') + '</section>';
 }
 function ovHtml(){
@@ -12659,7 +12586,7 @@ function ovHtml(){
   const cToday = '<section class="xcd ov1">' + xHead("Today", '<span class="xmu">' + busy + " checking" + (away ? ovSent(away + " on leave") : "") + '</span>') + (rows.map(r => r.h).join("") || '<p class="xno">No Bill Checking Officer is given yet.</p>') + '</section>';
   /* programmed visits: one line = one checker, one project, one day */
   const V = new Map(); ovVisits().forEach(b => { const k = ovVk(b); if(!V.has(k)) V.set(k, []); V.get(k).push(b); });
-  const G = [...V].slice(0, 6), cVis = '<section class="xcd ov5">' + xHead("Visits", V.size > 6 ? xLink("View all " + n("prog"), 'data-ov="vs:all"') : "") + (G.map(([k, l]) => { const a = asgOf(l[0]), lt = a.date < today;
+  const G = [...V].slice(0, 6), cVis = '<section class="xcd ov5">' + xHead("Visits", xBtn("Open Program", "", "cols", 'id="ovPg"')) + (G.map(([k, l]) => { const a = asgOf(l[0]), lt = a.date < today;
     return '<button type="button" class="xrb" data-ov="vs:' + esc(k) + '">' + xRow(lt ? "clock" : "cal", new Date(a.date + "T00:00").toLocaleDateString("en-GB", { weekday:"short" }) + ", " + dmy(a.date), prjName(l[0].project_id) + ovSent(l.length + (l.length === 1 ? " bill" : " bills")) + ovSent(a.to_name), xPill(lt ? "Late" : a.date === today ? "Today" : "Assigned", lt ? "stop" : a.date === today ? "blu" : "")) + '</button>'; }).join("") || '<p class="xno">No visit is programmed.</p>') + '</section>';
   /* where the bills are now */
   const W = Object.keys(OV_WH).map(k => [k, ovList("wh:" + k)]).filter(([k, d]) => k !== "reop" || d.l.length), top = Math.max(1, ...W.map(([, d]) => d.l.length));
@@ -12671,6 +12598,683 @@ function ovHtml(){
 }
 const frNext = iso => { const d = new Date(iso + "T00:00"); d.setDate(d.getDate() + 1); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
 $("rtOv").onclick = () => showOver();
+
+/* ================= Sectional In-Charge: Bills to Assign, the Assign panel, the menu of one bill (claude/sectional-incharge-plan.md, S2).
+   No bill step, figure or sheet changes: a bill is saved by assignSave (template.html), the warnings are asgWarn as before ================= */
+const recAt = b => (b.con_sign || {}).at || b.submitted_at, nBills = n => n + (n === 1 ? " bill" : " bills"), dTxt = n => n < 1 ? "Today" : n + (n === 1 ? " day" : " days");
+const raName = b => ordinal(b.ra_no) + " R/A", firmOf = b => (b.wo_snap || {}).firm_name || (b.con_sign || {}).name || "", cameAgain = b => (b.rets || []).some(r => r.state === "accepted");
+const zoneOf = pid => { const z = prjInfo(pid).zone; return z ? zoneName(z) : "No zone"; };
+const wday = (iso, long) => new Date(iso + "T12:00").toLocaleDateString("en-GB", { weekday:long ? "long" : "short" });
+/* Urgent first, then Final Bills, then the oldest */
+const asOrd = (x, y) => (isUrgent(y) ? 1 : 0) - (isUrgent(x) ? 1 : 0) || (y.is_final ? 1 : 0) - (x.is_final ? 1 : 0) || String(recAt(x)).localeCompare(String(recAt(y)));
+function asGroups(l){ const g = new Map(); l.slice().sort(asOrd).forEach(b => { const k = String(b.project_id); if(!g.has(k)) g.set(k, []); g.get(k).push(b); }); return [...g].map(([pid, l]) => ({ pid, l })); }
+const waitList = () => sicBills().filter(toAssign);
+
+/* ---------- one bill: its row and its menu; the same in Bills to Assign, Program and the lists of the Overview ---------- */
+const moreBtn = b => xBtn("", "asm", "more", 'data-more="' + esc(b.id) + '"', "More");
+function asRow(b, pill){
+  const say = (b.calc || {}).say, at = recAt(b);
+  return '<div class="asr"><button type="button" class="asb" data-hob="' + esc(b.id) + '"><span class="ast"><b>' + esc(b.trade + " \u00B7 " + raName(b)) + '</b>' + (b.is_final ? '<i class="asf">Final</i>' : '') + (isUrgent(b) && b.status === "submitted" ? xPill("Urgent", "stop") : '') + (cameAgain(b) && b.status === "submitted" && !retWait(b) ? xPill("Came again") : '') + '</span>' +
+    '<small>' + esc([firmOf(b), say != null ? "Say " + n2(say) : ""].filter(Boolean).join(" \u00B7 ")) + '</small>' + (at ? '<small>Reached Head Office ' + esc(ovDay(at)) + '</small>' : '') + (b.status === "submitted" && asgOf(b) && propOpen(b) ? '<small class="asn">New date asked: ' + esc(dmy(propOpen(b).date)) + '</small>' : '') + '</button>' + pill + moreBtn(b) + '</div>';
+}
+function agePill(b){ const d = ageDays(recAt(b)); return xPill(dTxt(d), d > (+appSet.sic_red || 14) ? "red" : d > (+appSet.sic_orange || 7) ? "amb" : ""); }
+/* everything he can do with one bill from a list; Cut dispute, Return to Project and Cancel return stay on the bill's own page */
+function sicMenu(btn, b, after, open){
+  const a = asgOf(b), live = b.status === "submitted" && !retWait(b), L = [], r = btn.getBoundingClientRect(), add = (label, run) => L.push({ label, run });
+  if(b.status !== "draft") add("Open Bill", open);
+  if(live) add(a ? "Reassign or change date" : ((b.chk || {}).asg_hist || []).length ? "Assign again" : "Assign a checker", () => assignPop(b, after));
+  if(live && a && propOpen(b)) add("Answer the new date", () => sicAnswer(b, after));
+  if(live) add(isUrgent(b) ? "Remove urgent" : "Mark urgent", () => toggleUrgent(b, after));
+  if(live && a) add("Note to the checker", () => sicNote(b));
+  add("Timeline", () => sicTimeline(b));
+  popMenu(r.right - 220, r.bottom + 4, L);
+}
+function wireRows(box, after, open){
+  const bill = id => hoBills.find(b => String(b.id) === id);
+  box.querySelectorAll("[data-hob]").forEach(x => x.onclick = () => open(bill(x.dataset.hob)));
+  box.querySelectorAll("[data-more]").forEach(x => x.onclick = e => { e.stopPropagation(); const b = bill(x.dataset.more); if(b) sicMenu(x, b, after, () => open(b)); });
+}
+/* the checker asked for another date: accept, change or reject (answerProp) */
+function sicAnswer(b, after){
+  openPanel("New check date \u00B7 " + billTag(b), propBtns(b));
+  $("pnBody").querySelectorAll("[data-propa]").forEach(x => x.onclick = () => { closePanel(); answerProp(b, x.dataset.propa.split(":")[0], after); });
+}
+/* a notice opens its own bill; Back goes to the Overview */
+async function sicOpen(id){
+  const { data } = await sb.from("bills").select("*").eq("id", id), b = (data || [])[0];
+  if(!b || b.status === "draft" || !roleProjectsFor("sic").some(p => String(p.id) === String(b.project_id))) return false;
+  closePanel(); document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on"));
+  await openBillView(b, { label:"Overview", ov:"", back:() => showOver("") }); return true;
+}
+/* the buttons "Assign" and "Answer" beside a notice: the bill opens with that panel on it */
+async function sicTask(n, word){
+  await openTask(n); const b = bwBill; if(uRole !== "sic" || uStep !== "labour" || !b || String(b.id) !== String(n.bill)) return;
+  if(word === "Assign" && toAssign(b)) assignPop(b, () => reloadBillView(b)); else if(word === "Answer" && propOpen(b) && asgOf(b)) sicAnswer(b, () => reloadBillView(b));
+}
+
+/* ---------- Bills to Assign: one card per project, one tap = one checker and one date for all its waiting bills ---------- */
+let sicSel = new Set(), sicF = { q:"", trade:"", zone:"", type:"", st:"" }, sicZg = null;
+const sicByZone = () => { if(sicZg === null){ try{ sicZg = !!localStorage.getItem("sicZone"); }catch(_){ sicZg = false; } } return sicZg; };
+const AS_ST = { old:b => ageDays(recAt(b)) > (+appSet.sic_orange || 7), fin:b => !!b.is_final, ret:cameAgain };
+function sicMatch(b){
+  const f = sicF, hay = [prjName(b.project_id), b.trade, billName(b), firmOf(b), (b.con_sign || {}).name, (b.prep_sign || {}).name].join(" ").toLowerCase();
+  return f.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w)) && (!f.trade || b.trade === f.trade) && (!f.zone || (prjInfo(b.project_id).zone || "") === f.zone) && (!f.type || (f.type === "final") === !!b.is_final) && (!f.st || AS_ST[f.st](b));
+}
+function asCard(g){
+  const n = g.l.length;
+  return '<section class="xcd asc"><div class="ash"><label class="ask"><input type="checkbox" data-sel="' + esc(g.pid) + '"' + (sicSel.has(g.pid) ? " checked" : "") + ' aria-label="Select ' + esc(prjName(g.pid)) + '"></label><div class="xtx"><h2>' + esc(prjName(g.pid)) + '</h2><span>' + esc(zoneOf(g.pid) + " \u00B7 " + nBills(n) + " waiting") + '</span></div>' +
+    xBtn(n > 1 ? "Assign " + n + " together" : "Assign", "dark", "user", 'data-asg="' + esc(g.pid) + '"') + '</div><div class="asl">' + g.l.map(b => asRow(b, agePill(b))).join("") + '</div></section>';
+}
+function sicPaint(act, pid){
+  const uniq = a => [...new Set(a)].filter(Boolean).sort(), again = () => showHoPending(pid);
+  const sel = (id, label, opts, v) => '<select id="' + id + '" aria-label="' + label + '"><option value="">' + label + '</option>' + opts.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join("") + '</select>';
+  if(sicF.st && !act.some(AS_ST[sicF.st])) sicF.st = "";
+  const where = l => { const g = asGroups(l); return !g.length ? "None" : g.length === 1 ? prjName(g[0].pid) : "In " + g.length + " projects"; }, part = k => act.filter(AS_ST[k]);
+  const stats = () => { const old = $("pdSt"); if(old) old.remove(); const lim = +appSet.sic_orange || 7;
+    document.querySelector("#uPend .rolebn").insertAdjacentHTML("beforeend", '<div id="pdSt">' + xStats([{ k:"", i:"check", l:"Not assigned", n:act.length, s:where(act) }, { k:"old", i:"clock", l:"Over " + dTxt(lim), n:part("old").length, s:where(part("old")), t:part("old").length ? "amb" : "" }, { k:"fin", i:"doc", l:"Final Bills", n:part("fin").length, s:where(part("fin")), t:"blu" }, { k:"ret", i:"back2", l:"Came again", n:part("ret").length, s:"After a return" }], sicF.st || null) + '</div>');
+    $("pdSt").querySelectorAll("[data-st]").forEach(x => x.onclick = () => { sicF.st = sicF.st === x.dataset.st ? "" : x.dataset.st; stats(); cards(); }); };
+  $("pdList").innerHTML = '<div class="xcd xtb" id="sicBar">' + xSearch("sfQ", "Search project or contractor", sicF.q) + sel("sfZn", "All zones", [["*", "Group by zone"]].concat(uniq(act.map(b => prjInfo(b.project_id).zone)).map(x => [x, zoneName(x)])), sicF.zone || (sicByZone() ? "*" : "")) +
+    sel("sfTr", "All trades", uniq(act.map(b => b.trade)).map(x => [x, x]), sicF.trade) + sel("sfTy", "All types", [["run", "Running"], ["final", "Final"]], sicF.type) + xBtn("Clear", "", "", 'id="sfClr"') + '</div>' +
+    '<div class="xcd selbar" id="sicSelBar"><b id="sicSelN"></b>' + xBtn("Assign selected", "dark", "user", 'id="sicBulk"') + xBtn("Select all", "", "", 'id="sicAll"') + xBtn("Clear", "", "", 'id="sicNone"') + '</div><div id="sicCards"></div>';
+  const has = new Set(act.map(b => String(b.project_id))); sicSel.forEach(x => { if(!has.has(x)) sicSel.delete(x); });
+  let shown = [];
+  const picked = () => shown.filter(b => sicSel.has(String(b.project_id))), bar = () => { const l = picked(); show($("sicSelBar"), l.length > 0); $("sicSelN").textContent = nBills(l.length) + " selected"; };
+  const cards = () => {
+    shown = act.filter(sicMatch); const G = asGroups(shown), C = $("sicCards"), z = new Map(); G.forEach(g => { const k = sicByZone() ? zoneOf(g.pid) : ""; if(!z.has(k)) z.set(k, []); z.get(k).push(g); });
+    C.innerHTML = [...z].sort((x, y) => (x[0] === "No zone") - (y[0] === "No zone") || x[0].localeCompare(y[0])).map(([k, l]) => (k ? '<h3 class="sichd">' + esc(k) + ' (' + l.reduce((n, g) => n + g.l.length, 0) + ')</h3>' : '') + l.map(asCard).join("")).join("") || '<section class="xcd"><p class="xno">' + ico("search", 18) + 'No bill matches.</p></section>';
+    $("pdNote").textContent = (shown.length === act.length ? nBills(shown.length) : shown.length + " of " + nBills(act.length)) + " in " + G.length + (G.length === 1 ? " project" : " projects") + " \u00B7 Final and oldest first";
+    show($("sfClr"), !!(sicF.q || sicF.zone || sicF.trade || sicF.type || sicF.st)); bar();
+    wireRows(C, again, b => openHoBill(b.id, pid));
+    C.querySelectorAll("[data-asg]").forEach(x => x.onclick = () => asgPanel(shown.filter(b => String(b.project_id) === x.dataset.asg), again));
+    C.querySelectorAll("[data-sel]").forEach(x => x.onchange = () => { x.checked ? sicSel.add(x.dataset.sel) : sicSel.delete(x.dataset.sel); bar(); });
+  };
+  [["sfTr", "trade"], ["sfTy", "type"]].forEach(([id, k]) => { $(id).onchange = () => { sicF[k] = $(id).value; cards(); }; });
+  $("sfZn").onchange = () => { const v = $("sfZn").value; sicZg = v === "*"; sicF.zone = sicZg ? "" : v; try{ localStorage.setItem("sicZone", sicZg ? "1" : ""); }catch(_){} cards(); };
+  $("sfQ").oninput = () => { sicF.q = $("sfQ").value; cards(); };
+  $("sfClr").onclick = () => { sicF = { q:"", trade:"", zone:"", type:"", st:"" }; sicPaint(act, pid); };
+  $("sicAll").onclick = () => { shown.forEach(b => sicSel.add(String(b.project_id))); cards(); };
+  $("sicNone").onclick = () => { sicSel.clear(); cards(); };
+  $("sicBulk").onclick = () => asgPanel(picked(), () => { sicSel.clear(); again(); });
+  stats(); cards(); paintCol();
+}
+
+/* ---------- the Assign panel: bills, checkers with what they have in hand, date buttons, note. o = { not } = "Give to another" on the Team page: every checker but this one; o = { to, date } = "+" in the Program: that checker, that day, he ticks the bills ---------- */
+const assignPop = (b, after) => asgPanel([b], after);
+async function asgPanel(sel, after, o){
+  o = o || {}; await Promise.all([loadSettings(), loadDlgs()]);
+  const [{ data: mem }, { data: pr }, { data: all0 }] = await Promise.all([sb.from("project_members").select("*"), sb.from("profiles").select("*"), sb.from("bills").select("*")]), all = all0 || [];
+  const okFor = (id, b) => (mem || []).some(m => !m.removed_at && m.role === "chk" && m.user_id === id && (m.project_id === ALL_PRJ || String(m.project_id) === String(b.project_id)));
+  let free = sel.length > 1 ? sel.filter(b => !chkStarted(b)) : sel; const skipped = sel.length - free.length;
+  if(o.to) free = free.filter(b => okFor(o.to, b));
+  if(!free.length){ await uiAlert(o.to ? "No bill is waiting that this checker can check." : "Checking has already started on these bills. Use Reassign on each bill."); return; }
+  const ids = [...new Set((mem || []).filter(m => !m.removed_at && m.role === "chk").map(m => m.user_id))].filter(id => o.to ? id === o.to : free.every(b => okFor(id, b)));
+  const ppl = ids.map(id => (pr || []).find(p => p.id === id)).filter(p => p && p.id !== o.not), one = free.length === 1, G = asGroups(free), here = new Set(free.map(b => String(b.project_id)));
+  if(!ppl.length){ await uiAlert(o.not ? "No other Bill Checking Officer is given for " + (G.length === 1 ? "this project" : "all these projects. Use Reassign on each bill") + "." : G.length === 1 ? "No Bill Checking Officer is given for this project yet. Ask the Administrator to give the role." : "No Bill Checking Officer is given for all the selected projects. Select bills of one project, or ask the Administrator to give the role."); return; }
+  const hand = id => all.filter(b => ovOpen(b) && asgOf(b).to === id), was = p => all.some(x => here.has(String(x.project_id)) && chkBy(x, p));
+  const cur = free.every(asgOf) ? asgOf(free[0]) : null, hist = one ? ((free[0].chk || {}).asg_hist || []) : [], prev = cur || hist[hist.length - 1], next = frFundDate(new Date());
+  let date = o.date || (cur && cur.date >= todayStr() ? cur.date : next), hed = false, to = "", other = false;
+  const best = () => ppl.slice().sort((x, y) => (leaveOf(x.id, date) ? 1 : 0) - (leaveOf(y.id, date) ? 1 : 0) || hand(x.id).length - hand(y.id).length || (was(y) ? 1 : 0) - (was(x) ? 1 : 0))[0].id;
+  const pick = () => prev && ppl.some(p => p.id === prev.to) && !leaveOf(prev.to, date) ? prev.to : best();
+  to = pick(); const line = ppl.slice().sort((x, y) => (y.id === to) - (x.id === to) || (leaveOf(x.id, date) ? 1 : 0) - (leaveOf(y.id, date) ? 1 : 0) || hand(x.id).length - hand(y.id).length);
+  const on = new Set(o.to && G.length > 1 ? [] : free.map(b => String(b.id))), word = cur ? "Reassign" : prev ? "Assign again" : "Assign";
+  openPanel(o.to ? "Add a visit \u00B7 " + ppl[0].full_name : (cur ? "Reassign \u00B7 " : "Assign \u00B7 ") + (one ? billTag(free[0]) : G.length === 1 ? prjName(G[0].pid) : G.length + " projects"),
+    '<p class="asz" id="asgZ">' + esc(o.to ? wday(date, true) + ", " + dmy(date) : (G.length === 1 ? zoneOf(G[0].pid) + " \u00B7 " : "") + nBills(free.length) + (one ? ", " + dTxt(ageDays(recAt(free[0]))).toLowerCase() + " at Head Office" : G.length === 1 ? ", one visit" : "")) + '</p>' +
+    (skipped ? '<div class="warnbox">' + skipped + (skipped === 1 ? " bill is" : " bills are") + ' already being checked and is left out.</div>' : '') +
+    (one && cur && chkStarted(free[0]) ? '<div class="warnbox">' + esc(cur.to_name) + ' has already started checking. Reassign only if the check is paused or the checker is on leave; the ticks are kept.</div>' : '') + '<div id="asgOld"></div>' +
+    (one ? '' : '<h4 class="asq">Bills</h4>' + G.map(g => (G.length > 1 ? '<p class="asg1">' + esc(prjName(g.pid)) + '</p>' : '') + g.l.map(b => '<label class="asx"><input type="checkbox" data-ab="' + esc(b.id) + '"' + (on.has(String(b.id)) ? " checked" : "") + '><b>' + esc(b.trade + " \u00B7 " + raName(b)) + (b.is_final ? ' <i class="asf">Final</i>' : '') + '</b><span>' + esc(dTxt(ageDays(recAt(b)))) + '</span></label>').join("")).join("")) +
+    '<h4 class="asq">Bill Checking Officer</h4><div id="asgPp" role="radiogroup" aria-label="Bill Checking Officer"></div><h4 class="asq">Check date</h4><div id="asgDs" class="asd"></div><div id="asgDw" class="hide"><input type="date" id="asgDate" aria-label="Check date" value="' + esc(date) + '"></div>' +
+    '<label class="asq" for="asgNote">Note (optional)</label><input id="asgNote" class="asi" maxlength="200" autocomplete="off"><div class="asa">' + xBtn("Cancel", "", "", 'id="asgNo"') + xBtn(word, "dark", "check", 'id="asgOk"') + '</div>');
+  const chosen = () => free.filter(b => on.has(String(b.id)));
+  const people = () => {
+    $("asgPp").innerHTML = line.map(p => { const h = hand(p.id), lt = h.filter(ovLate).length, st = h.filter(ovStuck).length, lv = leaveOf(p.id, date), day = h.filter(b => asgOf(b).date === date && !on.has(String(b.id))).length;
+      const pills = (lv ? xPill("On leave until " + dmy(lv.to_date), "amb") : p.id === pick() && ppl.length > 1 ? xPill("Suggested", "grn") : "") + (lt || st ? xPill([lt ? lt + " late" : "", st ? st + " stuck" : ""].filter(Boolean).join(", "), "red") : "");
+      return '<label class="asp' + (p.id === to ? " on" : "") + '"><input type="radio" name="asgTo" value="' + esc(p.id) + '"' + (p.id === to ? " checked" : "") + '><span><b>' + esc(p.full_name) + '</b><small>' + esc(String(p.login_id || "").toUpperCase() + " \u00B7 " + nBills(h.length) + " in hand" + (day ? " \u00B7 " + day + " on this day" : "") + (was(p) ? " \u00B7 checked this project before" : "")) + '</small></span><i>' + pills + '</i></label>'; }).join("");
+    $("asgPp").querySelectorAll("input").forEach(x => x.onchange = () => { to = x.value; hed = true; people(); $("asgPp").querySelector("input:checked").focus(); });
+  };
+  const days = () => {
+    const l = [1, 2, 3, 4].map(k => isoAdd(todayStr(), k)), out = !l.includes(date); show($("asgDw"), other || out);
+    $("asgDs").innerHTML = l.map(d => { const off = wday(d) === "Fri"; return '<button type="button" data-d="' + d + '" aria-pressed="' + (d === date) + '"' + (off ? " disabled" : "") + '><span>' + wday(d) + '</span><b>' + (off ? d.slice(8) + " off" : d.slice(8) + "-" + d.slice(5, 7)) + '</b></button>'; }).join("") + '<button type="button" id="asgCal" class="cal" aria-label="Other date" title="Other date" aria-pressed="' + out + '">' + ico("cal", 20) + '</button>';
+    $("asgDs").querySelectorAll("[data-d]").forEach(x => x.onclick = () => { other = false; $("asgDate").value = x.dataset.d; moved(); }); $("asgCal").onclick = () => { other = true; show($("asgDw"), true); $("asgDate").focus(); };
+  };
+  const moved = () => { date = $("asgDate").value; if(o.to) $("asgZ").textContent = wday(date, true) + ", " + dmy(date); days(); if(!hed) to = pick(); people(); };
+  const bills = () => {
+    const l = chosen(), old = l.map(b => olderOpen(b, all).filter(x => !l.some(y => y.id === x.id))[0]).filter(Boolean);
+    $("asgOld").innerHTML = old.length ? '<div class="warnbox">The ' + esc([...new Set(old.map(x => raName(x) + " (" + x.trade + ")"))].join(", ")) + ' is not checked yet. Bills of one Work Order are checked oldest first, so the later bill can be started only after it.</div>' : '';
+    $("asgOk").querySelector("span").textContent = one || !l.length ? word : word + " " + nBills(l.length); $("asgOk").disabled = !l.length;
+  };
+  $("asgDate").addEventListener("change", () => { if($("asgDate").value){ other = true; moved(); } });
+  $("pnBody").querySelectorAll("[data-ab]").forEach(x => x.onchange = () => { x.checked ? on.add(x.dataset.ab) : on.delete(x.dataset.ab); bills(); people(); });
+  $("asgNo").onclick = closePanel; people(); days(); bills();
+  $("asgOk").onclick = async () => {
+    const p = ppl.find(x => x.id === to), day = $("asgDate").value, l = chosen(), note = $("asgNote").value.trim(), ok = $("asgOk"); if(!p || !day || !l.length){ toast("Choose the checker and the date"); return; }
+    ok.disabled = true; let done = 0, gone = 0;
+    try{
+      if(!(await asgWarn([p], day, l.length, all.filter(x => !l.some(f => f.id === x.id))))) return;
+      for(const b of l){   /* the bill as it is now: started, returned or assigned by someone else meanwhile = left alone */
+        const { data } = await sb.from("bills").select("*").eq("id", b.id), f = (data || [])[0], k = x => [(asgOf(x) || {}).to, (asgOf(x) || {}).date, chkStarted(x)].join("|");
+        if(!f || f.status !== "submitted" || retWait(f) || k(f) !== k(b)){ gone++; continue; }
+        Object.assign(b, f); if(await assignSave(b, p, day, note, l.length === 1)) done++;
+      }
+      if(done && l.length > 1) await notifyUser(p.id, done + (done === 1 ? " bill is" : " bills are") + " assigned to you \u00B7 check date " + dmy(day) + (note ? " \u00B7 \u201C" + note + "\u201D" : ""));
+    }finally{ ok.disabled = false; }
+    if(!done && !gone) return;
+    closePanel(); if(done) toast("\u2713 " + (l.length > 1 ? done + " assigned" : "Assigned") + " to " + p.full_name + " for " + dmy(day));
+    if(gone) await uiAlert(nBills(gone) + (gone === 1 ? " was" : " were") + " changed by someone else meanwhile and not assigned now. The list is read again.");
+    if(after) after();
+  };
+}
+
+/* ================= Sectional In-Charge: Program = which checker is at which project on which day (claude/sectional-incharge-plan.md, S2).
+   Everything is read from the bills (chk.asg, chk.asg_hist, rets) and the leave days; a date or checker is changed by the Assign panel only ================= */
+const isoAdd = (iso, n) => { const d = new Date(iso + "T12:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); };
+const satOf = iso => isoAdd(iso, -((new Date(iso + "T12:00").getDay() + 1) % 7)), dShort = iso => iso.slice(8) + "-" + iso.slice(5, 7);
+let pg = { v:"week", w:"", d:"", m:"" }, pgV = [];   /* v: week / month, w: first Saturday shown, d: chosen day, m: month */
+/* tone of a state, the most urgent first */
+const PG_T = { Late:"stop", Stuck:"red", Returned:"amb", Checking:"blu", Reopened:"blu", "FR pending":"blu", Paused:"", Assigned:"", Done:"grn" }, PG_O = Object.keys(PG_T);
+const pgLive = v => v.b.status === "submitted" && !retWait(v.b) && !v.old;
+/* one visit = one bill at its programmed date; a bill sent back to the project leaves its earlier visit as "Returned" */
+function pgRead(){
+  pgV = []; const put = (b, a, s, old) => { if(a && a.date && !pgV.some(v => v.b === b && v.to === a.to && v.date === a.date)) pgV.push({ b, to:a.to, name:a.to_name || "", date:a.date, s, old }); };
+  sicBills().forEach(b => {
+    const a = asgOf(b); if(a && OV_HO.includes(b.status)) put(b, a, b.status === "submitted" ? ovState(b)[0] : "Done");
+    (b.rets || []).forEach(r => { if(r.state === "accepted") put(b, ((b.chk || {}).asg_hist || []).filter(h => String(h.at || "") <= String(r.at || "")).pop(), "Returned", true); });
+  });
+}
+const pgPick = f => pgV.filter(f).sort((x, y) => x.date.localeCompare(y.date) || prjName(x.b.project_id).localeCompare(prjName(y.b.project_id)));
+function pgGroups(l){ const g = new Map(); l.forEach(v => { const k = [v.to, v.date, v.b.project_id].join("|"); if(!g.has(k)) g.set(k, []); g.get(k).push(v); }); return [...g]; }
+const pgWorst = l => PG_O.find(s => l.some(v => v.s === s)) || "Assigned";
+const pgState = l => { const S = PG_O.filter(s => l.some(v => v.s === s)); return S.length < 2 ? S[0] : S.map(s => l.filter(v => v.s === s).length + " " + s.toLowerCase()).join(", "); };
+/* the checkers of his projects, and anyone else who still has a visit in these days */
+function pgPeople(from, to){
+  const L = teamPpl.slice(); pgV.forEach(v => { if(!L.some(p => p.id === v.to) && v.to && (pgLive(v) || (v.date >= from && v.date <= to))) L.push({ id:v.to, full_name:v.name }); }); return L;
+}
+const pgSpan = () => { if(pg.v === "week") return [pg.w, isoAdd(pg.w, 12)]; const [y, m] = pg.m.split("-").map(Number); return [pg.m + "-01", pg.m + "-" + p2(new Date(y, m, 0).getDate())]; };
+const pgWeeks = () => { const [a, z] = pgSpan(), L = []; for(let d = satOf(a); d <= z; d = isoAdd(d, 7)) L.push(d); return L; };
+const pgWeekName = w => { const t = satOf(todayStr()); return w === t ? "This week" : w === isoAdd(t, 7) ? "Next week" : w === isoAdd(t, -7) ? "Last week" : "Week from " + dmy(w); };
+function pgDay(){ if(pg.d >= pg.w && pg.d <= isoAdd(pg.w, 13)) return pg.d; const t = todayStr(); if(t < pg.w || t > isoAdd(pg.w, 13)) return pg.w; return wday(t) === "Fri" && !pgV.some(v => v.date === t) && isoAdd(t, 1) <= isoAdd(pg.w, 13) ? isoAdd(t, 1) : t; }
+
+async function showProg(){
+  const y = uStep === "prog" ? scBody().scrollTop : 0, fresh = !$("pgBox").firstChild; closePanel();
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x === $("rtProg")));
+  showUser("prog"); if(fresh) $("pgBox").innerHTML = xBanner({ t:"Program", s:"Loading..." });
+  if(!pg.w) pg.w = satOf(todayStr()); if(!pg.m) pg.m = todayStr().slice(0, 7);
+  try{ await ovLoad(); }catch(e){ if(uStep === "prog") $("pgBox").innerHTML = xBanner({ t:"Program", s:"Could not load: " + e.message }); return; }
+  if(uStep === "prog"){ pgPaint(); scBody().scrollTop = y; }
+  refreshNc().then(() => { if(uStep === "prog") paintCol(); });
+}
+const pgBtn = ([k, l], text) => '<button type="button" class="pgv ' + PG_T[pgWorst(l)] + '" data-pv="' + esc(k) + '"><b>' + esc(prjName(l[0].b.project_id) + (text || "")) + '</b><span>' + esc(nBills(l.length) + " \u00B7 " + pgState(l)) + '</span></button>';
+const pgPlus = (id, d, t) => '<button type="button" class="pgp" data-pa="' + esc(id + "|" + d) + '" aria-label="Add a visit, ' + esc(dmy(d)) + '">' + ico("plus", 16) + (t ? '<span>' + t + '</span>' : '') + '</button>';
+const pgWait = () => asGroups(waitList()).map(g => { const n = g.l.length, f = g.l.filter(b => b.is_final).length; return '<button type="button" class="pgc" data-pc="' + esc(g.pid) + '">' + esc(prjName(g.pid) + " \u00B7 " + n + (!f ? "" : f === n ? " Final" : " (" + f + " Final)")) + '</button>'; }).join("");
+function pgPaint(){
+  pgRead(); const box = $("pgBox"), today = todayStr(), [from, to] = pgSpan(), wait = waitList();
+  let h = xBanner({ t:"Program", s:(pg.v === "week" ? dmy(from) + " to " + dmy(to) : monthName(pg.m)) + " \u00B7 Friday closed" }) +
+    '<section class="xcd xtb pgt"><div class="xseg"><button type="button" data-pw="week" class="' + (pg.v === "week" ? "on" : "") + '" aria-pressed="' + (pg.v === "week") + '">Week</button><button type="button" data-pw="month" class="' + (pg.v === "month" ? "on" : "") + '" aria-pressed="' + (pg.v === "month") + '">Month</button></div>' +
+    '<div class="pgn">' + xBtn("", "", "left", 'data-pn="-1"', "Earlier") + xBtn("Today", "", "", 'data-pn="0"') + xBtn("", "", "right", 'data-pn="1"', "Later") + '</div>' + xBtn("Print", "", "print", 'id="pgPrint"') + xBtn("Copy as text", "", "dup", 'id="pgCopy"') + '</section>';
+  const late = pgGroups(pgPick(v => pgLive(v) && v.date < from)), old = from <= today && late.length > 0;
+  const chips = '<section class="xcd pgw"><div><b>Not assigned: ' + wait.length + '</b>' + pgWait() + '</div>' +
+    (old ? '<div class="pge"><b>From before ' + esc(dmy(from)) + ':</b>' + late.map(([k, l]) => '<button type="button" class="pgc ' + PG_T[pgWorst(l)] + '" data-pv="' + esc(k) + '">' + esc(prjName(l[0].b.project_id) + " \u00B7 " + pgState(l) + ", " + dShort(l[0].date)) + '</button>').join("") + '</div>' : '') + '</section>';
+  if(pg.v === "week") h += '<div class="pgwk">' + chips + pgTable(pg.w, wait.length) + pgTable(isoAdd(pg.w, 7), wait.length) + '</div><div class="pgph">' + pgPhone(wait.length) + '</div>';
+  else h += pgMonth() + chips;
+  box.innerHTML = h; const again = () => showProg(), find = k => pgV.filter(v => [v.to, v.date, v.b.project_id].join("|") === k);
+  box.querySelectorAll("[data-pw]").forEach(x => x.onclick = () => { const v = x.dataset.pw; if(v === pg.v) return; if(v === "month") pg.m = pgDay().slice(0, 7); else { pg.d = ""; pg.w = satOf(pg.m === today.slice(0, 7) ? today : pg.m + "-01"); } pg.v = v; pgPaint(); });
+  box.querySelectorAll("[data-pn]").forEach(x => x.onclick = () => { const n = +x.dataset.pn; pg.d = ""; if(!n){ pg.w = satOf(today); pg.m = today.slice(0, 7); } else if(pg.v === "week") pg.w = isoAdd(pg.w, 7 * n); else pg.m = monthShift(pg.m, n); pgPaint(); });
+  box.querySelectorAll("[data-pd]").forEach(x => x.onclick = () => { const m = pg.v === "month"; pg.d = x.dataset.pd; if(m){ pg.v = "week"; pg.w = satOf(pg.d); } pgPaint(); if(m) scBody().scrollTop = 0; });
+  box.querySelectorAll("[data-pc]").forEach(x => x.onclick = () => asgPanel(waitList().filter(b => String(b.project_id) === x.dataset.pc), again));
+  box.querySelectorAll("[data-pa]").forEach(x => x.onclick = () => { const [id, d] = x.dataset.pa.split("|"); asgPanel(waitList(), again, { to:id, date:d }); });
+  box.querySelectorAll("[data-pv]").forEach(x => x.onclick = () => pgVisit(find(x.dataset.pv)));
+  $("pgPrint").onclick = pgPrint; $("pgCopy").onclick = pgCopy;
+  const c = box.querySelector(".pgch .on"); if(c) c.parentNode.scrollLeft = c.offsetLeft - c.parentNode.offsetLeft - 65;
+  paintCol();
+}
+/* one week, checker x day; a Friday stays narrow and closed unless a visit was given by hand */
+function pgTable(w, wait){
+  const today = todayStr(), D = [0, 1, 2, 3, 4, 5, 6].map(k => isoAdd(w, k)), V = pgPick(v => v.date >= w && v.date <= D[6]), fri = V.some(v => v.date === D[6]);
+  const cell = (p, d, k) => { const l = V.filter(v => v.to === p.id && v.date === d), lv = leaveOf(p.id, d);
+    return (lv && (k < 6 || fri) ? '<div class="pgl">Leave</div>' : "") + pgGroups(l).map(g => pgBtn(g)).join("") + (l.length || (lv && (k < 6 || fri)) ? "" : k === 6 ? '<div class="pgf"></div>' : wait && d >= today ? pgPlus(p.id, d) : ""); };
+  return '<section class="xcd pgs"><h2>' + esc(pgWeekName(w)) + '</h2><table class="pgtb' + (fri ? " fri" : "") + '"><thead><tr><th scope="col">Checker</th>' + D.map((d, k) => '<th scope="col" class="' + (d === today ? "now" : d === pg.d ? "sel" : "") + '">' + wday(d) + (k < 6 || fri ? '<b>' + dShort(d) + '</b>' : '') + (d === today ? "Today" : "") + '</th>').join("") + '</tr></thead><tbody>' +
+    (pgPeople(w, D[6]).map(p => '<tr><th scope="row">' + esc(p.full_name) + '<small>' + ovHand(p.id).length + ' in hand</small></th>' + D.map((d, k) => '<td>' + cell(p, d, k) + '</td>').join("") + '</tr>').join("") || '<tr><td colspan="8"><p class="xno">No Bill Checking Officer is given yet.</p></td></tr>') + '</tbody></table></section>';
+}
+/* phone: a row of days, then one day with every checker; on today also what he has open from earlier days */
+function pgPhone(wait){
+  const today = todayStr(), day = pgDay(), D = [...Array(14)].map((_, k) => isoAdd(pg.w, k));
+  const chips = D.map(d => { const l = pgV.filter(v => v.date === d), lt = l.filter(v => v.s === "Late").length, off = wday(d) === "Fri" && !l.length; return '<button type="button" data-pd="' + d + '" class="' + (d === day ? "on" : off ? "off" : "") + '" aria-pressed="' + (d === day) + '"><span>' + wday(d) + '</span><b>' + d.slice(8) + '</b><small>' + (off ? "Closed" : lt ? lt + " late" : l.length) + '</small></button>'; }).join("");
+  return '<div class="pgch">' + chips + '</div><section class="xcd pgdl">' + xHead(wday(day, true) + ", " + dmy(day), day === today ? '<span class="xmu">Today</span>' : "") + (pgPeople(day, day).map(p => {
+    const l = pgGroups(pgPick(v => v.to === p.id && (v.date === day || (day === today && pgLive(v) && v.date < day)))), lv = leaveOf(p.id, day);
+    return '<div class="pgx"><div><b>' + esc(p.full_name) + '</b><span>' + ovHand(p.id).length + ' in hand</span></div>' + (lv ? '<div class="pgl">On leave until ' + esc(dmy(lv.to_date)) + '</div>' : "") + l.map(g => pgBtn(g, (g[1].length === 1 ? " \u00B7 " + g[1][0].b.trade + " \u00B7 " + raName(g[1][0].b) : "") + (g[1][0].date < day ? " \u00B7 since " + dShort(g[1][0].date) : ""))).join("") +
+      (l.length || lv ? "" : wait && day >= today && wday(day) !== "Fri" ? pgPlus(p.id, day, "Add a visit") : '<p class="pgno">No visit</p>') + '</div>'; }).join("") || '<p class="xno">No Bill Checking Officer is given yet.</p>') + '</section>' +
+    '<section class="xcd pgw"><div><b>Not assigned: ' + wait + '</b>' + pgWait() + '</div></section>';
+}
+function pgMonth(){
+  const [a, z] = pgSpan(), today = todayStr(); let h = "";
+  for(let d = satOf(a); d <= z; d = isoAdd(d, 1)){
+    if(d < a){ h += '<i></i>'; continue; }
+    const l = pgV.filter(v => v.date === d), lt = l.filter(v => v.s === "Late").length, lv = teamPpl.filter(p => leaveOf(p.id, d)).length, off = wday(d) === "Fri" && !l.length;
+    h += '<button type="button" data-pd="' + d + '" class="' + (d === today ? "now " : "") + (off ? "off" : "") + '" aria-label="' + esc(dmy(d) + ", " + nBills(l.length)) + '"><b>' + (+d.slice(8)) + '</b>' + (l.length ? '<span class="xpl ' + PG_T[pgWorst(l)] + '">' + l.length + '<em>' + (l.length === 1 ? " bill" : " bills") + '</em></span>' : '') + (lt ? '<small class="bad">' + lt + ' late</small>' : '') + (lv ? '<small class="lv"><em>' + lv + ' on </em>leave</small>' : '') + '</button>';
+  }
+  return '<section class="xcd pgmo"><h2>' + esc(monthName(pg.m)) + '</h2><div class="pgm">' + ["Sat","Sun","Mon","Tue","Wed","Thu","Fri"].map(x => '<i>' + x + '</i>').join("") + h + '</div></section>';
+}
+/* one visit: its bills with their menus, other date or checker for the bills not started yet, one more bill on the same day */
+function pgVisit(l){
+  if(!l.length) return; const v = l[0], live = l.filter(pgLive).map(x => x.b), mv = live.filter(b => !chkStarted(b)), go = mv.length ? mv : live.length === 1 ? live : [], again = () => showProg();
+  const add = v.date >= todayStr() && waitList().length && teamPpl.some(p => p.id === v.to), pill = s => xPill(s, PG_T[s]);
+  openPanel(prjName(v.b.project_id) + " \u00B7 " + wday(v.date) + ", " + dmy(v.date), '<p class="asz">' + esc(v.name) + '</p><div class="asl">' + l.map(x => asRow(x.b, pill(x.s))).join("") + '</div>' +
+    (go.length || add ? '<div class="asa">' + (add ? xBtn("Add a bill", "", "plus", 'id="pgAdd"') : "") + (go.length ? xBtn("Change date or checker", "dark", "cal", 'id="pgChg"') : "") + '</div>' : ""));
+  wireRows($("pnBody"), again, b => { closePanel(); if(b.status === "draft") return sicTimeline(b); document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on")); openBillView(b, { label:"Program", back:() => showProg() }); });
+  if($("pgChg")) $("pgChg").onclick = () => asgPanel(go, again); if($("pgAdd")) $("pgAdd").onclick = () => asgPanel(waitList(), again, { to:v.to, date:v.date });
+}
+/* A4 paper: the weeks on the screen, or every week of the month */
+function pgPrint(){
+  const img = document.querySelector("#hLogo img"), cell = (p, d) => (leaveOf(p.id, d) ? '<em>On leave</em>' : '') + pgGroups(pgPick(v => v.to === p.id && v.date === d)).map(([, l]) => '<div><b>' + esc(prjName(l[0].b.project_id)) + '</b><br>' + l.map(v => esc(v.b.trade + " " + raName(v.b) + (v.b.is_final ? " (Final)" : "") + (v.s === "Assigned" ? "" : ": " + v.s))).join("<br>") + '</div>').join("");
+  const [from, to] = pgSpan(), t = todayStr(), old = from <= t && t <= isoAdd(to, 1) ? pgGroups(pgPick(v => pgLive(v) && v.date < from)) : [], html = '<div class="pgpr"><header>' + (img ? '<img src="' + img.src + '" alt="">' : '') + '<div><h1>Program of bill checks</h1><p>' + esc((pg.v === "week" ? dmy(from) + " to " + dmy(to) : monthName(pg.m)) + " \u00B7 Sectional In-Charge: " + me.full_name + " \u00B7 printed " + dmy(t)) + '</p></div></header>' +
+    (old.length ? '<p>Not finished from earlier days: ' + old.map(([, l]) => esc(l[0].name + ", " + prjName(l[0].b.project_id) + " " + l.map(v => v.b.trade + " " + raName(v.b)).join(", ") + " (" + dmy(l[0].date) + ", " + pgState(l) + ")")).join("; ") + '</p>' : '') +
+    pgWeeks().map(w => { const D = [0, 1, 2, 3, 4, 5, 6].map(k => isoAdd(w, k)), V = pgV.filter(v => v.date >= w && v.date <= D[6]), n = V.some(v => v.date === D[6]) ? 7 : 6;
+      return '<section><h2>' + esc(dmy(w) + " to " + dmy(D[n - 1])) + '</h2><table><thead><tr><th>Checker</th>' + D.slice(0, n).map(d => '<th>' + wday(d) + ' ' + dShort(d) + '</th>').join("") + '</tr></thead><tbody>' + pgPeople(w, D[6]).map(p => '<tr><th>' + esc(p.full_name) + '</th>' + D.slice(0, n).map(d => '<td>' + cell(p, d) + '</td>').join("") + '</tr>').join("") + '</tbody></table></section>'; }).join("") + '</div>';
+  pgPaper(html);
+}
+function pgPaper(html){   /* A4 landscape, also for All Bills */
+  let pa = $("printArea"); if(!pa){ pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa); }
+  pa.innerHTML = html; pa.classList.add("prg"); try{ window.print(); }catch(_){} setTimeout(() => { pa.classList.remove("prg"); pa.innerHTML = ""; }, 500);
+}
+/* text for a message: what is still to be done, from today on (an earlier week: all of it) */
+function pgText(){
+  const [a, to] = pgSpan(), t = todayStr(), from = t > a && t <= to ? t : a, now = from >= t || (t > a && t <= to), row = ([, l]) => l[0].name + ": " + prjName(l[0].b.project_id) + " - " + l.map(v => v.b.trade + " " + raName(v.b) + (v.b.is_final ? " (Final)" : "") + (v.s === "Assigned" ? "" : ", " + v.s.toLowerCase())).join("; ");
+  const out = ["Program of bill checks", dmy(from) + " to " + dmy(to)], late = now ? pgGroups(pgPick(v => pgLive(v) && v.date < t)) : []; let n = 0;
+  if(late.length){ out.push("", "Not finished from earlier days"); late.forEach(g => { out.push(row(g) + " (" + dmy(g[1][0].date) + ")"); n++; }); }
+  for(let d = from; d <= to; d = isoAdd(d, 1)){ const g = pgGroups(pgPick(v => v.date === d && (!now || pgLive(v)))), lv = teamPpl.filter(p => leaveOf(p.id, d)); if(!g.length && (!lv.length || wday(d) === "Fri")) continue; out.push("", wday(d, true) + ", " + dmy(d)); g.forEach(x => { out.push(row(x)); n++; }); if(lv.length) out.push("On leave: " + lv.map(p => p.full_name).join(", ")); }
+  if(!n) out.push("", "No visit is programmed."); return out.join("\n");
+}
+async function pgCopy(){
+  const s = pgText(); let ok = false; try{ await navigator.clipboard.writeText(s); ok = true; }catch(_){}
+  if(!ok){ const x = document.createElement("textarea"); x.value = s; x.style.cssText = "position:fixed;opacity:0"; document.body.append(x); x.select(); try{ ok = document.execCommand("copy"); }catch(_){} x.remove(); }
+  if(ok) return toast("\u2713 Program copied"); openPanel("Program as text", '<textarea class="asi" id="pgTx" rows="14" readonly aria-label="Program as text"></textarea>'); $("pgTx").value = s; $("pgTx").select();
+}
+$("rtProg").onclick = () => showProg();
+
+/* ================= Sectional In-Charge: All Bills = every bill except drafts, where it is now and for how many days (claude/sectional-incharge-plan.md, S3).
+   Display only: states and dates come from the bill, its signatures and events (ovRoute, ovState); the menu of a bill is sicMenu ================= */
+const RG_COLS = "id,project_id,trade,ra_no,is_final,status,calc,wo_snap,chk,ret,rets,hold,con_sign,inch_sign,chk_sign,rate_sign,apr_sign,created_at,updated_at,sent_at,submitted_at";   /* not the Summary Book and the stored sheet; a bill is read whole when it is opened */
+const RG_G = { com:["Coming", "proj"], sec:["In the section", "check"], aft:["After check", "doc"], app:["Approved", "shield"] };
+const rgF0 = () => ({ q:"", m:"", p:"", t:"", c:"", f:"", k:"", g:"", s:"" });   /* m: "" = this month, else 2026-11 or "all"; c: checker, f: contractor, k: run / fin, g: stat card, s: one state */
+let rgF = rgF0(), rgO = "", rgMax = 30, rgD = [];
+const rgSpot = () => ({ f:Object.assign({}, rgF), o:rgO, n:rgMax });
+const rgDay = t => { const s = ovDk(t).slice(0, 10); return s.slice(0, 4) === todayStr().slice(0, 4) ? dShort(s) : dmy(s); };   /* 24-12, with the year when it is another year */
+const rgAt = s => rgDay(s + "T12:00:00Z"), rgAppr = b => (b.apr_sign || {}).at || b.updated_at, rgMon = s => ovDk(s).slice(0, 7);
+/* where a bill is: g = stat card, t / k = pill, w = with whom, at = there since, o = place in the list */
+function rgWhere(b){
+  const s = b.status, a = asgOf(b), c = b.chk || {}, by = (b.chk_sign || {}).name, ckd = by ? "Checked by " + by : "", ag = x => ageDays(x);
+  if(s === "inch" || s === "contractor"){ const at = s === "inch" ? b.sent_at || b.submitted_at : (b.inch_sign || {}).at || b.submitted_at; return { g:"com", t:"Coming", k:"", w:s === "inch" ? "With Project In-Charge" : "With contractor", d:ag(at), o:0 }; }
+  if(s === "approved") return { g:"app", t:"Approved", k:"grn", w:ovDay(rgAppr(b)), d:null, o:13 };
+  if(s === "checked") return { g:"aft", t:"Rate Checker", k:"blu", w:ckd, d:ag((b.chk_sign || {}).at || c.done_at), o:10 };
+  if(s === "rated") return onHold(b) ? { g:"aft", t:"On hold", k:"red", w:"With Approver", d:ag(b.hold.at), o:11 } : { g:"aft", t:"Approver", k:"blu", w:ckd, d:ag((b.rate_sign || {}).at), o:12 };
+  const [t, k] = ovState(b), z = (w, at, o, d) => ({ g:"sec", t, k:t === "Returned" ? "amb" : k, w, d:d == null ? ag(at) : d, o }), n = a ? a.to_name : "";
+  return ({ "Not assigned":() => z(cameAgain(b) ? "Came again" : "", recAt(b), 1), Late:() => z(n + " \u00B7 " + rgAt(a.date), a.date + "T00:00", 2), Stuck:() => z(n, "", 3, stuckDays(b)), Assigned:() => z(n + " \u00B7 " + rgAt(a.date), a.at, 4),
+    Checking:() => z(n, c.started_at, 5), "FR pending":() => z(n, c.ready.at || c.started_at, 6), Reopened:() => z(n, c.done_at || c.first_done_at, 7), Paused:() => z(n, c.pause.at, 8), Returned:() => z("Waiting for project", b.ret.at, 9) }[t] || (() => z(n, recAt(b), 5)))();
+}
+/* one line of the register: the bill, its state, its months, its checker and its contractor */
+function rgRead(){
+  const way = new Map(ovD.R.map(r => [r.b.id, r.mv]));
+  rgD = sicBills().filter(b => b.status !== "draft").map(b => {
+    const w = rgWhere(b), a = asgOf(b), c = b.chk_sign || {}, firm = firmOf(b), mv = way.get(b.id) || [], last = k => (mv.filter(x => x.k === k).pop() || {}).t || "";
+    return { b, w, firm, ck:a ? a.to : c.name ? "n:" + c.name : "", cn:a ? a.to_name : c.name || "", wo:(b.wo_snap || {}).wo_no || "", rec:last("rec"), chk:last("chk"), from:rgMon(ovD.sent.get(String(b.id)) || b.submitted_at || b.created_at), to:b.status === "approved" ? rgMon(rgAppr(b)) : "9999-99" };
+  }).sort((x, y) => x.w.o - y.w.o || (y.w.d || 0) - (x.w.d || 0) || String(rgAppr(y.b)).localeCompare(String(rgAppr(x.b))));
+}
+/* a month = the bills that were on their way in it: sent by its end and not approved before it */
+const rgIn = x => { const m = rgF.m || ovD.now; return m === "all" || (x.from <= m && x.to >= m); };
+function rgHit(x){
+  const f = rgF, b = x.b, hay = [prjName(b.project_id), pcode(prjInfo(b.project_id)), b.trade, billName(b), x.firm, x.wo, x.cn, x.w.t, x.w.w].join(" ").toLowerCase();
+  return rgIn(x) && (!f.p || String(b.project_id) === f.p) && (!f.t || b.trade === f.t) && (!f.c || x.ck === f.c) && (!f.f || x.firm === f.f) && (!f.k || (f.k === "fin") === !!b.is_final) && f.q.toLowerCase().split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+}
+const rgAny = () => Object.keys(rgF).some(k => k !== "m" && rgF[k]);
+const rgList = () => rgD.filter(x => rgHit(x) && (!rgF.g || x.w.g === rgF.g) && (!rgF.s || x.w.t === rgF.s));
+const rgMn = () => rgF.m === "all" ? "" : " in " + (rgF.m && rgF.m.slice(0, 4) !== ovD.now.slice(0, 4) ? monthName(rgF.m) : ovMn(rgF.m || ovD.now));
+
+async function showReg(spot, back){
+  const y = uStep === "reg" ? scBody().scrollTop : 0, box = $("rgBox"), fresh = !box.firstChild; closePanel();
+  if(spot){ rgF = Object.assign(rgF0(), spot.f); rgO = spot.o || ""; rgMax = spot.n || 30; }
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x === $("rtAll")));
+  showUser("reg"); if(fresh) box.innerHTML = xBanner({ t:"All Bills", s:"Loading..." });
+  try{ await ovLoad(RG_COLS); }catch(e){ if(uStep === "reg") box.innerHTML = xBanner({ t:"All Bills", s:"Could not load: " + e.message }); return; }
+  if(uStep !== "reg") return;
+  rgRead(); rgPaint(); scBody().scrollTop = y;
+  const o = back && box.querySelector(".rgr.on"); if(o) o.scrollIntoView({ block:"center" });
+  refreshNc().then(() => { if(uStep === "reg") paintCol(); });
+}
+function rgPaint(){
+  const box = $("rgBox"), uniq = f => [...new Map(rgD.map(f).filter(x => x[0]))].sort((x, y) => String(x[1]).localeCompare(String(y[1]))), months = [];
+  for(let m = ovD.now, a = rgD.reduce((l, x) => x.from < l ? x.from : l, m); m >= a && months.length < 60; m = monthShift(m, -1)) months.push([m === ovD.now ? "" : m, monthName(m)]);
+  const sel = (k, all, l) => { if(rgF[k] && !l.some(o => o[0] === rgF[k])) rgF[k] = ""; return '<select data-rf="' + k + '" aria-label="' + esc(all || "Month") + '">' + (all ? [["", all]] : []).concat(l).map(([v, t]) => '<option value="' + esc(v) + '"' + (v === rgF[k] ? " selected" : "") + '>' + esc(t) + '</option>').join("") + '</select>'; };
+  box.innerHTML = '<div id="rgTop"></div><section class="xcd xtb rgtb"><div>' + xSearch("rgQ", "Project, contractor, W/O No.", rgF.q) + xBtn("Export", "", "save", 'id="rgEx"', "Export: Excel or print") + '</div><div class="rgsl">' +
+    sel("m", "", months.concat([["all", "All months"]])) + sel("p", "All projects", uniq(x => [String(x.b.project_id), prjName(x.b.project_id)])) + sel("t", "All trades", uniq(x => [x.b.trade, x.b.trade])) + sel("c", "All checkers", uniq(x => [x.ck, x.cn])) + sel("f", "All contractors", uniq(x => [x.firm, x.firm])) + sel("k", "Running + Final", [["run", "Running"], ["fin", "Final"]]) +
+    '</div></section><section class="xcd rgl" id="rgList"></section>';
+  box.querySelectorAll("[data-rf]").forEach(x => x.onchange = () => { rgF[x.dataset.rf] = x.value; rgNew(); });
+  $("rgQ").oninput = () => { rgF.q = $("rgQ").value; clearTimeout(rgPaint.t); rgPaint.t = setTimeout(() => { if(uStep === "reg") rgNew(); }, 180); };
+  $("rgEx").onclick = () => { const r = $("rgEx").getBoundingClientRect(); popMenu(r.right - 220, r.bottom + 4, [{ label:"Excel", run:rgExcel }, { label:"Print or PDF (A4)", run:rgPrint }]); };
+  rgDraw(); paintCol();
+}
+function rgNew(){ rgMax = 30; rgO = ""; rgDraw(); }
+function rgDraw(){
+  const M = rgD.filter(rgIn), H = rgD.filter(rgHit), L = rgList(), n = g => H.filter(x => x.w.g === g), c = (l, t) => l.filter(x => x.w.t === t).length, S = { com:n("com"), sec:n("sec"), aft:n("aft"), app:n("app") }, re = c(S.sec, "Reopened"), ho = c(S.aft, "On hold"), T = { com:"", sec:S.sec.length ? "amb" : "", aft:"blu", app:"grn" };
+  const sub = { com:"From projects", sec:re ? re + " reopened" : "Not checked yet", aft:ho ? ho + " on hold" : "Rates and approval", app:rgF.m === "all" ? "In all months" : (t => t[0].toUpperCase() + t.slice(1))(rgMn().trim().replace(/^in /, rgF.m ? "since " : "in ")) };
+  $("rgTop").innerHTML = xBanner({ t:"All Bills", s:(H.length < M.length ? H.length + " of " : "") + nBills(M.length) + rgMn(), stats:xStats(Object.keys(RG_G).map(k => ({ k, i:RG_G[k][1], l:RG_G[k][0], n:S[k].length, s:sub[k], t:T[k] })), rgF.g) });
+  $("rgTop").querySelectorAll("[data-st]").forEach(x => x.onclick = () => { rgF.g = rgF.g === x.dataset.st ? "" : x.dataset.st; rgF.s = ""; rgNew(); });
+  /* a stat card opens its single states */
+  const st = rgF.g ? [...new Set(S[rgF.g].map(x => x.w.t))] : [], chips = st.length > 1 || rgF.s ? '<div class="rgch">' + st.map(t => '<button type="button" class="pgc" data-rs="' + esc(t) + '" aria-pressed="' + (rgF.s === t) + '">' + esc(t + " \u00B7 " + c(S[rgF.g], t)) + '</button>').join("") + '</div>' : "";
+  const box = $("rgList"), more = L.length - rgMax, cx = (box.querySelector(".rgch") || {}).scrollLeft;
+  box.innerHTML = xHead("Bills", '<span class="xmu">Showing ' + Math.min(rgMax, L.length) + " of " + L.length + '</span>' + (rgAny() ? xLink("Clear filters", 'id="rgClr"') : "")) + chips + (L.length ? '<div class="rgh" aria-hidden="true"><span>Project and bill</span><span>Contractor</span><span>Where it is now</span><span>Days</span><span>Say (Tk)</span></div>' + L.slice(0, rgMax).map(rgRow).join("") : '<p class="xno">' + ico("search", 18) + 'No bill matches.</p>') +
+    (more > 0 ? '<div class="rgm">' + xBtn("Show " + Math.min(30, more) + " more", "soft", "down", 'id="rgMo"') + '</div>' : "");
+  if(cx && box.querySelector(".rgch")) box.querySelector(".rgch").scrollLeft = cx;
+  if($("rgClr")) $("rgClr").onclick = () => { rgF = Object.assign(rgF0(), { m:rgF.m }); rgMax = 30; rgO = ""; rgPaint(); };
+  if($("rgMo")) $("rgMo").onclick = () => { rgMax += 30; rgDraw(); };
+  box.querySelectorAll("[data-rs]").forEach(x => x.onclick = () => { rgF.s = rgF.s === x.dataset.rs ? "" : x.dataset.rs; rgNew(); });
+  box.querySelectorAll("[data-ro]").forEach(x => x.onclick = () => { const id = x.dataset.ro; rgO = rgO === id ? "" : id; rgDraw(); const h = $("rgList").querySelector('[data-ro="' + CSS.escape(id) + '"]'); h.focus({ preventScroll:true }); h.parentElement.scrollIntoView({ block:"nearest" }); });
+  const bill = id => (rgD.find(x => String(x.b.id) === id) || {}).b, again = () => showReg();
+  box.querySelectorAll("[data-rb]").forEach(x => x.onclick = () => rgOpen(bill(x.dataset.rb)));
+  box.querySelectorAll("[data-rt1]").forEach(x => x.onclick = () => sicTimeline(bill(x.dataset.rt1)));
+  box.querySelectorAll("[data-rfr]").forEach(x => x.onclick = () => frSee(bill(x.dataset.rfr)));
+  box.querySelectorAll("[data-ra]").forEach(x => x.onclick = () => assignPop(bill(x.dataset.ra), again));
+  box.querySelectorAll("[data-more]").forEach(x => x.onclick = () => sicMenu(x, bill(x.dataset.more), again, () => rgOpen(bill(x.dataset.more))));
+}
+const rgDays = x => x.w.d == null ? "" : x.w.d < 1 ? "today" : dTxt(x.w.d);
+function rgRow(x){
+  const b = x.b, w = x.w, id = esc(b.id), on = rgO === String(b.id), p = esc(prjName(b.project_id)), bl = esc(b.trade + " \u00B7 " + raName(b)), tag = (b.is_final ? '<i class="asf">Final</i>' : "") + (isUrgent(b) && b.status === "submitted" ? xPill("Urgent", "stop") : ""), pill = xPill(w.t, w.k), say = (b.calc || {}).say, sy = say == null ? "" : esc(n0(say)), old = w.d > (+appSet.sic_orange || 7);
+  return '<div class="rgr' + (on ? " on" : "") + '"><button type="button" class="rgb" data-ro="' + id + '" aria-expanded="' + on + '">' +
+    '<span class="rgw"><span><span class="rgn"><b>' + p + '</b>' + tag + '</span><small>' + bl + '</small></span><span>' + esc(x.firm) + '</span><span>' + pill + (w.w ? '<small>' + esc(w.w) + '</small>' : '') + '</span><span' + (old ? ' class="bad"' : '') + '>' + (w.d == null ? "-" : w.d) + '</span><span>' + (sy || "-") + '</span></span>' +
+    '<span class="rgp"><span class="rgn"><b>' + p + '</b>' + pill + '</span><span class="rgn">' + bl + tag + '</span><small>' + esc([x.firm, sy ? "Say " + sy : ""].filter(Boolean).join(" \u00B7 ")) + '</small><small class="wh' + (old ? " bad" : "") + '">' + esc([w.w, rgDays(x)].filter(Boolean).join(" \u00B7 ")) + '</small></span></button>' + (on ? rgSteps(x) : "") + '</div>';
+}
+/* the steps of one bill: done with its day, now, still to come */
+function rgStepL(x){
+  const b = x.b, s = b.status, a = asgOf(b), w = x.w, d = t => t ? rgDay(t) : "", sent = b.sent_at || b.submitted_at;
+  if(w.g === "com") return [["Sent", 1, d(sent)], ["In-Charge", s === "inch" ? 0 : 1, s === "inch" ? "now" : d((b.inch_sign || {}).at)], ["Contractor", s === "inch" ? -1 : 0, s === "inch" ? "" : "now"], ["Head Office", -1, ""], ["Approved", -1, ""]];
+  const i = ["submitted","checked","rated","approved"].indexOf(s), wait = !i && !a, st = (k, at) => i > k ? [1, d(at)] : i === k ? [0, "now"] : [-1, ""];
+  const chk = i ? [1, d(x.chk || (b.chk_sign || {}).at)] : wait ? [-1, ""] : [0, w.t === "Checking" ? "now" : w.t === "Assigned" ? "on " + rgAt(a.date) : w.t.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())];
+  const L = [["Received", 1, d(x.rec || recAt(b))], ["Assigned", wait ? 0 : 1, wait ? "now" : a ? d(a.at) : ""], ["Checked", ...chk], ["Rate Checker", ...st(1, (b.rate_sign || {}).at)]];
+  return L.concat(s === "approved" ? [["Approved", 1, d(rgAppr(b))]] : [["Approver", ...(s === "rated" ? [0, onHold(b) ? "on hold" : "now"] : [-1, ""])], ["Approved", -1, ""]]);
+}
+function rgSteps(x){
+  const b = x.b, id = esc(b.id), live = b.status === "submitted" && !retWait(b);
+  return '<div class="rgo"><ol class="rgst">' + rgStepL(x).map(([t, k, d]) => '<li class="' + (k > 0 ? "done" : k ? "" : "now") + '"' + (k ? "" : ' aria-current="step"') + '><i></i><b>' + t + '</b><span>' + esc(d) + '</span></li>').join("") + '</ol><div class="rga">' + xBtn("Open Bill", "dark", "", 'data-rb="' + id + '"') + frLineBtn(b) + (toAssign(b) ? xBtn("Assign", "", "user", 'data-ra="' + id + '"') : "") + xBtn("Full timeline", "", "clock", 'data-rt1="' + id + '"') + (live ? moreBtn(b) : "") + '</div></div>';
+}
+/* the whole bill is read now; Back brings the same list with the same line open */
+async function rgOpen(b){
+  const { data } = await sb.from("bills").select("*").eq("id", b.id), f = (data || [])[0]; if(!f || f.status === "draft"){ await uiAlert("This bill is with the project again. The list is read again."); return showReg(); }
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on")); await openBillView(f, { label:"All Bills", back:() => showReg(null, true) });
+}
+
+/* ---------- Excel / A4 paper: every bill of the chosen filters, also those not shown yet ---------- */
+function rgExcel(){
+  const m = v => v == null ? "" : n2(v), d = t => t ? ovDay(t) : "";
+  download("all-bills-" + todayStr() + ".csv", csv([["Project","Code","Trade","Bill","Kind","Contractor","W/O No.","Where it is now","Details","Days there","Received","Checker","Check date","Checked","Rate checked","Approved","Bill amount","SD","Net payable","Say"]].concat(rgList().map(x => { const b = x.b, c = b.calc || {}, a = asgOf(b);
+    return [prjName(b.project_id), pcode(prjInfo(b.project_id)), b.trade, raName(b), b.is_final ? "Final" : "Running", x.firm, x.wo, x.w.t, b.status === "approved" ? "" : x.w.w, x.w.d == null ? "" : x.w.d, x.w.g === "com" ? "" : d(x.rec), x.cn, a ? dmy(a.date) : "", OV_HO.indexOf(b.status) > 0 ? d(x.chk) : "", ["rated","approved"].includes(b.status) ? d((b.rate_sign || {}).at) : "", b.status === "approved" ? d(rgAppr(b)) : "", m(c.total), m(c.sd), m(c.net), m(c.say)]; }))), "text/csv");
+}
+function rgPrint(){
+  const L = rgList(), img = document.querySelector("#hLogo img"), pick = [...document.querySelectorAll("#rgBox [data-rf]")].filter(x => x.value && x.dataset.rf !== "m").map(x => x.selectedOptions[0].text), f = [rgF.m === "all" ? "All months" : monthName(rgF.m || ovD.now)].concat(pick, rgF.g ? RG_G[rgF.g][0] : "", rgF.s, rgF.q.trim() ? "\u201C" + rgF.q.trim() + "\u201D" : "").filter(Boolean);
+  pgPaper('<div class="pgpr rgpr"><header>' + (img ? '<img src="' + img.src + '" alt="">' : '') + '<div><h1>All Bills</h1><p>' + esc(f.join(" \u00B7 ") + " \u00B7 " + nBills(L.length)) + '</p><p>' + esc("Sectional In-Charge: " + me.full_name + " \u00B7 printed " + dmy(todayStr())) + '</p></div></header><table><thead><tr>' + ["No.","Project","Trade","Bill","Contractor","W/O No.","Where it is now","Days","Received","Say (Tk)"].map(t => '<th>' + t + '</th>').join("") + '</tr></thead><tbody>' +
+    L.map((x, i) => '<tr>' + [i + 1, prjName(x.b.project_id), x.b.trade, raName(x.b) + (x.b.is_final ? " (Final)" : ""), x.firm, x.wo, x.w.t + (x.w.w ? ", " + x.w.w : ""), x.w.d == null ? "-" : x.w.d, x.w.g === "com" || !x.rec ? "-" : ovDay(x.rec), (x.b.calc || {}).say == null ? "-" : n0(x.b.calc.say)].map(v => '<td>' + esc(v) + '</td>').join("") + '</tr>').join("") + '</tbody></table></div>');
+}
+
+/* ================= Sectional In-Charge: Team = the work of each checker, one line opens his bills, program and month (claude/sectional-incharge-plan.md, S4A).
+   Display only. The month figures are teamStats (template.html); they come from the same moves as the Overview (ovRoute), so Checked and Returned always tie with it ================= */
+let tmO = "", tmC = null;   /* open line; month work by checker (kept until the bills are read again) */
+const tmSpot = () => ({ m:teamMonth, o:tmO });
+/* who did one move: a check = the signature on the bill (an earlier check of a bill that came again: the assignment of that time); a return = who sent it back */
+const tmAsgAt = (b, t) => { const a = asgOf(b), ok = x => x && new Date(x.at || NaN).getTime() <= t; return ok(a) ? a : ((b.chk || {}).asg_hist || []).filter(ok).pop() || a; };
+function tmWho(b, x, last){
+  const known = (id, name, role) => { const p = teamPpl.find(q => q.id === id); return { id, name:p ? p.full_name : name || "Not known", role }; }, a = tmAsgAt(b, x.t);
+  if(x.k === "chk" && last && (b.chk_sign || {}).id){
+    const s = b.chk_sign, p = teamPpl.find(q => chkBy(b, q)), h = [a].concat((b.chk || {}).asg_hist || []).find(q => q && upId(q.to_login || "") === upId(s.id));
+    return p ? known(p.id) : h ? known(h.to, s.name) : { id:"n:" + upId(s.id), name:s.name || s.id };
+  }
+  if(x.k === "back"){ const off = r => Math.abs(new Date((r.acc || {}).at || 0) - x.t), r = (b.rets || []).filter(r => r.state === "accepted").sort((p, q) => off(p) - off(q))[0]; if(r && r.by) return known(r.by, r.by_name, r.by_role); }
+  return a ? known(a.to, a.to_name) : { id:"n:", name:"Not known" };
+}
+/* the checks and the accepted returns of one month, by person; the month rule is the one of ovMonth */
+function tmWork(mon){
+  if(tmC && tmC.D === ovD && tmC.m === mon && tmC.p === teamPpl) return tmC.W;
+  const W = new Map();
+  ovD.R.forEach(r => { const last = r.mv.filter(x => x.k === "chk").pop();
+    r.mv.forEach(x => { if(x.k === "rec" || !(x.m.startsWith(mon) || (mon >= ovD.now && x.m > mon))) return;
+      const w = tmWho(r.b, x, x === last); if(!W.has(w.id)) W.set(w.id, { id:w.id, name:w.name, role:w.role, chk:[], back:[] }); else if(W.get(w.id).name === "Not known") W.get(w.id).name = w.name;
+      const at = new Date((tmAsgAt(r.b, x.t) || {}).at || x.t).getTime(), un = x === last && !(r.b.chk_sign || {}).id;   /* a check without a signature counts, but has no days */
+      W.get(w.id)[x.k].push({ b:r.b, t:x.t, d:un ? null : Math.max(0, Math.floor((x.t - at) / 864e5)) }); }); });
+  tmC = { D:ovD, m:mon, p:teamPpl, W }; return W;
+}
+/* the checkers of his projects, and anyone else who has work in this month or a bill in hand: so the lines always add up to the Overview */
+function tmPeople(){
+  const L = teamPpl.map(p => ({ id:p.id, full_name:p.full_name, login_id:p.login_id, team:true })), put = (id, n, role) => { if(id && !L.some(p => p.id === id)) L.push({ id, full_name:n || "Not known", role }); };
+  tmWork(teamMonth).forEach(w => put(w.id, w.name, w.role)); sicBills().filter(ovOpen).forEach(b => put(asgOf(b).to, asgOf(b).to_name)); return L;
+}
+async function showTeam(back){
+  const again = uStep === "pend" && $("rtTeam").classList.contains("on") && !!$("tmBox"), y = again ? scBody().scrollTop : 0, here = () => uStep === "pend" && $("rtTeam").classList.contains("on") && uRole === "sic"; closePanel();
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x === $("rtTeam")));
+  $("pdTitle").textContent = "Team"; if(!again){ showUser("pend"); $("pdMsg").textContent = ""; $("pdNote").textContent = "Loading..."; $("pdList").innerHTML = ""; }
+  try{ await ovLoad(); }catch(e){ if(here()) $("pdNote").textContent = "Could not load: " + e.message; return; }
+  if(!here()) return;
+  if(!teamMonth || teamMonth > ovD.now) teamMonth = ovD.now;
+  renderSicTeam(); scBody().scrollTop = y;
+  const o = back === true && $("tmBox").querySelector("tr.on"); if(o) o.scrollIntoView({ block:"center" });
+  refreshNc().then(() => { if(here()) paintCol(); });
+}
+/* one bill in a list: opens the bill, "..." = the same menu as everywhere */
+const tmLine = (b, sub, pill, i, tone) => '<div class="ovr"><button type="button" class="xrb" data-hob="' + esc(b.id) + '">' + xRow(i || (b.is_final ? "flag" : "doc"), [prjName(b.project_id), b.trade, raName(b)].join(" \u00B7 ") + (b.is_final ? " & Final" : ""), sub, pill, tone) + '</button>' + moreBtn(b) + '</div>';
+function tmNow(b){
+  const c = b.chk || {}, a = asgOf(b), ask = propOpen(b), n = () => chkProg(b).replace("/", " of ") + " ticked";
+  return [isUrgent(b) ? "Urgent" : "", c.reopened ? "Reopened, checked " + ovDay(c.first_done_at) : isPaused(b) ? "Paused " + ovDay(c.pause.at) + (c.pause.reason ? ": " + c.pause.reason : "") : chkReady(b) ? "Checked, FR pending" : chkStarted(b) ? "Started " + (c.early ? "early " : "") + ovDay(c.started_at) + " \u00B7 " + n() + (ovStuck(b) ? " \u00B7 stuck for " + dTxt(stuckDays(b)) : "") : "Program " + dmy(a.date) + " \u00B7 not started", ask ? "New date asked: " + dmy(ask.date) : ""].filter(Boolean).join(" \u00B7 ");
+}
+const tmHand = id => ovHand(id).sort((x, y) => PG_O.indexOf(ovState(x)[0]) - PG_O.indexOf(ovState(y)[0]) || asgOf(x).date.localeCompare(asgOf(y).date));
+const tmFlag = l => { const a = l.filter(ovLate).length, s = l.filter(ovStuck).length; return [a ? a + " late" : "", s ? s + " stuck" : ""].filter(Boolean).join(", "); };
+const tmMn = () => (teamMonth.slice(0, 4) === ovD.now.slice(0, 4) ? ovMn(teamMonth) : monthName(teamMonth));
+function tmOpen(b){
+  if(b.status === "draft") return sicTimeline(b);   /* a draft belongs to the project: only its history */
+  closePanel(); document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on")); openBillView(b, { label:"Team", back:() => showTeam(true) });
+}
+function tmPanel(title, h){ openPanel(title, h || '<p class="xno">' + ico("check", 18) + 'No bill here.</p>'); wireRows($("pnBody"), () => showTeam(), tmOpen); }
+/* the bills behind a number: id = one checker, "" = all */
+function tmList(k, id){
+  const P = tmPeople(), who = P.find(p => p.id === id), t = who ? who.full_name + " \u00B7 " : "", nm = n => who ? "" : n + " \u00B7 ";
+  if(k === "chk"){ const l = []; tmWork(teamMonth).forEach(w => { if(!who || w.id === id) w.chk.forEach(x => l.push([x, w.name])); }); l.sort((x, y) => x[0].t - y[0].t);
+    return tmPanel(t + "Checked in " + tmMn() + " \u00B7 " + nBills(l.length), l.map(([x, n]) => tmLine(x.b, nm(n) + "Checked " + ovDay(x.t) + ((x.b.calc || {}).say != null ? " \u00B7 Say " + n2(x.b.calc.say) : ""), ovPill(x.b))).join("")); }
+  const l = (who ? tmHand(id) : P.flatMap(p => tmHand(p.id))).filter(b => k === "hand" || ovLate(b) || ovStuck(b));
+  tmPanel(t + (k === "hand" ? "In hand" : "Late or stuck") + " \u00B7 " + nBills(l.length), l.map(b => tmLine(b, nm(asgOf(b).to_name) + tmNow(b), ovPill(b))).join(""));
+}
+function renderSicTeam(){
+  const today = todayStr(), P = tmPeople(), S = P.map(p => [p, teamStats(p, teamMonth)]), cur = teamMonth >= ovD.now, sum = f => S.reduce((n, [, s]) => n + f(s), 0), fin = s => s.L.checks.filter(b => b.is_final).length;
+  const open = sicBills().filter(ovOpen), bad = open.filter(b => ovLate(b) || ovStuck(b)), who = [...new Set(bad.map(b => asgOf(b).to_name))], away = teamPpl.filter(p => leaveOf(p.id, today)).length, going = open.filter(chkStarted).length, held = sicBills().filter(b => b.status === "rated" && onHold(b));
+  $("pdNote").textContent = teamPpl.length + (teamPpl.length === 1 ? " Bill Checking Officer" : " Bill Checking Officers");
+  const old = $("pdSt"); if(old) old.remove();
+  document.querySelector("#uPend .rolebn").insertAdjacentHTML("beforeend", '<div id="pdSt">' + xStats([
+    { k:"all", i:"users", l:"Checkers", n:teamPpl.length, s:away ? away + " on leave" : "All at work" }, { k:"hand", i:"check", l:"In hand", n:open.length, s:going ? going + " checking" : open.length ? "None started" : "None", t:"blu" },
+    { k:"chk", i:"shield", l:"Checked", n:sum(s => s.checked), s:"In " + tmMn(), t:"grn" }, { k:"bad", i:"warn", l:"Late or stuck", n:bad.length, s:!who.length ? "None" : who.length === 1 ? who[0] : who.length + " checkers", t:bad.length ? "red" : "" }]) + '</div>');
+  $("pdSt").querySelectorAll("[data-st]").forEach(x => x.onclick = () => { if(x.dataset.st !== "all") return tmList(x.dataset.st, ""); tmO = ""; renderSicTeam(); $("tmBox").firstChild.scrollIntoView({ block:"start" }); });
+  const num = (k, p, n, l) => '<button type="button" class="ovn" data-tn="' + k + "|" + esc(p.id) + '" aria-label="' + esc(l + ", " + p.full_name + ": " + n) + '">' + n + '</button>', td = (l, v, c) => '<td data-l="' + l + '"' + (c ? ' class="' + c + '"' : '') + '>' + v + '</td>';
+  const row = ([p, s]) => { const on = tmO === p.id, h = ovHand(p.id), f = tmFlag(h), lv = leaveOf(p.id, today);
+    return '<tr class="tmr' + (on ? " on" : "") + '" data-tr="' + esc(p.id) + '"><th scope="row"><div><button type="button" class="tmn" data-to="' + esc(p.id) + '" aria-expanded="' + on + '">' + ico(on ? "down" : "right", 16) + '<b>' + esc(p.full_name) + '</b></button>' + (f || lv || !p.team ? '<span>' + (f ? xPill(f, "red") : "") + (lv ? xPill("On leave", "amb") : "") + (p.team ? "" : xPill(p.role === "sic" ? "Sectional In-Charge" : "Not in the team")) + '</span>' : '') + '</div></th>' +
+      td("In hand", num("hand", p, h.length, "In hand")) + td("Checked", num("chk", p, s.checked, "Checked")) + td("Running", s.checked - fin(s)) + td("Final", fin(s)) + td("Returned", s.returned) + td("Avg days", s.avg) + td("Reduced (Tk)", esc(n2(s.corrected)), "tk") + '</tr>' + (on ? '<tr class="tmx"><td colspan="8">' + tmMore(p, s) + '</td></tr>' : ''); };
+  const days = S.flatMap(([, s]) => s.days);
+  $("pdList").innerHTML = '<div id="tmBox"><section class="xcd"><div class="xhd ovmh"><h2>Work of each checker</h2><div class="ovmn">' + xBtn("", "", "left", 'id="tmPrev"' + (teamMonth <= ovD.first ? " disabled" : ""), "Previous month") + '<b>' + esc(monthName(teamMonth)) + '</b>' + xBtn("", "", "right", 'id="tmNext"' + (cur ? " disabled" : ""), "Next month") + xBtn("", "", "print", 'id="tmRep"', "Print the team report") + '</div></div>' +
+    (S.length ? '<table class="tmt"><thead><tr>' + ["Checker","In hand","Checked","Running","Final","Returned","Avg days","Reduced (Tk)"].map(t => '<th scope="col">' + t + '</th>').join("") + '</tr></thead><tbody>' + S.map(row).join("") + '</tbody><tfoot><tr><th scope="row">Total</th>' + [open.length, sum(s => s.checked), sum(s => s.checked - fin(s)), sum(fin), sum(s => s.returned), days.length ? (days.reduce((a, x) => a + x, 0) / days.length).toFixed(1) : "-", esc(n2(sum(s => s.corrected)))].map(v => '<td>' + v + '</td>').join("") + '</tr></tfoot></table>' : '<p class="xno">No Bill Checking Officer is given yet.</p>') + '</section>' +
+    '<div class="tmg"><div id="tmLv"></div><section class="xcd" id="tmHd">' + xHead("On hold at the Approver", '<span class="xmu">' + held.length + '</span>') + (held.map(b => { const d = ageDays(b.hold.at); return tmLine(b, [b.hold.by_name, b.hold.reason].filter(Boolean).join(": "), xPill(dTxt(d), "red"), "stop", "red"); }).join("") || '<p class="xno">' + ico("check", 18) + 'No bill is on hold.</p>') + '</section></div></div>';
+  const box = $("tmBox"), byId = id => P.find(p => p.id === id), again = () => showTeam(), go = id => { tmO = tmO === id ? "" : id; renderSicTeam(); const b = [...document.querySelectorAll("#tmBox [data-to]")].find(x => x.dataset.to === id); b.focus({ preventScroll:true }); b.closest("tr").scrollIntoView({ block:"nearest" }); };
+  box.querySelectorAll("[data-tr]").forEach(x => x.onclick = () => go(x.dataset.tr));
+  box.querySelectorAll("[data-tn]").forEach(x => x.onclick = e => { e.stopPropagation(); const i = x.dataset.tn.indexOf("|"); tmList(x.dataset.tn.slice(0, i), x.dataset.tn.slice(i + 1)); });
+  const mv = k => { teamMonth = monthShift(teamMonth, k); renderSicTeam(); };
+  $("tmPrev").onclick = () => mv(-1); $("tmNext").onclick = () => mv(1); $("tmRep").onclick = () => teamReport(S.map(([p, s]) => [p, s]), teamMonth);
+  wireRows(box, again, tmOpen);
+  box.querySelectorAll("[data-tv]").forEach(x => x.onclick = () => { pg.v = "week"; pg.w = satOf(x.dataset.tv); pg.d = x.dataset.tv; showProg(); });
+  if($("tmNote")) $("tmNote").onclick = () => tmNote(byId(tmO));
+  if($("tmGive")) $("tmGive").onclick = () => asgPanel(tmHand(tmO), again, { not:tmO });
+  lvCard($("tmLv"), again);   /* the Leave card (ui/leave.js) */
+  paintCol();
+}
+/* the open line: his bills in hand, his program (this week and all that is still to be done), the other figures of the month */
+function tmMore(p, s){
+  pgRead(); const h = tmHand(p.id), sat = satOf(todayStr()), lv = leaveOf(p.id, todayStr()), V = pgGroups(pgPick(v => v.to === p.id && (pgLive(v) || (v.date >= sat && !v.old)))), fact = (l, v) => '<div><small>' + l + '</small><b>' + v + '</b></div>';
+  return '<div class="tmo"><h3>In hand</h3>' + (h.map(b => tmLine(b, tmNow(b), ovPill(b))).join("") || '<p class="tmz">No bill in hand.</p>') +
+    '<h3>Program</h3>' + (lv ? '<p class="tmz">On leave until ' + esc(dmy(lv.to_date)) + '</p>' : '') + (V.length ? '<div class="tmp">' + V.map(([, l]) => '<button type="button" class="pgc ' + PG_T[pgWorst(l)] + '" data-tv="' + l[0].date + '">' + esc(wday(l[0].date) + " " + dShort(l[0].date) + " \u00B7 " + prjName(l[0].b.project_id) + (l.length > 1 ? " \u00B7 " + nBills(l.length) : "") + " \u00B7 " + pgState(l)) + '</button>').join("") + '</div>' : lv ? '' : '<p class="tmz">No visit from this week on.</p>') +
+    '<h3>' + esc(monthName(teamMonth)) + '</h3><div class="tmf">' + fact("Site visits", s.visits) + fact("Amount checked (Tk)", esc(n2(s.amount))) + fact("Items cut", s.cuts) + fact("Waiting for engineer now", s.waitEng) + '</div>' +
+    '<div class="rga">' + (p.team || h.length ? xBtn("Send a note", "", "msg", 'id="tmNote"') : "") + (h.length ? xBtn("Give to another", "", "swap", 'id="tmGive"') : "") + xBtn("Checked in " + tmMn() + ": " + s.checked, "", "list", 'data-tn="chk|' + esc(p.id) + '"') + '</div></div>';
+}
+/* a note about one of his bills (same as "Note to the checker": it stands in the bill's timeline too), or about his work in general */
+function tmNote(p){
+  const h = tmHand(p.id);
+  openPanel("Note to " + p.full_name, '<label class="asq" for="tmNb">About</label><select id="tmNb" class="asi"><option value="">Work in general</option>' + h.map(b => '<option value="' + esc(b.id) + '"' + (h.length === 1 ? " selected" : "") + '>' + esc(billTag(b)) + '</option>').join("") + '</select><label class="asq" for="tmNt">Note</label><textarea id="tmNt" class="asi" rows="3" maxlength="300"></textarea><div class="asa">' + xBtn("Cancel", "", "", 'id="tmNo"') + xBtn("Send", "dark", "msg", 'id="tmOk"') + '</div>');
+  $("tmNo").onclick = closePanel; $("tmNt").focus();
+  $("tmOk").onclick = async () => {
+    const t = $("tmNt").value.trim(), b = h.find(x => String(x.id) === $("tmNb").value); if(!t){ toast("Write the note first"); $("tmNt").focus(); return; }
+    $("tmOk").disabled = true; if(b) await logBillEv(b, "sicnote", t);
+    await notifyUser(p.id, "Note from " + me.full_name + (b ? " \u00B7 " + billTag(b) : "") + ": \u201C" + t + "\u201D"); closePanel(); toast("\u2713 Note sent to " + p.full_name);
+  };
+}
+
+/* ================= Sectional In-Charge: Monthly Report = one A4 sheet for a month (claude/sectional-incharge-plan.md, S4B).
+   Display only. Month figures = ovMonth (the same as on the Overview), figures of a checker = tmWork + teamStats (the same as on the Team page) ================= */
+let rpMon = "";   /* the month on the screen, "2026-12" */
+const RP_K = ["before","rec","chk","back","left"];
+/* all figures of one month; every part adds up to the month table */
+function rpRead(m){
+  const L = ovMonth(ovD.R, m, ovD.now), P = new Map(), fin = l => l.filter(x => x.b.is_final).length;
+  RP_K.forEach(k => L[k].forEach(x => { const id = String(x.b.project_id); if(!P.has(id)) P.set(id, { id, n:prjName(x.b.project_id), before:0, rec:0, chk:0, back:0, left:0 }); P.get(id)[k]++; }));
+  const T = tmWork(m), who = teamPpl.map(p => [p.id, p.full_name]);   /* every checker of his projects, also with 0; then others who checked in this month, "Not known" last */
+  [...T.values()].filter(w => w.chk.length && !teamPpl.some(p => p.id === w.id)).sort((a, b) => (a.id === "n:") - (b.id === "n:")).forEach(w => who.push([w.id, w.name]));
+  const ck = who.map(([id, n]) => { const l = (T.get(id) || { chk:[] }).chk, s = teamStats({ id }, m); return { n, chk:l.length, fin:fin(l), avg:s.avg, red:s.corrected, days:s.days }; });
+  const days = ck.flatMap(r => r.days), avg = days.length ? (days.reduce((a, x) => a + x, 0) / days.length).toFixed(1) : "-";   /* the total line = the one of the Team page */
+  const yr = [...Array(12)].map((_, i) => { const x = monthShift(m, i - 11); return { m:x, n:ovMonth(ovD.R, x, ovD.now).chk.length }; });
+  return { m, cur:m >= ovD.now, L, prj:[...P.values()].sort((a, b) => a.n.localeCompare(b.n)), ck, sum:{ chk:L.chk.length, fin:fin(L.chk), avg, red:ck.reduce((n, r) => n + r.red, 0) }, yr };
+}
+const rpRows = d => [["before", "Left from " + ovMn(monthShift(d.m, -1))], ["rec", "Received"], ["chk", "Checked"], ["back", "Sent back to project"], ["left", d.cur ? "Left now" : "Left at the end of " + ovMn(d.m)]].map(([k, t]) => [t].concat(Object.values(OV_C).map(c => d.L[k].filter(x => c[1](x.b)).length)));
+const rpYr = d => "Bills checked, " + (d.cur ? "last 12 months" : "12 months up to " + monthName(d.m));
+/* H = [column name, short name on the phone], first column left */
+function rpTable(k, H, rows, foot){
+  const tr = r => '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(v => '<td>' + esc(v) + '</td>').join("") + '</tr>';
+  return '<table class="rpt ' + k + '"><thead><tr>' + H.map(([l, s]) => '<th scope="col">' + (s ? '<span class="rpl">' + l + '</span><span class="rps">' + s + '</span>' : l) + '</th>').join("") + '</tr></thead><tbody>' + rows.map(tr).join("") + '</tbody>' + (foot ? '<tfoot>' + tr(foot) + '</tfoot>' : '') + '</table>';
+}
+function rpSheet(d){
+  const img = document.querySelector("#hLogo img"), t = dmy(todayStr()), M = rpRows(d), L = d.L, top = Math.max(1, ...d.yr.map(x => x.n)), S = d.sum;
+  return '<article class="rpa"><header>' + (img ? '<img src="' + img.src + '" alt="Asset Developments">' : '') + '<div><h2>Monthly Bill Report</h2><p>Project Billing Department</p><p>' + esc(monthName(d.m)) + (d.cur ? ' \u00B7 up to <i class="ovd">' + t + '</i>' : '') + '</p></div></header>' +
+    '<section><h3>' + (d.cur ? "This month" : "The month") + '</h3>' + rpTable("m", [["Bills"], ["Total"], ["Running"], ["Final"]], M.slice(0, 4), M[4]) + '</section>' +
+    '<section><h3>By project</h3>' + (d.prj.length ? rpTable("p", [["Project"], ["Left before", "Before"], ["Received", "Recd"], ["Checked", "Chkd"], ["Back"], ["Left"]], d.prj.map(p => [p.n].concat(RP_K.map(k => p[k]))), ["Total"].concat(RP_K.map(k => L[k].length))) : '<p class="rpn">No bill in this month.</p>') + '</section>' +
+    '<section><h3>By checker</h3>' + (d.ck.length ? rpTable("c", [["Checker"], ["Checked", "Chkd"], ["Final"], ["Avg days"], ["Reduced (Tk)"]], d.ck.map(r => [r.n, r.chk, r.fin, r.avg, n2(r.red)]), ["Total", S.chk, S.fin, S.avg, n2(S.red)]) : '<p class="rpn">No Bill Checking Officer is given yet.</p>') + '</section>' +
+    '<section class="rpy"><h3>' + esc(rpYr(d)) + '</h3><p>' + esc(monthName(d.yr[0].m) + " to " + monthName(d.m)) + '</p><div class="rpc" role="img" aria-label="' + esc(d.yr.map(x => monthName(x.m) + ": " + x.n).join(", ")) + '">' +
+    d.yr.map(x => '<div class="' + (x.m === d.m ? "on" : "") + '"><b>' + x.n + '</b><i style="height:' + Math.round(x.n / top * 80) + 'px"></i><span>' + ovMn(x.m)[0] + '<u>' + ovMn(x.m).slice(1, 3) + '</u></span></div>').join("") + '</div></section>' +
+    '<footer><span>' + esc("Sectional In-Charge: " + me.full_name) + '</span><span>Printed ' + t + '</span></footer></article>';
+}
+async function showRep(){
+  const y = uStep === "rep" ? scBody().scrollTop : 0, box = $("rpBox"), fresh = !box.firstChild; closePanel();
+  document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.toggle("on", x === $("rtRep")));
+  showUser("rep"); if(fresh) box.innerHTML = xBanner({ t:"Monthly Report", s:"Loading..." });
+  try{ await ovLoad(RG_COLS); }catch(e){ if(uStep === "rep") box.innerHTML = xBanner({ t:"Monthly Report", s:"Could not load: " + e.message }); return; }
+  if(uStep !== "rep") return;
+  rpPaint(); scBody().scrollTop = y;
+  refreshNc().then(() => { if(uStep === "rep") paintCol(); });
+}
+function rpPaint(){
+  if(!rpMon || rpMon > ovD.now) rpMon = ovD.now;
+  const d = rpRead(rpMon);
+  $("rpBox").innerHTML = xBanner({ t:"Monthly Report", s:monthName(rpMon) }) +
+    '<section class="xcd xtb rptb"><div class="ovmn">' + xBtn("", "", "left", 'data-rm="-1"' + (rpMon <= ovD.first ? " disabled" : ""), "Previous month") + '<b>' + esc(monthName(rpMon)) + '</b>' + xBtn("", "", "right", 'data-rm="1"' + (d.cur ? " disabled" : ""), "Next month") + '</div>' +
+    xBtn("Print A4", "dark", "print", 'id="rpPr"') + xBtn("Excel", "", "save", 'id="rpEx"') + '</section>' + rpSheet(d);
+  $("rpBox").querySelectorAll("[data-rm]").forEach(x => x.onclick = () => { rpMon = monthShift(rpMon, +x.dataset.rm); rpPaint(); const b = $("rpBox").querySelector('[data-rm="' + x.dataset.rm + '"]'); if(b) b.focus({ preventScroll:true }); });
+  $("rpPr").onclick = () => pgPaper(rpSheet(rpRead(rpMon))); $("rpEx").onclick = () => rpExcel(rpRead(rpMon));
+  paintCol();
+}
+function rpExcel(d){
+  const a = v => v === "-" ? "" : v, M = rpRows(d), S = d.sum;
+  download("monthly-report-" + d.m + ".csv", csv([["Monthly Bill Report", monthName(d.m)], ["Sectional In-Charge", me.full_name], ["Printed", dmy(todayStr())], [],
+    ["Bills","Total","Running","Final"], ...M, [],
+    ["Project","Left before","Received","Checked","Sent back","Left"], ...d.prj.map(p => [p.n].concat(RP_K.map(k => p[k]))), ["Total"].concat(RP_K.map(k => d.L[k].length)), [],
+    ["Checker","Checked","Final","Avg days","Reduced (Tk)"], ...d.ck.map(r => [r.n, r.chk, r.fin, a(r.avg), n2(r.red)]), ["Total", S.chk, S.fin, a(S.avg), n2(S.red)], [],
+    ["Month","Bills checked"], ...d.yr.map(x => [monthName(x.m), x.n])]), "text/csv");
+}
+$("rtRep").onclick = () => showRep();
+
+/* ================= Sectional In-Charge: View FR (view + print only) and "On leave" of his checkers (claude/sectional-incharge-plan.md, S5).
+   A leave is only a line in leave_days (who, from, to). It is never a duty transfer: nobody gets the checker's work or rights, and he loses none.
+   leaveOf (template.html) reads it too, so Program, Assign panel, Overview, Team and the checker's own My work show it by themselves ================= */
+
+/* ---------- View FR ---------- */
+/* "view" = there is an FR to see; else the short reason on the grey button */
+const sicFr = b => ["checked","rated","approved"].includes(b.status) ? ((b.chk || {}).fr ? "view" : "No FR") : b.status === "submitted" && chkReady(b) && !retWait(b) ? "FR not sent yet" : "Check not complete";
+const FR_WHY = { "No FR":"This bill has no FR form (it was sent before the FR form started).", "FR not sent yet":"The check is complete. The FR opens when the Bill Checking Officer sends the bill to the Rate Checker.", "Check not complete":"The FR opens after the check is complete." };
+function frLineBtn(b){ const s = sicFr(b), on = s === "view"; return xBtn("View FR", on ? "" : "froff", "doc", 'data-rfr="' + esc(b.id) + '"' + (on ? "" : ' aria-disabled="true" title="' + esc(s) + '"')); }
+/* from a list: the bill is read again first (it may have been reopened meanwhile) */
+async function frSee(b){
+  const { data, error } = await sb.from("bills").select("*").eq("id", b.id), f = (data || [])[0]; if(!f) return uiAlert(error ? "Could not load the bill: " + error.message : "This bill is not there any more.");
+  const s = sicFr(f); if(s !== "view") return uiAlert(FR_WHY[s]);
+  openFR(false, f);
+}
+
+/* ---------- leave days ---------- */
+let offs = [], offMiss = false;   /* offMiss: the table is not on the server yet (db/s5_leave.sql not run) */
+const OFF_WAIT = "Leave cannot be saved yet: the leave update is not on the server. Nothing was changed. Please tell the Administrator.";
+const offNoTable = e => !!e && (["42P01","PGRST205"].includes(e.code) || /leave_days.*(does not exist|schema cache)|Could not find the table/i.test(e.message || ""));
+/* the last day that counts: an ended leave stops the day before it was ended */
+const offLast = r => r.ended_on && r.ended_on <= r.to_date ? isoAdd(r.ended_on, -1) : r.to_date;
+async function loadOffs(force){
+  if(!["sic","chk"].includes(uRole)){ offs = []; return null; }
+  if(offMiss && !force) return null;
+  const { data, error } = await sb.from("leave_days").select("*"); offMiss = offNoTable(error);
+  if(error){ if(offMiss) offs = []; return error; }
+  offs = (data || []).map(r => ({ id:r.id, owner:r.user_id, from_date:r.from_date, to_date:offLast(r), off:true })).filter(r => r.to_date >= r.from_date); return null;
+}
+const offOf = (id, iso) => offs.find(r => r.owner === id && r.from_date <= iso && r.to_date >= iso) || null;
+/* the days in his hand that fall inside a leave */
+const lvBills = (id, a, z) => ovHand(id).filter(b => !chkStarted(b) && asgOf(b).date >= a && asgOf(b).date <= z);
+
+/* card "Leave" of the Team page: put into `host`; `again` paints that page again after a change */
+function lvCard(host, again){
+  const today = todayStr(), nm = id => (teamPpl.find(p => p.id === id) || {}).full_name, L = offs.concat(dlgs.filter(d => d.role === "chk" && ["accepted","pre_accepted"].includes(d.status))).filter(r => nm(r.owner) && r.to_date >= today).sort((x, y) => x.from_date.localeCompare(y.from_date) || nm(x.owner).localeCompare(nm(y.owner)));
+  const seen = new Set(), rows = L.filter(r => { const k = [r.off, r.owner, r.from_date, r.to_date].join("|"); return !seen.has(k) && seen.add(k); });   /* one transfer has a line per project */
+  const c = document.createElement("section"); c.className = "xcd lvc";
+  c.innerHTML = xHead("Leave", xBtn("Mark on leave", "", "plus", 'id="lvNew"')) + (rows.map(r => { const h = ovHand(r.owner).length;
+    return xRow("cal", nm(r.owner), (r.from_date === r.to_date ? dmy(r.from_date) : dmy(r.from_date) + " to " + dmy(r.to_date)) + " \u00B7 " + (r.off ? (h ? nBills(h) : "no bill") + " in hand" : "duty transferred"), r.off ? xBtn(r.from_date > today ? "Cancel" : "End now", "", "", 'data-lve="' + esc(r.id) + '"') : "", "amb"); }).join("") || '<p class="xno">No checker is on leave.</p>');
+  host.append(c);
+  c.querySelector("#lvNew").onclick = () => lvForm(again);
+  c.querySelectorAll("[data-lve]").forEach(x => x.onclick = () => lvEnd(offs.find(r => String(r.id) === x.dataset.lve), nm, again));
+}
+/* false = he may not write now (his role is transferred, or the server has no leave table yet) */
+async function lvReady(){
+  const pr = roleProjectsFor("sic"), g = pr.length && pr.every(p => givenAway("sic", p.id)) ? givenAway("sic", pr[0].id) : null;
+  if(g){ await uiAlert("You transferred this role until " + dmy(g.to_date) + ". You can view only."); return false; }
+  const e = await loadOffs(true); if(!e) return true;
+  await uiAlert(offMiss ? OFF_WAIT : "Could not load the leave days: " + e.message); return false;
+}
+const lvErr = e => offNoTable(e) ? OFF_WAIT : /row-level security/i.test(e.message || "") ? "You can mark leave only for the checkers of your own projects." : "Could not save: " + e.message;
+async function lvForm(again){
+  if(!(await lvReady())) return;
+  if(!teamPpl.length) return uiAlert("No Bill Checking Officer is given yet.");
+  let to = teamPpl.length === 1 ? teamPpl[0].id : ""; const today = todayStr();
+  openPanel("Mark on leave", '<h4 class="asq">Bill Checking Officer</h4><div id="lvPp" role="radiogroup" aria-label="Bill Checking Officer">' + teamPpl.map(p => { const h = ovHand(p.id).length, on = p.id === to;
+      return '<label class="asp' + (on ? " on" : "") + '"><input type="radio" name="lvTo" value="' + esc(p.id) + '"' + (on ? " checked" : "") + '><span><b>' + esc(p.full_name) + '</b><small>' + esc(upId(p.login_id) + " \u00B7 " + (h ? nBills(h) : "no bill") + " in hand") + '</small></span></label>'; }).join("") + '</div>' +
+    '<div class="lvd"><div><label class="asq" for="lvFrom">From</label><input type="date" id="lvFrom" value="' + today + '"></div><div><label class="asq" for="lvTill">To (last day of leave)</label><input type="date" id="lvTill"></div></div><div id="lvW" aria-live="polite"></div>' +
+    '<div class="asa">' + xBtn("Cancel", "", "", 'id="lvNo"') + xBtn("Mark on leave", "dark", "check", 'id="lvOk"') + '</div>');
+  const warn = () => { const a = $("lvFrom").value, z = $("lvTill").value, l = to && a && z ? lvBills(to, a, z) : [];
+    $("lvW").innerHTML = l.length ? '<div class="warnbox">' + nBills(l.length) + (l.length === 1 ? " has" : " have") + ' a check date in these days: ' + esc(l.map(b => billTag(b) + ", " + dmy(asgOf(b).date).replace(/-/g, "\u2011")).join("; ")) + '. ' + (l.length === 1 ? "It stays" : "They stay") + ' with this checker until you change the date or the checker.</div>' : ""; };
+  $("lvPp").querySelectorAll("input").forEach(x => x.onchange = () => { to = x.value; $("lvPp").querySelectorAll(".asp").forEach(l => l.classList.toggle("on", l.contains(x))); warn(); });
+  ["lvFrom","lvTill"].forEach(i => $(i).addEventListener("change", warn)); $("lvNo").onclick = closePanel;
+  $("lvOk").onclick = async () => {
+    const p = teamPpl.find(x => x.id === to), a = $("lvFrom").value, z = $("lvTill").value, ok = $("lvOk");
+    if(!p) return toast("Choose the checker"); if(!a || !z) return toast("Choose both dates");
+    if(z < a) return uiAlert("The last day is before the first day."); if(z < today) return uiAlert("These days are already over."); if(z > isoAdd(a, 365)) return uiAlert("A leave can be one year at most. Please check the dates.");
+    ok.disabled = true;
+    try{
+      const e = await loadOffs(true); if(e) return uiAlert(lvErr(e));
+      const x = offs.find(r => r.owner === p.id && r.from_date <= z && r.to_date >= a); if(x) return uiAlert(p.full_name + " is already on leave from " + dmy(x.from_date) + " to " + dmy(x.to_date) + ".");
+      const r = await sb.from("leave_days").insert({ user_id:p.id, from_date:a, to_date:z, created_by:me.id, created_by_name:me.full_name }); if(r.error) return uiAlert(lvErr(r.error));
+      if(p.id !== me.id) await notifyUser(p.id, "You are marked on leave from " + dmy(a) + " to " + dmy(z) + " by " + me.full_name + ".");
+      closePanel(); toast("\u2713 " + p.full_name + " is on leave from " + dmy(a) + " to " + dmy(z)); await loadOffs(true); if(again) again();
+    }finally{ ok.disabled = false; }
+  };
+}
+async function lvEnd(r, nm, again){
+  if(!r) return; const n = nm(r.owner), soon = r.from_date > todayStr();
+  if(!(await uiConfirm(soon ? "Cancel the leave of " + n + " from " + dmy(r.from_date) + " to " + dmy(r.to_date) + "?" : "End the leave of " + n + " now? From today " + n + " counts as present again.", soon ? "Cancel leave" : "End now"))) return;
+  if(!(await lvReady())) return;
+  if(offs.some(x => x.id === r.id)){   /* else someone ended it meanwhile */
+    const e = (await sb.from("leave_days").update({ ended_on:todayStr(), ended_by:me.id, ended_by_name:me.full_name }).eq("id", r.id)).error; if(e) return uiAlert(lvErr(e));
+    const e2 = await loadOffs(true); if(e2 || offs.some(x => x.id === r.id && x.to_date >= todayStr())) return uiAlert("The leave was not ended. Please try again.");
+    if(r.owner !== me.id) await notifyUser(r.owner, (soon ? "Your leave from " + dmy(r.from_date) + " was cancelled" : "Your leave was ended today") + " by " + me.full_name + ".");
+  }
+  toast("\u2713 Leave of " + n + (soon ? " cancelled" : " ended")); if(again) again();
+}
 
 /* ================= Bill Preparer: Overview, All Bills, Pending Dues, item balance, trade page (claude/bill-preparer-plan.md).
    Display only: every quantity and amount comes from calc.js or from the saved bill; nothing here writes to the database ================= */
@@ -12705,7 +13309,7 @@ function bpState(b){
   if(s === "rated" && onHold(b)) return ["On hold", "red"];
   return [(BP_ST.find(x => x[0] === s) || [s, s])[1], s === "approved" ? "grn" : ""];
 }
-const bpSince = b => retWait(b) ? b.ret.at : ({ draft:b.updated_at || b.created_at, inch:b.sent_at, contractor:(b.inch_sign || {}).at, submitted:(b.con_sign || {}).at, checked:b.checked_at, rated:b.rated_at }[b.status]) || b.submitted_at || b.created_at;
+const bpSince = b => retWait(b) ? b.ret.at : ({ draft:b.updated_at || b.created_at, inch:b.sent_at, contractor:(b.inch_sign || {}).at, submitted:(b.con_sign || {}).at, checked:chkAt(b), rated:rateAt(b) }[b.status]) || b.submitted_at || b.created_at;
 const bpAge = b => b.status === "approved" ? "" : ageDays(bpSince(b)) < 1 ? "today" : bpN(ageDays(bpSince(b)), "day");
 /* what Head Office changed in a checked bill: his quantity and the checked one */
 function bpFixes(b){
@@ -12954,14 +13558,14 @@ function prepSetup(){
   const t = document.createElement("div"); t.id = "bpTop"; document.querySelector("#uBills > .gpanel").before(t);
   const ot = openTradeBills; openTradeBills = async function(tr){ $("bpTop").innerHTML = ""; const c = document.querySelector("#uBills .contacts"); if(c) c.remove(); if(uRole === "bill") bpTab("projects"); await ot(tr); if(uRole === "bill" && uStep === "bills") await bpTradeTop(tr); };
   const ob = openBpTrades; openBpTrades = function(m){ if(uRole === "bill") bpTab("projects"); return ob(m); };
-  $("rtOv").onclick = () => uRole === "bill" ? showPrep("") : showOver(); $("rtAll").onclick = () => { bpF = bpF0(); showPrep("all"); }; $("rtDue").onclick = () => { bpF = bpF0(); showPrep("due"); };
+  $("rtOv").onclick = () => uRole === "bill" ? showPrep("") : showOver(); $("rtAll").onclick = () => { if(uRole === "sic") return showReg(); bpF = bpF0(); showPrep("all"); }; $("rtDue").onclick = () => { bpF = bpF0(); showPrep("due"); };
 }
 prepSetup();
 
 /* ================= wiring of the new look (runs once, after the app's own wiring) ================= */
 function uiReset(){   /* a new sign-in starts with empty pages, never with the last person's */
-  woAt = 0; woLite = []; prbs = []; actsL = []; trdView = "list"; trdFilt = null; trdQ = ""; trdUse = {}; prjFilt = null; accQuick = null; accMode = null; ncTab = "page"; ncFilt = null; ncWhat = null; ncPage = "all"; uStep = ""; ncAll = false; ovMon = ovKey = ""; ovD = null; bpReset();
-  document.querySelector("#appView .page").append($("ncol")); $("ncol").innerHTML = ""; ["adHome","tradeBody","pfeed","accFeed","resets","uRoleGrid","uToday","uFeed","pdList","uOver","uPrep"].forEach(i => { $(i).innerHTML = ""; });
+  woAt = 0; woLite = []; prbs = []; actsL = []; trdView = "list"; trdFilt = null; trdQ = ""; trdUse = {}; prjFilt = null; accQuick = null; accMode = null; ncTab = "page"; ncFilt = null; ncWhat = null; ncPage = "all"; uStep = ""; ncAll = false; ovMon = ovKey = ""; ovD = null; pg = { v:"week", w:"", d:"", m:"" }; pgV = []; rgF = rgF0(); rgO = ""; rgMax = 30; rgD = []; rpMon = ""; offs = []; uRole = null; teamMonth = tmO = ""; tmC = null; sicSel.clear(); bpReset(); sicF = { q:"", trade:"", zone:"", type:"", st:"" };
+  document.querySelector("#appView .page").append($("ncol")); $("ncol").innerHTML = ""; ["adHome","tradeBody","pfeed","accFeed","resets","uRoleGrid","uToday","uFeed","pdList","uOver","uPrep","pgBox","rgBox","rpBox"].forEach(i => { $(i).innerHTML = ""; });
 }
 const TOOL_T = { overview:["Overview","chart"], activity:["Activity log","clock"], settings:["Settings","tools"], access:["Admin access","shield"], backup:["Backup & reports","save"], create:["Create account","plus"] };
 function formBanner(){
@@ -12989,6 +13593,9 @@ function admSetup(){
   const lm = loadMyRoles; loadMyRoles = async function(){ $("uPhoto").innerHTML = avIn(me); $("uDateW").innerHTML = xDate(); const h = document.querySelector("#uRoles .xbh"); if(!h.querySelector(".xsky")) h.insertAdjacentHTML("afterbegin", xSky); await lm(); };
   const ob = openBox; openBox = function(k, on){ ob(k, on); if(k !== "con" || !on || !curProj) return; const h = tradeRows.filter(t => t.status === "hidden" && (teamWos.some(w => w.trade === t.name) || members.some(m => m.trade === t.name))); h.forEach(t => { if(![...$("conTrade").options].some(o => o.value === t.name)) $("conTrade").add(new Option(t.name)); }); };
   const nt = document.createElement("button"); nt.type = "button"; nt.className = "ditem"; nt.id = "navTrades"; nt.textContent = "Trades"; $("navTools").before(nt); nt.onclick = () => { show($("drawer"), false); goView("home"); openTab("trades"); };
+  const np = document.createElement("button"); np.type = "button"; np.className = "ditem hide"; np.id = "navPrjS"; np.textContent = "Projects"; $("navProjects").after(np); np.onclick = () => { show($("drawer"), false); document.querySelector('#roleTabs [data-rt="projects"]').click(); };
+  const nm = document.createElement("button"); nm.type = "button"; nm.className = "ditem hide"; nm.id = "navTeamS"; nm.textContent = "Team"; np.before(nm); nm.onclick = () => { show($("drawer"), false); $("rtTeam").click(); };
+  const nr = document.createElement("button"); nr.type = "button"; nr.className = "ditem hide"; nr.id = "navRepS"; nr.textContent = "Monthly Report"; np.before(nr); nr.onclick = () => { show($("drawer"), false); $("rtRep").click(); };
   const st = showPane; showPane = function(n){ st(n); pageChanged(); };
 }
 
@@ -13016,7 +13623,7 @@ function spotNow(){
   Object.assign(s, { r:uRole, s:uStep, pid:wsProject && wsProject.id, bp:bpMode, z:[curStatus, curZone], tb:($("roleTabs").querySelector(".tab.on") || { dataset:{} }).dataset.rt || "" });
   if(uStep === "projects") s.q = $("uSearch").value;
   if(uStep === "pend"){ s.tm = $("rtTeam").classList.contains("on"); s.pp = pendPid; }
-  if(uRole === "sic"){ s.om = ovMon; if(uStep === "over") s.ov = ovKey; }
+  if(uRole === "sic"){ s.om = ovMon; s.pg = pg; s.rg = rgSpot(); s.tk = tmSpot(); s.rp = rpMon; if(uStep === "over") s.ov = ovKey; }
   if(uStep === "prep") s.bk = bpSpot();
   if(uStep === "est"){ s.tr = wsTrade; s.vo = viewOnly; }
   if(uStep === "rate"){ s.id = rcCur && rcCur.id; s.f = rcFrom; }
@@ -13057,7 +13664,7 @@ async function spotBill(s, k){
     if((bwBill.summary || []).length) openBillSum(); return;
   }
   const list = { con:showConPending, inch:showInchPending, rate:() => showPending() }[k] || showHoPending;
-  const from = k === "sic" && s.ov != null ? { label:s.l, ov:s.ov, back:() => showOver(s.ov) } : k === "bill" && s.bk ? bpFrom(s.bk) : k === "bill" || !s.l || s.l === s.tr + " Bills" ? { label:s.tr + " Bills", back:() => openTradeBills(s.tr) } : { label:s.l, back:() => s.l === "My work" ? showMyWork() : list(s.pp || undefined) };
+  const from = k === "sic" && s.ov != null ? { label:s.l, ov:s.ov, back:() => showOver(s.ov) } : k === "bill" && s.bk ? bpFrom(s.bk) : k === "bill" || !s.l || s.l === s.tr + " Bills" ? { label:s.tr + " Bills", back:() => openTradeBills(s.tr) } : { label:s.l, back:() => k === "sic" && s.l === "Program" ? showProg() : k === "sic" && s.l === "All Bills" ? showReg(null, true) : k === "sic" && s.l === "Team" ? showTeam(true) : s.l === "My work" ? showMyWork() : list(s.pp || undefined) };
   document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on"));
   await openBillView(b, from);
   if(s.s === "billsum") openBillSum(); else if(s.fr && $("lbFR") && vis("lbFR") && !$("lbFR").classList.contains("froff")) $("lbFR").click();
@@ -13069,6 +13676,13 @@ async function spotOpen(s){
   const list = () => { if(k === "con") conShowProjects(); else if(vis("roleTabs")) document.querySelector('#roleTabs [data-rt="projects"]').click(); };
   if(s.s === "hint") return;
   if(k === "sic" && s.om) ovMon = s.om;
+  if(k === "sic" && s.pg) pg = s.pg;
+  if(k === "sic" && s.rg){ rgF = Object.assign(rgF0(), s.rg.f); rgO = s.rg.o || ""; rgMax = s.rg.n || 30; }
+  if(k === "sic" && s.tk){ teamMonth = s.tk.m || ""; tmO = s.tk.o || ""; }
+  if(k === "sic" && s.rp) rpMon = s.rp;
+  if(s.s === "prog") return showProg();
+  if(s.s === "reg") return showReg();
+  if(s.s === "rep") return showRep();
   if(s.s === "over") return showOver(s.ov);
   if(s.s === "prep") return showPrep(s.bk && s.bk.k, s.bk);
   if(s.s === "pend"){ if(s.tm && ["sic","chk"].includes(k)) return k === "chk" ? showMyWork() : showTeam(); return k === "rate" ? undefined : ({ con:showConPending, inch:showInchPending }[k] || showHoPending)(s.pp && mine(s.pp) ? s.pp : undefined); }
@@ -13149,6 +13763,7 @@ function stepBack(){   /* true = something was closed or a page was left (or the
   const b = [...document.querySelectorAll("#appView .back,#teamBack")].filter(seen).pop(); if(b) return tap(b);
   if(isStaff()){ if(seen($("adHome"))) return false; return tap($("navHome")); }
   const t = document.querySelector("#roleTabs .tab.on"); if(seen(t) && t === $("rtOv")) return tap($("hLogo"));   /* the first page of the Sectional In-Charge and the Bill Preparer is the Overview */
+  if(t && (t === $("rtTeam") || t === $("rtRep")) && uRole === "sic" && !vis("uRoles")) return tap($("rtOv"));   /* on a phone Team and Monthly Report are under More: Back goes to the Overview too */
   if(seen(t) && t.dataset.rt !== "projects") return tap(["sic","bill"].includes(uRole) ? $("rtOv") : document.querySelector('#roleTabs [data-rt="projects"]'));
   return false;
 }
