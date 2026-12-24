@@ -464,8 +464,9 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-seri
 .rcard .rt em{display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;font-style:normal;font-size:12px;font-weight:800;background:rgba(255,255,255,.14)}
 .rcard .go{font-size:24px;opacity:.6}
 .ubar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.ubar h2{margin:0;font-size:19px;flex:1;min-width:0}
+.ubar h2{margin:0;font-size:19px;flex:1 1 auto;min-width:0}
 .ubar .search{flex:0 1 300px}
+@media (max-width:600px){.ubar .search{flex:1 1 300px}}
 /* role workspace + estimate */
 .rtabs{display:flex;gap:6px;padding:8px 12px;max-width:1280px;margin:0 auto;width:100%;overflow-x:auto;scrollbar-width:none;border-top:1px solid rgba(255,255,255,.1)}
 .rtabs::-webkit-scrollbar{display:none}
@@ -2669,7 +2670,7 @@ table.sumt input.dcq:disabled{background:transparent;border-color:transparent}
    Pure functions only: data in, values out. No screen, no database, no localStorage.
    build.py checks this file's SHA-256 against calc.lock and stops if it changed: change it only on Nazmul's named order,
    then bump CALC_VERSION and update calc.lock + the snapshots. */
-const CALC_VERSION = "v4 16-12-2026";
+const CALC_VERSION = "v5 24-12-2026";
 
 /* ---------- numbers: quantities keep their decimals, money is cut to 2, Say rounds down to 10 ---------- */
 const numEmpty = v => v === "" || v == null;
@@ -2949,7 +2950,7 @@ function lbCompute(x){
   const cumTotal = c2(rows.reduce((a, r) => a + (r.amt || 0), 0));
   /* Final Bill: Total Amount (everything up to now) − each earlier R/A amount (gross) = Final Bill Amount; SD is cut only on that */
   const prevAmts = fin ? prev.slice().sort((a, c) => (a.ra_no || 0) - (c.ra_no || 0)).map(x => ({ ra: x.ra_no, v: x.calc && x.calc.total != null ? Number(x.calc.total) : c2((x.summary || []).reduce((a, s) => { const w = woById.get(s.wo_row) || {}, q = billQty(s).v; return a + (q != null && !Number.isNaN(q) && !numEmpty(w.rate) ? c2(qc(q) * Number(w.rate)) : 0); }, 0)) })) : [];
-  const total = fin ? c2(cumTotal - prevAmts.reduce((a, x) => a + x.v, 0)) : cumTotal;
+  const total = fin ? c2(cumTotal - prevAmts.reduce((a, x) => a + x.v, 0)) + 0 : cumTotal;   // + 0: a Final without new work shows 0.00, not -0.00
   /* SD: % and limit come from the Work Order. Running bills: the full % is cut while the SD of the earlier bills is below the limit (no partial cut); after that, 0 */
   const sdPct = numEmpty(wo.sd_pct) ? 10 : Number(wo.sd_pct), limit = fin || wo.sd_limit == null || wo.sd_limit === "" ? null : Number(wo.sd_limit);   // Final Bill: the SD limit is ignored
   let acc = 0;
@@ -2968,7 +2969,7 @@ function lbCompute(x){
   /* §2: the engineer's figures, struck through beside the checked ones */
   let eng = null;
   if(rows.some(r => r.oq8 != null)){
-    const cumE = c2(rows.reduce((a, r) => a + ((r.oq8 != null ? r.oamt : r.amt) || 0), 0)), totE = fin ? c2(cumE - prevAmts.reduce((a, x) => a + x.v, 0)) : cumE;
+    const cumE = c2(rows.reduce((a, r) => a + ((r.oq8 != null ? r.oamt : r.amt) || 0), 0)), totE = fin ? c2(cumE - prevAmts.reduce((a, x) => a + x.v, 0)) + 0 : cumE;
     const sdE = limit == null || acc < limit ? c2(totE * sdPct / 100) : 0, netE = c2(totE - sdE), sayE = sayOf(netE);
     eng = { cumTotal: cumE, total: totE, sd: sdE, net: netE, say: sayE, words: takaWords(sayE) };
   }
