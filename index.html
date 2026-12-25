@@ -11452,6 +11452,7 @@ async function transferHistory(p){
 /* ================= 3B: NOTIFICATIONS ================= */
 const REMIND = { draft:3, contractor:2, inch:2, checked:2, rated:2, wo:2 };   // days
 const ageDays = s => s ? Math.floor((Date.now() - new Date(s)) / 864e5) : 0;
+const remT = (t, since) => "Reminder: " + t + " (" + ageDays(since) + " days)", dueAt = (since, d) => new Date(+new Date(since) + d * 864e5).toISOString();
 async function ncPending(){
   const [B, R, mem, prj] = await Promise.all(["bills","rate_checks","project_members","projects"].map(async t => (await sb.from(t).select("*")).data || []));
   await loadDlgs();
@@ -11461,8 +11462,8 @@ async function ncPending(){
   const pn = id => (prj.find(p => String(p.id) === String(id)) || { name:id }).name;
   const has = (role, pid) => mine.find(m => m.role === role && (m.project_id === ALL_PRJ || String(m.project_id) === String(pid))) && !givenAway(role, pid);
   const add = (role, key, pid, title, sub, at, extra) => out.push(Object.assign({ role, key, pid, title, sub:pid ? pn(pid) + (sub ? " · " + sub : "") : sub || "", at:at || new Date().toISOString() }, extra || {}));
-  const bill = (role, b, title, since, limit) => { const s = b.trade + " · " + billName(b); add(role, role + ":" + b.id + ":" + b.status, b.project_id, title, s, since, { bill:b.id });
-    if(limit && ageDays(since) >= limit) add(role, "rem:" + role + ":" + b.id + ":" + b.status, b.project_id, "Reminder: " + title + " (" + ageDays(since) + " days)", s, since, { bill:b.id }); };
+  const bill = (role, b, title, since, limit) => { const s = b.trade + " · " + billName(b), late = limit && ageDays(since) >= limit;   /* one bill = one line: overdue only changes its title */
+    add(role, role + ":" + b.id + ":" + b.status, b.project_id, late ? remT(title, since) : title, s, since, { bill:b.id, due:late ? dueAt(since, limit) : null }); };
   B.forEach(b => {
     const pid = b.project_id;
     if(b.status === "draft" && has("bill", pid)){ const dis = (b.disputes || []).length && b.sent_before;
@@ -11472,22 +11473,22 @@ async function ncPending(){
     if(b.status === "contractor" && me.role === "con" && mem.some(m => m.user_id === me.id && !m.removed_at && String(m.project_id) === String(pid) && m.trade === b.trade && conActive(m))){ bill("con", b, "Bill to accept", (b.inch_sign || {}).at || b.sent_at, REMIND.contractor); }
     const asg = asgOf(b);
     if(b.status === "submitted" && !retWait(b) && has("chk", pid) && asg && asg.to === me.id) bill("chk", b, chkReady(b) ? "Checked \u2013 FR pending" : isPaused(b) ? "Bill paused" : chkStarted(b) ? "Bill being checked" : "Bill assigned to you · " + dmy(asg.date), asg.at);
-    if(b.status === "submitted" && !retWait(b) && has("sic", pid) && !asg) bill("sic", b, (b.rets || []).length ? "Returned bill back · assign again" : "New bill to assign", (b.con_sign || {}).at || b.submitted_at);
+    if(b.status === "submitted" && !retWait(b) && has("sic", pid) && !asg){ const since = (b.con_sign || {}).at || b.submitted_at, d = ageDays(since), o = +appSet.sic_orange || 7;
+      add("sic", "sic:" + b.id + ":" + b.status, pid, d > o ? "Unassigned for " + d + " days" : (b.rets || []).length ? "Returned bill back · assign again" : "New bill to assign", b.trade + " · " + billName(b), since, { bill:b.id, due:d > o ? dueAt(since, o + 1) : null }); }
     if(has("sic", pid) && stuckDays(b) >= STUCK_DAYS) bill("sic", b, "Check stuck · started " + stuckDays(b) + " days ago", b.chk.started_at);
     if(b.status === "submitted" && !retWait(b) && has("sic", pid)){   // §7: own keys, so they never merge with the notices above
-      const info = b.trade + " · " + billName(b), since = (b.con_sign || {}).at || b.submitted_at;
-      if(!asg && ageDays(since) > (+appSet.sic_orange || 7)) add("sic", "sic:unas:" + b.id, pid, "Unassigned for " + ageDays(since) + " days", info, since, { bill:b.id });
-      if(asg && !chkStarted(b) && asg.date < todayStr()) add("sic", "sic:late:" + b.id + ":" + asg.date, pid, "Check not started · programmed " + dmy(asg.date), info, asg.date, { bill:b.id });
+      const info = b.trade + " · " + billName(b);
+      if(asg && !propOpen(b) && !chkStarted(b) && asg.date < todayStr()) add("sic", "sic:late:" + b.id + ":" + asg.date, pid, "Check not started · programmed " + dmy(asg.date), info, asg.date, { bill:b.id });
       if(asg && propOpen(b)) add("sic", "sic:prop:" + b.id + ":" + propOpen(b).date, pid, "New check date asked \u00b7 " + dmy(propOpen(b).date), info, propOpen(b).at, { bill:b.id });
     }
     if(retWait(b) && (has("bill", pid) || has("inch", pid))) bill(has("bill", pid) ? "bill" : "inch", b, "Returned by Head Office · press Accept", b.ret.at, 2);
     if(onHold(b) && b.status === "rated" && has("apr", pid) && ageDays(b.hold.at) >= 7) bill("apr", b, "Reminder: on hold for " + ageDays(b.hold.at) + " days", b.hold.at);
     if(b.status === "checked" && has("rate", pid)) bill("rate", b, "Bill to rate check", chkAt(b), REMIND.checked);
-    if(b.status === "rated" && has("apr", pid)) bill("apr", b, "Bill to approve", rateAt(b), REMIND.rated);
+    if(b.status === "rated" && has("apr", pid) && !(onHold(b) && ageDays(b.hold.at) >= 7)) bill("apr", b, "Bill to approve", rateAt(b), REMIND.rated);
   });
   R.forEach(r => {
-    if(r.status === "pending" && has("rate", r.project_id)){ add("rate", "wo:" + r.id, r.project_id, "Work Order to check", r.trade, r.submitted_at);
-      if(ageDays(r.submitted_at) >= REMIND.wo) add("rate", "rem:wo:" + r.id, r.project_id, "Reminder: Work Order to check (" + ageDays(r.submitted_at) + " days)", r.trade, r.submitted_at); }
+    if(r.status === "pending" && has("rate", r.project_id)){ const late = ageDays(r.submitted_at) >= REMIND.wo, t = "Work Order to check";
+      add("rate", "wo:" + r.id, r.project_id, late ? remT(t, r.submitted_at) : t, r.trade, r.submitted_at, { due:late ? dueAt(r.submitted_at, REMIND.wo) : null }); }
     if(r.status === "returned" && !r.resolved && has("wo", r.project_id)) add("wo", "woret:" + r.id, r.project_id, "Work Order returned", r.trade, r.returned_at, { trade:r.trade });
   });
   dlgs.filter(d => d.reliever === me.id && d.status === "requested" && d.to_date >= todayStr()).forEach(d => add("account", "dl:" + d.id, null, "Answer a transfer request from " + pNm(d.owner), dlRole(d), d.created_at, { xfer:true }));
@@ -11505,6 +11506,15 @@ async function ncPending(){
   return out;
 }
 let ncList = [], ncRole = null, ncMode = "pend";
+/* a message waits until the person has read it (OK = done_at); not one that only repeats a task line of the same list */
+const MSG_DUP = /^(?!Note from |Reply about ).*(^Bill assigned to you: |bills? (is|are) assigned to you|^Bill returned by Head Office: |Accept, change or reject\.$| asks you to take over from |^Problem report from )/;
+const ncMsg = n => !!n.info && !n.done_at && !MSG_DUP.test(n.title || ""), ncOpen = n => n.info ? ncMsg(n) : !n.done_at;
+async function readMsg(n){
+  if(ncBusy) await ncBusy;
+  const at = new Date().toISOString(), r = await sb.from("notices").update({ done_at:at, seen_at:n.seen_at || at }).eq("id", n.id);
+  if(r.error) return uiAlert("Could not save: " + r.error.message);
+  ncList.filter(x => x.id === n.id).forEach(x => { x.done_at = at; x.seen_at = x.seen_at || at; }); paintCount(); ncSig = ncState(); paintCol();
+}
 async function syncNotices(){
   const now = new Date().toISOString(), pend = await ncPending();
   const r = await sb.from("notices").select("*").eq("user_id", me.id);
@@ -11514,12 +11524,13 @@ async function syncNotices(){
     if(!n){ const row = { user_id:me.id, key:x.key, role:x.role, title:x.title, sub:x.sub, at:x.at, pid:x.pid || null }; const ins = await sb.from("notices").insert(row).select(); n = Object.assign({}, row, (ins.data || [])[0]); have.push(n); }
     else if(n.done_at){ await sb.from("notices").update({ done_at:null, seen_at:null }).eq("id", n.id); n.done_at = n.seen_at = null; }
     Object.assign(n, { live:true, tab:x.tab, bill:x.bill, trade:x.trade, xfer:x.xfer, title:x.title });
+    if(x.due && n.seen_at && +new Date(n.seen_at) < +new Date(x.due)) n.seen_at = null;   /* just became overdue: counts as new again */
   }
   for(const n of have) if(!n.info && !n.done_at && !keys.has(n.key)){ n.done_at = now; await sb.from("notices").update({ done_at:now }).eq("id", n.id); }
-  return have.sort((a,b) => String(b.at).localeCompare(String(a.at)));
+  return have.filter(n => !/^(rem|sic:unas):/.test(n.key || "")).sort((a,b) => String(b.at).localeCompare(String(a.at)));
 }
 function paintCount(){
-  const unseen = ncList.filter(n => !n.seen_at && !n.done_at).length, open = ncList.some(n => !n.done_at && !n.info);
+  const unseen = ncList.filter(n => !n.seen_at && ncOpen(n)).length, open = ncList.some(ncOpen);
   [$("hBell"), $("rtNotif"), document.querySelector('#adminTabs [data-tab="notifications"]')].forEach(t => {
     if(!t || (t.dataset.tab === "notifications" && t.querySelector(".ncount") && adminMode())) return;   /* the Admin menu counts the whole list (paintCol) */
     let c = t.querySelector(".ncount"); if(!c){ c = document.createElement("i"); c.className = "ncount"; t.appendChild(c); }
@@ -11535,7 +11546,7 @@ function refreshNc(){
 const NC_NAME = r => r === "account" ? "Account" : r === "admin" ? "Admin" : r === "con" ? "Contractor" : PROJ_ROLE[r] || r;
 async function openCenter(){
   await refreshNc();
-  const open = n => !n.done_at;
+  const open = ncOpen;
   const roles = [...new Set(ncList.map(n => n.role))].sort((a,b) => ncList.filter(n => n.role === b && open(n)).length - ncList.filter(n => n.role === a && open(n)).length);
   if(!roles.includes(ncRole)) ncRole = roles[0] || "account";
   const old = $("ncenter"); if(old) old.remove();
@@ -11544,12 +11555,12 @@ async function openCenter(){
   w.innerHTML = '<div class="fbox wide"><div class="nchead"><h3>Notifications</h3><button type="button" class="sbtn2" id="ncX" aria-label="Close">&times;</button></div><div class="ncgrid' + (roles.length < 2 ? " one" : "") + '">' +
     (roles.length < 2 ? "" : '<div class="ncroles">' + roles.map(r => '<button type="button" class="chipbtn' + (r === ncRole ? " on" : "") + '" data-r="' + r + '">' + esc(NC_NAME(r)) + '<i>' + ncList.filter(n => n.role === r && open(n)).length + '</i></button>').join("") + '</div>') +
     '<div><div class="ptools"><button type="button" class="chipbtn' + (ncMode === "pend" ? " on" : "") + '" data-m="pend">Pending</button><button type="button" class="chipbtn' + (ncMode === "all" ? " on" : "") + '" data-m="all">All</button></div>' +
-    (list.map((n,i) => '<button type="button" class="ncitem' + (n.done_at ? " done" : "") + (n.seen_at ? "" : " new") + '" data-i="' + i + '"><b>' + (n.done_at ? "&#10003; Done · " : "") + esc(n.title) + '</b><span>' + esc(n.sub || "") + '</span><small>' + fmtDT(n.at) + '</small></button>').join("") || '<p class="note">Nothing here.</p>') + '</div></div></div>';
+    (list.map((n,i) => '<button type="button" class="ncitem' + (n.done_at ? " done" : "") + (n.seen_at ? "" : " new") + '" data-i="' + i + '"><b>' + (n.done_at && !n.info ? "&#10003; Done · " : "") + esc(n.title) + '</b><span>' + esc(n.sub || "") + '</span><small>' + fmtDT(n.at) + '</small></button>').join("") || '<p class="note">Nothing here.</p>') + '</div></div></div>';
   document.body.appendChild(w);
   $("ncX").onclick = () => w.remove();
   w.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { ncRole = b.dataset.r; openCenter(); });
   w.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { ncMode = b.dataset.m; openCenter(); });
-  w.querySelectorAll("[data-i]").forEach(b => b.onclick = async () => { w.remove(); await openTask(list[+b.dataset.i]); });
+  w.querySelectorAll("[data-i]").forEach(b => b.onclick = async () => { const n = list[+b.dataset.i]; if(n.info){ if(ncMsg(n)){ await readMsg(n); openCenter(); } return; } w.remove(); await openTask(n); });
   const now = new Date().toISOString();
   for(const n of ncList.filter(n => !n.seen_at && n.id != null)){ n.seen_at = now; await sb.from("notices").update({ seen_at:now }).eq("id", n.id); }
   paintCount();
@@ -11922,7 +11933,7 @@ const NC_NAMES = { projects:"Projects", accounts:"Accounts", trades:"Trades", al
 let ncTitle = "";
 /* every 20 seconds and when the app comes back to the screen: something new (a signature, a sign-up, a bill) is drawn at once, not only after the next page */
 let ncSig = "";
-const ncState = () => me.id + "|" + ncList.filter(n => !n.done_at).map(n => n.key).sort().join() + "|" + (isStaff() ? sigReqs.map(p => p.id + p.sign_req_at).join() + infoReqs.map(p => p.id + p.info_req_at).join() : "");
+const ncState = () => me.id + "|" + ncList.filter(ncOpen).map(n => n.key).sort().join() + "|" + (isStaff() ? sigReqs.map(p => p.id + p.sign_req_at).join() + infoReqs.map(p => p.id + p.info_req_at).join() : "");
 async function ncTick(){
   await meFresh().catch(() => {}); await refreshNc(); if(!me || ncSig === ncState()) return;
   if(isStaff() && adminMode()){ const one = vis("rqDetail"); await admLoad(); if(!me) return; if(one && vis("rqDetail")) reqBanner(true); }
@@ -11944,11 +11955,11 @@ function paintCol(){
   if($("ncMore")) $("ncMore").onclick = () => { ncAll = true; paintCol(); };
 }
 /* what was handled before (the person's own notices) */
-function histHtml(n){ const l = ncList.filter(x => x.done_at || x.info).slice(0, n); return '<div class="xng"><span>Earlier</span><span>' + l.length + '</span></div>' + (l.map(x => '<div class="xnt old">' + xTile(x.done_at ? "check" : "msg") + '<div class="xtx"><b>' + esc(x.title) + '</b><span>' + esc((x.sub ? x.sub + " \u00B7 " : "") + fmtDT(x.at)) + '</span></div></div>').join("") || '<p class="xno">Nothing here yet.</p>'); }
+function histHtml(n){ const l = ncList.filter(x => !ncOpen(x)).slice(0, n); return '<div class="xng"><span>Earlier</span><span>' + l.length + '</span></div>' + (l.map(x => '<div class="xnt old">' + xTile(x.info ? "msg" : "check") + '<div class="xtx"><b>' + esc(x.title) + '</b><span>' + esc((x.sub ? x.sub + " \u00B7 " : "") + fmtDT(x.at)) + '</span></div></div>').join("") || '<p class="xno">Nothing here yet.</p>'); }
 function paintNoticePage(list){
   const p = document.querySelector('#adminView [data-pane="notifications"]'), n = g => list.filter(x => x.g === g).length;
   const cur = ncFilt ? list.filter(x => x.g === ncFilt) : list;
-  p.innerHTML = xBanner({ t:"Notifications", s:list.length + " pending", stats:xStats([{ k:"stop", i:"stop", l:"Work is stopped", n:n("stop"), s:"Do these first", t:"red" }, { k:"ap", i:"check", l:"To approve", n:n("ap"), s:"Waiting for you" }, { k:"fix", i:"tools", l:"To fix", n:n("fix"), s:"No hurry", t:"amb" }, { k:"old", i:"clock", l:"Earlier", n:ncList.filter(x => x.done_at || x.info).length, s:"Handled", t:"blu" }], ncFilt) }) +
+  p.innerHTML = xBanner({ t:"Notifications", s:list.length + " pending", stats:xStats([{ k:"stop", i:"stop", l:"Work is stopped", n:n("stop"), s:"Do these first", t:"red" }, { k:"ap", i:"check", l:"To approve", n:n("ap"), s:"Waiting for you" }, { k:"fix", i:"tools", l:"To fix", n:n("fix"), s:"No hurry", t:"amb" }, { k:"old", i:"clock", l:"Earlier", n:ncList.filter(x => !ncOpen(x)).length, s:"Handled", t:"blu" }], ncFilt) }) +
     '<section class="xcd">' + (ncFilt === "old" ? histHtml(100) : xNotes(cur) || '<p class="xno">' + ico("check", 18) + 'Nothing is waiting.</p>') + '</section>';
   xWire(p, cur); p.querySelectorAll("[data-st]").forEach(b => b.onclick = () => { ncFilt = ncFilt === b.dataset.st ? null : b.dataset.st; paintCol(); });
 }
@@ -11957,7 +11968,8 @@ let ncFilt = null;
 const RC_STEPS = ["projects","trades","bills","inchp","pend","over","prep","prog","reg","rep"];
 /* where the card stands when there is no room beside the page */
 const rcSlot = () => mqCol.matches ? null : uStep === "over" ? $("ovNc") : uStep === "prep" ? $("bpNc") : uStep === "prog" ? $("pgNc") : uStep === "reg" ? $("rgNc") : uStep === "rep" ? $("rpNc") : uStep === "pend" && uRole === "sic" && ["rtPend","rtTeam"].some(i => $(i).classList.contains("on")) ? $("asNc") : null;
-const roleNeeds = () => ncList.filter(n => !n.done_at && !n.info).map(n => ({ g:/^Reminder|disagreed|^Returned|returned$|stuck|^Unassigned|not started/i.test(n.title) ? "stop" : "ap", i:n.xfer ? "swap" : ROLE_SVG[n.role] || (n.role === "con" ? "sign" : "bell"), t:n.title, s:n.sub || "", b:n.xfer || /^New check date/.test(n.title) ? "Answer" : n.role === "sic" && /assign/i.test(n.title) ? "Assign" : "Open", pg:[], run() { return n.role === "sic" ? sicTask(n, this.b) : openTask(n); } }));
+const msgNeed = n => ({ g:/^Urgent: /.test(n.title) ? "stop" : "ap", i:"msg", t:n.title, s:fmtDT(n.at), b:"OK", pg:[], at:n.at, run:() => readMsg(n) });
+const roleNeeds = () => ncList.filter(ncOpen).map(n => n.info ? msgNeed(n) : ({ g:/^Reminder|disagreed|^Returned|returned$|stuck|^Unassigned|not started/i.test(n.title) ? "stop" : "ap", i:n.xfer ? "swap" : ROLE_SVG[n.role] || (n.role === "con" ? "sign" : "bell"), t:n.title, s:n.sub || "", b:n.xfer || /^New check date/.test(n.title) ? "Answer" : n.role === "sic" && /assign/i.test(n.title) ? "Assign" : "Open", pg:[], run() { return n.role === "sic" ? sicTask(n, this.b) : openTask(n); } }));
 function paintRoleCol(){
   const c = $("ncol"), pg = document.querySelector("#appView .page"), slot = rcSlot(), on = (mqCol.matches || !!slot) && RC_STEPS.includes(uStep) && !!me && vis("userView");
   show(c, on); pg.classList.toggle("two", on && !slot); if(!on) return;
@@ -12136,6 +12148,7 @@ function admNeeds(){
   tradeRows.filter(t => t.status === "pending").forEach(t => { const c = tradeClash(t.name, t.id).near; add("ap", "trade", "New trade: " + t.name, (c ? "Similar to " + c.name : t.requested_name || "") + (t.requested_at ? " \u00B7 " + ago(t.requested_at) : ""), "Review", ["trades"], () => openTrades("req"), { tr:c ? c.name : t.name, at:t.requested_at }); });
   allProjects.filter(p => p.loc_pending).forEach(p => add("ap", "zone", "Project location", p.name + " \u00B7 " + ago(p.loc_pending.at), "Review", ["projects"], () => goTeam(p.id), { pids:[String(p.id)], at:p.loc_pending.at }));
   /* the person's own work in another role, and a transfer that waits for his answer */
+  ncList.filter(ncMsg).forEach(n => out.push(Object.assign({ pids:[], uid:null, tr:null }, msgNeed(n), { g:"ap" })));
   ncList.filter(n => !n.done_at && !n.info && (n.role !== "admin")).forEach(n => add("ap", n.xfer ? "swap" : ROLE_SVG[n.role] || "bell", n.title, n.sub || "", n.xfer ? "Answer" : "Open", [], () => openTask(n), { at:n.at }));
   out.sort((a, b) => a.g === "ap" && b.g === "ap" ? String(b.at || "").localeCompare(String(a.at || "")) : (a.g === "ap") - (b.g === "ap"));   /* newest first */
   /* to fix */
