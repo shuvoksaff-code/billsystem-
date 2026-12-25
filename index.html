@@ -2413,12 +2413,7 @@ body.insum #appView .hdr .me{flex:none;margin-left:0;gap:10px}
 #appView .sbt .tic{display:block;height:20px;line-height:0;font-size:0}
 #appView .sbt .astog b{order:2;font:600 12px/1.1 var(--font)}#appView .sbt .astog .sw{order:1;width:46px;height:20px}#appView .sbt .astog .sw::after{width:14px;height:14px}#appView .sbt .astog input:checked+.sw::after{left:29px}
 #appView .sbt #bDel{order:9;margin-left:auto;color:#B3141B;border-color:#E9B4B7}#appView .sbt #bDel:hover{background:#FDECEC}
-#appView .sbt #ubsDots{display:none;order:8}
-#appView .sbt.fold #ubsDots{display:inline-flex;margin-left:auto;min-width:46px}
-#appView .sbt.fold:not(.selm) .sbmore{display:none}
-#appView .sbt.fold.open:not(.selm) .sbmore{display:flex;flex-direction:column;gap:2px;position:absolute;right:0;top:calc(100% + 6px);z-index:30;width:220px;padding:6px;background:#fff;border:1px solid #DDE0E4;border-radius:14px;box-shadow:0 12px 32px rgba(37,39,43,.18)}
-#appView .sbt.fold:not(.selm) .sbmore .tosum:not(.hide){flex-direction:row;justify-content:flex-start;gap:12px;width:100%;min-height:46px;padding:0 12px!important;border-color:transparent;font-size:14px!important;margin:0}
-#appView .sbt.selm .sbmore>:not(#ubsSel),#appView .sbt.selm #ubsToLB,#appView .sbt.selm #ubsAdd,#appView .sbt.selm #ubsDots{display:none}
+#appView .sbt.selm .sbmore>:not(#ubsSel),#appView .sbt.selm #ubsToLB,#appView .sbt.selm #ubsAdd{display:none}
 @media (max-width:699px){body.insum #hLogo{display:none}#appView .hdr>.sbt{gap:6px}#appView .hdr>.sbt .back{font-size:0!important;gap:0;width:42px;padding:0!important;justify-content:center}}
 #appView .savebar.sbar2{background:none;box-shadow:none;padding:0;margin-top:10px;pointer-events:none;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:nowrap;bottom:10px}body.up #appView .savebar.sbar2{bottom:calc(10px - var(--nb))}
 #appView .savebar.sbar2>*{pointer-events:auto}
@@ -2426,7 +2421,9 @@ body.insum #appView .hdr .me{flex:none;margin-left:0;gap:10px}
 #appView #ubsSave:not(.saved){background:#C8161D;border-color:#C8161D;color:#fff}
 #appView .savebar.sbar2 .st2{order:0;flex:0 1 auto;min-width:0;text-align:left;padding:9px 14px;border-radius:12px;background:#fff;border:1px solid #DDE0E4;box-shadow:0 4px 14px rgba(37,39,43,.16)}
 #appView .savebar.sbar2 .st2.bad{background:#FDECEC;border-color:#E9B4B7;color:#B3141B;font-weight:600}#appView .savebar.sbar2 .st2.off{display:none}
-body.insum.sumna #appView .hdr .me{display:none}@media (max-width:699px){#appView .sbt.selm #ubsAutoW{display:none}#appView .sbt.selm .tosum{padding:0 4px!important}}
+body.insum.sumtw #appView .sbt .tosum{white-space:normal;width:min-content;line-height:1.05!important;gap:2px}body.insum.sumtw #appView .hdr>.sbt .back{padding:0 9px 0 5px}
+body.insum.sumwr #appView .gbar{height:auto}body.insum.sumwr #appView .hdr{height:auto;padding-top:6px;padding-bottom:6px}body.insum.sumwr #appView .hdr .me,body.insum.sumwr #hLogo{display:none}
+body.insum.sumwr #appView .hdr>.sbt{flex-wrap:wrap;gap:5px}body.insum.sumwr #appView .sbt .topbtns{display:contents}body.insum.sumwr #appView .sbt :is(.tosum,.astog.xl,.back){flex:1 1 auto;margin:0;min-height:52px}body.insum.sumwr #appView .hdr>.sbt .back{flex:none}
 /* ---------- Home banner (ui/home.js; look approved 25-12-2026, home-banner-mockup-v6) ---------- */
 .hb{position:relative;height:220px;box-sizing:border-box;border-radius:18px;overflow:hidden;color-scheme:only light;forced-color-adjust:none;isolation:isolate}
 .hbs,.hbo{position:absolute;inset:0;overflow:hidden}.hbo.nw{animation:hbfi .9s ease-out both}@keyframes hbfi{from{opacity:0}}
@@ -2439,6 +2436,8 @@ body.insum.sumna #appView .hdr .me{display:none}@media (max-width:699px){#appVie
 #uRoles>.hb,#conHb{margin:0 0 14px}@media (min-width:1180px){#adHome>.hero{border-color:transparent}}
 @media (max-width:560px){.hb{height:272px}#appView .hbg{font-size:13.5px}.hbn{font-size:15px}.hba{width:44px;height:44px}}
 @media (prefers-reduced-motion:reduce){.hbo.nw{animation:none}.hbt{transition:none}}
+
+@media (max-width:699px){body.insum.sumwr #appView .hdr{padding-left:8px;padding-right:8px}body.insum.sumwr #appView .hdr>.sbt{gap:4px}body.insum.sumwr #appView .hdr>.sbt .back{width:34px}body.insum.sumwr #appView .sbt :is(.tosum,.astog.xl){padding:0 2px!important;min-width:44px}}
 
 </style>
 </head>
@@ -2861,7 +2860,6 @@ body.insum.sumna #appView .hdr .me{display:none}@media (max-width:699px){#appVie
                 <button class="tosum lbb" id="ubsToLB" type="button" title="View Labour Bill"><span class="tic" data-ic="bill" aria-hidden="true"></span><span class="btx">Labour Bill</span></button>
                 <button class="tosum gry" id="ubsAdd" type="button" title="Add more items"><span class="tic" data-ic="plus" aria-hidden="true"></span><span class="btx">Add Items</span></button>
                 <label class="astog xl" id="ubsAutoW" title="Save the Summary Book automatically while you type"><input type="checkbox" id="ubsAuto"><span class="sw"></span><b>AutoSave</b><em id="ubsAutoTxt">On</em></label>
-                <button class="tosum gry" id="ubsDots" type="button" title="More" aria-label="More" aria-expanded="false" aria-controls="ubsMore"><span class="tic" data-ic="more" aria-hidden="true"></span></button>
               </div>
             </div>
             <div class="pheadbar"><div class="nm"><b id="ubsName"></b><span id="ubsSub"></span></div></div>
@@ -11873,21 +11871,19 @@ function paintSide(){
 function sumTop(){
   const bar = $("ubsTop"), on = vis("uBillSum") && !$("uBillSum").closest(".hide"), hd = document.querySelector("#appView .hdr"); if(!bar) return;
   if(on !== (bar.parentElement === hd)) on ? hd.prepend(bar) : $("uBillSum").prepend(bar);
-  document.body.classList.toggle("insum", on); sumMore(false); sumFit();
+  document.body.classList.toggle("insum", on); sumFit();
 }
-/* one line always: first everything, then without the name beside the picture, then the lesser tools go under "..."; a small phone also gives the picture's place */
+/* every tool is always in sight (Nazmul 25-12-2026: nothing goes under "..."): one line; too narrow: without the name beside the picture, then names in
+   two lines, and on a phone the tools stand in two rows (the top line grows, --th) */
 let sumFitT = 0;
 function sumFit(){ if(!sumFitT) sumFitT = requestAnimationFrame(() => { sumFitT = 0;
-  const bar = $("ubsTop"), l = $("ubsBtns"), c = document.body.classList; if(!c.contains("insum")) return;
-  const over = () => l.scrollWidth > l.clientWidth + 1;
-  c.remove("sumnn", "sumna"); bar.classList.remove("fold"); if(over()) c.add("sumnn"); if(over()){ bar.classList.add("fold"); c.remove("sumnn"); if(over()) c.add("sumnn"); if(over()) c.add("sumna"); }
-  if(!bar.classList.contains("fold")) sumMore(false);
+  const l = $("ubsBtns"), c = document.body.classList, app = $("appView"), over = () => l.scrollWidth > l.clientWidth + 1;
+  c.remove("sumnn", "sumtw", "sumwr"); app.style.removeProperty("--th"); if(!c.contains("insum")) return;
+  for(const k of ["sumnn", "sumtw", "sumwr"]) if(over()) c.add(k);
+  if(c.contains("sumwr")) app.style.setProperty("--th", document.querySelector("#appView .gbar").offsetHeight + "px");
 }); }
-function sumMore(on){ $("ubsTop").classList.toggle("open", on); $("ubsDots").setAttribute("aria-expanded", String(on)); }
 function wireSumTop(){
   $("ubsTop").querySelectorAll(".tic[data-ic]").forEach(x => { x.innerHTML = ico(x.dataset.ic, 20); });
-  $("ubsDots").onclick = e => { e.stopPropagation(); sumMore(!$("ubsTop").classList.contains("open")); };
-  document.addEventListener("click", () => sumMore(false)); document.addEventListener("keydown", e => { if(e.key === "Escape") sumMore(false); });
   addEventListener("resize", sumFit); if(document.fonts && document.fonts.ready) document.fonts.ready.then(sumFit);
 }
 
@@ -11897,7 +11893,7 @@ function setUp(on){ if(on !== scUp){ scUp = on; document.body.classList.toggle("
 function pageChanged(){ setUp(false); document.body.classList.toggle("inwo", $("uBillWO").getClientRects().length > 0); const b = document.querySelector("#appView .body"); if(b) b._y = b.scrollTop; placeCol(); paintCol(); }
 function wireScroll(){
   const b = document.querySelector("#appView .body"); let run = 0, tick = false; b._y = 0;
-  const held = () => { const a = document.activeElement; return document.querySelector("#ubsTop.open,.insum #ubsTop.selm") || $("popMenu") || $("dueMenu") || seen($("mdl")) || document.querySelector(".fdlg") || $("ubNewMenu").classList.contains("open") || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== "checkbox" && a.closest(".hdr,.xtb,.pgtools,.xlsticky,.sumtools,.ubar,#accNav,.sicbar")); };
+  const held = () => { const a = document.activeElement; return document.querySelector(".insum #ubsTop.selm") || $("popMenu") || $("dueMenu") || seen($("mdl")) || document.querySelector(".fdlg") || $("ubNewMenu").classList.contains("open") || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) && a.type !== "checkbox" && a.closest(".hdr,.xtb,.pgtools,.xlsticky,.sumtools,.ubar,#accNav,.sicbar")); };
   b.addEventListener("scroll", () => {
     if(tick) return; tick = true;
     requestAnimationFrame(() => { tick = false;
