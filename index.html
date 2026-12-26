@@ -2320,6 +2320,9 @@ body.bigtext :is(.xcd,.xbn .xbt1,.xsts,.xfc,#uToday,.rcard,.rstat,.bhcard,.pcard
 .bpcr{flex:none;text-align:right;font-size:14px;white-space:nowrap}.bpcr s{display:block;font-size:13px;color:#5A5E65}.bpcr b{color:#2F5488}
 .bpfc2{scroll-margin-top:80px}.bpfc2>.xrw{border:0;padding-top:0}.bpnt{display:flex;gap:11px;padding:11px 12px;border-radius:12px;background:#F7F8F9;color:#5A5E65}.bpnt>div{flex:1;min-width:0}.bpnt small{font-size:12px}.bpnt p{margin:2px 0 0;font-size:14px;line-height:1.45;color:#25272B;overflow-wrap:anywhere}.bpnt :is(audio,video){display:block;max-width:100%;margin-top:9px}.bpnt video{max-height:240px}
 .bpfi{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid #EDEEF1}.bpfi>div{flex:1;min-width:0}.bpfi p{margin:0}.bpfi .nm{font-size:14px;font-weight:600;line-height:1.5}.bpfi .nm span{font-weight:400;color:#5A5E65;margin:0 6px}.bpfi .nm .xpl{margin:0 0 0 4px;font-weight:600;color:#B3141B}.bpfi.ok .nm .xpl{color:#1F5F50}.bpfi .wy{margin:6px 0;padding:8px 11px;border-radius:10px;background:#FDECEC;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.bpfi.ok .wy{background:#F1F2F4}.bpfi .qt{font-size:13px}.bpfi .qt span{color:#5A5E65}.bpfi .qt .mb{margin-left:14px;white-space:nowrap}.bpfi>.xbt{min-width:104px;justify-content:center}
+.ntr{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #EDEEF1}.ntr:last-child{border-bottom:0}.ntr>div:first-child{flex:1;min-width:0}.ntr p{margin:0}.ntr .nm{font-size:13px;line-height:1.45;color:#5A5E65}.ntr .nm b{font-weight:600;color:#25272B}.ntr .nm span{margin-left:4px}.ntr .tx{margin:3px 0;font-size:15px;line-height:1.5;color:#25272B;white-space:pre-line;overflow-wrap:anywhere}.ntr small{font-size:12px;color:#5A5E65}.ntb{display:flex;gap:7px;flex:none}.nti{margin-top:16px}.nthd{display:flex;gap:8px;align-items:center;min-width:0}
+@media (min-width:700px){.bptb:has([data-ntn]) select{max-width:150px}}
+@media (max-width:699px){.bpwos>.xhd{flex-wrap:wrap}.nthd{flex:1 1 100%}.nthd select{flex:1;min-width:0;max-width:none!important}.ntr{flex-direction:column;align-items:stretch;gap:9px}.ntb{justify-content:flex-end}.bptb [data-ntn]{flex:1 1 100%;justify-content:center}}
 .bpft{display:flex;align-items:center;gap:10px;padding-top:13px}.bpft>span{flex:1;font-size:12px;color:#5A5E65}.bpft.end{justify-content:flex-end;padding:0 0 14px}
 tr.bpat td{background:#FBF0DC!important;transition:background .4s}
 .bpgp{margin:0 0 6px;font-size:12px;color:#7A5200}.bpmb{display:flex;gap:14px;padding:4px 0;border-top:1px solid #EDEEF1}.bpmb>b{width:66px;padding-top:12px;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.bpmb>div{flex:1;min-width:0}.bpmb button{display:grid;grid-template-columns:minmax(0,1fr) 130px 120px;gap:2px 10px;align-items:center;width:100%;min-height:44px;padding:4px 0;border:0;background:none;font:13px/1.4 var(--font);color:#25272B;text-align:left;cursor:pointer}.bpmb button:hover b{text-decoration:underline}.bpmb button b{font-weight:600}.bpmb .q{text-align:right;font-weight:600}.bpmb em{grid-column:1/-1;font-style:normal;font-size:12px;color:#7A5200}
@@ -14407,7 +14410,7 @@ function bpItems(d){
 
 /* ---------- data ---------- */
 async function bpLoad(){
-  const [B, W, E] = await Promise.all([sb.from("bills").select("*"), sb.from("work_orders").select("*"), sb.from("bill_events").select("id,bill_id,type,at")]);
+  const [B, W, E] = await Promise.all([sb.from("bills").select("*"), sb.from("work_orders").select("*"), sb.from("bill_events").select("id,bill_id,type,at"), ntLoad()]); ntDone = null;
   [B, W, E].forEach(r => { if(r.error) throw new Error(r.error.message); });
   const T = []; roleProjectsFor("bill").slice().sort(byName).forEach(p => { const b = (B.data || []).filter(x => String(x.project_id) === String(p.id)), w = (W.data || []).filter(x => String(x.project_id) === String(p.id));
     trList([...b, ...w]).forEach(tr => { const raw = w.find(x => x.trade === tr), l = b.filter(x => x.trade === tr); if(raw && !raw.draft || raw && raw.approved || l.length) T.push(bpDesk(p, tr, raw, l)); }); });
@@ -14459,7 +14462,8 @@ function bpItemPop(d, k){
   const f = (a, v) => '<div><small>' + a + '</small><b>' + esc(v) + '</b></div>';
   openPanel(x.code + " " + x.desc + (x.floor ? " \u00B7 " + x.floor : ""), '<div class="xfc bpfc">' + f("Estimated", x.est == null ? "-" : bpU(x.est, x.unit)) + f("Billed so far", bpU(x.done, x.unit)) + f(x.left != null && x.left < 0 ? "Over by" : "Left", x.left == null ? "-" : bpU(Math.abs(x.left), x.unit)) + f("Pending due", x.due ? bpU(x.due, x.unit) : "None") + '</div>' +
     (rows.map(({ b, s }) => { const q = billQty(s).v, kept = DUE_K.filter(z => qn(s[z]) > 0).map(z => DUE_LBL[z] + " " + nq(qn(s[z]))), src = Array.isArray(s.dc_src) && s.dc_src.length ? s.dc_src.map(z => nq(qn(z.q)) + " due from the " + ordinal(z.ra) + " R/A") : qn(s.dc) > 0 ? [nq(qn(s.dc)) + " completed due"] : [];
-      return xRow(b.is_final ? "flag" : "doc", billName(b), [mbRef(s).replace("Ref: ", "").replace(/\s+/g, " "), b.status === "draft" ? "Draft" : "Sent " + ovDay(b.submitted_at)].concat(kept.map(t => "(-) " + t), src.map(t => "(+) " + t)).filter(Boolean).join(" \u00B7 "), '<b class="bpq">' + esc(bpU(q == null || Number.isNaN(q) ? 0 : q, x.unit)) + '</b>'); }).join("") || '<p class="xno">This item is not in any bill yet.</p>'));
+      return xRow(b.is_final ? "flag" : "doc", billName(b), [mbRef(s).replace("Ref: ", "").replace(/\s+/g, " "), b.status === "draft" ? "Draft" : "Sent " + ovDay(b.submitted_at)].concat(kept.map(t => "(-) " + t), src.map(t => "(+) " + t)).filter(Boolean).join(" \u00B7 "), '<b class="bpq">' + esc(bpU(q == null || Number.isNaN(q) ? 0 : q, x.unit)) + '</b>'); }).join("") || '<p class="xno">This item is not in any bill yet.</p>') + ntItem(d, k));
+  ntWire($("pnBody"));
 }
 
 /* ---------- pages ---------- */
@@ -14485,9 +14489,9 @@ function bpPaint(){
   on("bill", v => bpBill(bpD.by.get(v))); on("line", v => sicTimeline(bpD.by.get(v).b));
   on("cont", v => { const d = bpDeskOf(v), r = bpReady(d); bpGoOn(d, r.next && r.next[0]); }); on("new", v => bpNew(bpDeskOf(v))); on("desk", v => bpTradePg(bpDeskOf(v))); on("dop", v => bpDueOpen(bpDeskOf(v)));
   on("cor", v => bpGo("cor", { t:v }, "")); on("itm", v => { const [i, f] = v.split("^"); bpGo("it:" + i, { it:f || "" }, bpKey); });
-  on("pop", v => { const [i, k] = v.split("^"); bpItemPop(bpDeskOf(i), k); }); on("kd", v => { bpF.kd = v; bpPaint(); }); on("more", () => { bpMax += 60; bpPaint(); });
+  on("pop", v => { const [i, k] = v.split("^"); bpItemPop(bpDeskOf(i), k); }); on("kd", v => { bpF.kd = v; if(bpKey.slice(0, 2) === "nt") bpMax = 40; bpPaint(); }); on("more", () => { bpMax += 60; bpPaint(); });
   on("xls", () => { const t = bpTable(); download(t.f + "-" + todayStr() + ".csv", csv(t.r), "text/csv"); }); on("prn", () => { const t = bpTable(); printTable(t.t, t.r); });
-  bpWire2(on);
+  bpWire2(on); ntWire(box);
   if($("bpBk")) $("bpBk").onclick = () => bpBack === "trade" ? bpTradePg(bpDeskOf(bpKey.slice(3))) : bpGo(bpKey.includes(":") && !bpBack.includes(":") ? bpBack : "", {}, "");
   if($("bpQ")) $("bpQ").oninput = () => { bpF.q = $("bpQ").value; clearTimeout(bpPaint.t); bpPaint.t = setTimeout(() => { if(uStep === "prep") bpPaint(); }, 180); };
   [["bpSd","d"],["bpSs","st"],["bpSf","fl"]].forEach(([i, k]) => { if($(i)) $(i).onchange = () => { bpF[k] = $(i).value; bpMax = 40; bpPaint(); }; });
@@ -14516,10 +14520,10 @@ function bpJobs(){
   const J = [], t = todayStr();
   bpFixAll().forEach(({ x, f }) => { const n = f.items.length, dn = f.items.filter(i => i.done).length; J.push({ i:f.ho ? "back2" : "warn", c:f.ho ? "red" : "amb", t:f.cut ? "Sign the cut" : f.wait ? "Accept the returned bill" : f.ho ? "Fix the returned bill" : "Contractor disagreed", d:x.d.name + " \u00B7 " + raName(x.b), s:[n ? (dn ? dn + " of " + n + " items changed" : bpN(n, "item")) : f.note ? "\u201C" + f.note + "\u201D" : "", f.voice ? "Voice note" : "", f.at ? (ageDays(f.at) < 1 ? "today" : bpN(ageDays(f.at), "day") + " ago") : ""], b:[f.wait || f.cut ? "Open" : "Fix", "dark", 'data-fx1="' + esc(x.b.id) + '"'] }); });
   bpVisits().forEach(x => { const a = asgOf(x.b); J.push({ i:"cal", c:"blu", t:"Checker comes " + (a.date === t ? "today" : a.date === isoAdd(t, 1) ? "tomorrow" : "on " + dmy(a.date)), d:x.d.name + " \u00B7 " + raName(x.b), s:[dmy(a.date), a.to_name], b:["Visit sheet", "", 'data-vs="' + esc(x.b.id) + '"'] }); });
-  bpDrafts().filter(d => !bpWhy(d.draft)).forEach(d => { const r = bpReady(d), w = d.wo ? bpCheck(d).W.length : 0, m = r.st.filter(x => !x[2]).map(x => x[1] + " " + x[3]); J.push({ i:"edit", c:"amb", t:m.length ? "Finish the draft" : "Check and send", d:d.name + " \u00B7 " + raName(d.draft), s:[m.length ? "Missing: " + m.join(", ") : "Everything is filled", w ? bpN(w, "warning") : ""], tap:'data-ck="' + esc(d.id) + '"', b:!d.wo ? null : m.length ? ["Continue", "", 'data-cont="' + esc(d.id) + '"'] : ["Check", "dark", 'data-ck="' + esc(d.id) + '"'] }); });
-  bpStart().forEach(d => { const near = d.sent.length && d.pr.pct >= 90; if(!near && d.sent.length && d.gap < 7) return;
-    J.push(near ? { i:"flag", c:"", t:"Ready for the Final Bill?", d:d.name + " \u00B7 " + n2(d.pr.pct) + "% billed", s:[d.dn ? bpN(d.dn, "pending due") : "", bpN(bpFinalOf(d).never.length, "item") + " never billed"], b:["See list", "", 'data-fn="' + esc(d.id) + '"'] }
-      : { i:"plus", c:"grn", t:d.sent.length ? "Start the next bill" : "Start the first bill", d:d.name + " \u00B7 " + ordinal(d.next) + " R/A", s:[d.gap > 0 ? bpN(d.gap, "day") + " not billed" : "", d.dn ? bpN(d.dn, "pending due") : ""], b:["Start", "", 'data-new="' + esc(d.id) + '"'] }); });
+  bpDrafts().filter(d => !bpWhy(d.draft)).forEach(d => { const r = bpReady(d), w = d.wo ? bpCheck(d).W.length : 0, nt = ntNow(d).length, m = r.st.filter(x => !x[2]).map(x => x[1] + " " + x[3]); J.push({ i:"edit", c:"amb", t:m.length ? "Finish the draft" : "Check and send", d:d.name + " \u00B7 " + raName(d.draft), s:[m.length ? "Missing: " + m.join(", ") : "Everything is filled", w ? bpN(w, "warning") : "", nt ? bpN(nt, "note") : ""], tap:'data-ck="' + esc(d.id) + '"', b:!d.wo ? null : m.length ? ["Continue", "", 'data-cont="' + esc(d.id) + '"'] : ["Check", "dark", 'data-ck="' + esc(d.id) + '"'] }); });
+  bpStart().forEach(d => { const near = d.sent.length && d.pr.pct >= 90, nt = ntNow(d).length; if(!near && d.sent.length && d.gap < 7) return;
+    J.push(near ? { i:"flag", c:"", t:"Ready for the Final Bill?", d:d.name + " \u00B7 " + n2(d.pr.pct) + "% billed", s:[d.dn ? bpN(d.dn, "pending due") : "", bpN(bpFinalOf(d).never.length, "item") + " never billed", nt ? bpN(nt, "note") : ""], b:["See list", "", 'data-fn="' + esc(d.id) + '"'] }
+      : { i:"plus", c:"grn", t:d.sent.length ? "Start the next bill" : "Start the first bill", d:d.name + " \u00B7 " + ordinal(d.next) + " R/A", s:[d.gap > 0 ? bpN(d.gap, "day") + " not billed" : "", d.dn ? bpN(d.dn, "pending due") : "", nt ? bpN(nt, "note") : ""], b:["Start", "", 'data-new="' + esc(d.id) + '"'] }); });
   return J;
 }
 /* My Work Orders: where each one stands; one Work Order can be in more than one group (a bill on the way and the next one can start) */
@@ -14542,7 +14546,7 @@ function bpHome(){
     return '<tr><td class="nm"><button type="button" data-desk="' + esc(d.id) + '">' + esc(d.tr) + '</button><small>' + esc(d.p.name) + '</small></td>' + cell("Contractor", esc((d.wo || {}).firm_name || "-"), "l") + cell("Bill", x.b ? esc(raName(x.b)) : "-", "l") +
       cell("Where it is", '<span class="xpls">' + xPill(...x.st) + (d.can && x.b ? xPill(ordinal(d.next) + " R/A can start", "grn") : "") + '</span>', "l wr") + cell("Days", x.day == null ? "-" : x.day < 1 ? "Today" : x.day) +
       cell("Billed", d.wo && d.pr.val ? '<button type="button" class="pg" data-itm="' + esc(d.id) + '^' + (x.over ? "over" : "") + '" aria-label="Item balance of ' + esc(d.name) + '"><span class="bpbr"><i style="width:' + Math.min(100, d.pr.pct) + '%"></i></span>' + n2(d.pr.pct) + '%</button>' + (x.over ? '<small class="red">' + bpN(x.over, "item") + ' over</small>' : '') : "-", "pc") + '</tr>'; };
-  const cW = '<section class="xcd ov3 bpwos">' + xHead("My Work Orders", ps.length > 1 ? bpSel("bpSt", "Project", [["","All projects"]].concat(ps), bpF.t) : "", L.length) + (L.length ? '<table class="bpit bpwt"><thead><tr><th>Work Order</th><th>Contractor</th><th>Bill</th><th>Where it is</th><th>Days</th><th>Billed</th></tr></thead><tbody>' + L.slice(0, bpMax).map(wo).join("") + '</tbody></table>' + (L.length > bpMax ? '<button type="button" class="xmore" data-more="1">Show more (' + (L.length - bpMax) + ')</button>' : '') : '<p class="xno">' + (S.length ? "No Work Order matches." : "No Work Order is ready yet.") + '</p>') + '</section>';
+  const cW = '<section class="xcd ov3 bpwos">' + xHead("My Work Orders", '<div class="nthd">' + (ntMiss ? "" : xBtn("Notes" + (ntAll() ? " " + ntAll() : ""), "", "edit", 'data-go="nt"')) + (ps.length > 1 ? bpSel("bpSt", "Project", [["","All projects"]].concat(ps), bpF.t) : "") + '</div>', L.length) + (L.length ? '<table class="bpit bpwt"><thead><tr><th>Work Order</th><th>Contractor</th><th>Bill</th><th>Where it is</th><th>Days</th><th>Billed</th></tr></thead><tbody>' + L.slice(0, bpMax).map(wo).join("") + '</tbody></table>' + (L.length > bpMax ? '<button type="button" class="xmore" data-more="1">Show more (' + (L.length - bpMax) + ')</button>' : '') : '<p class="xno">' + (S.length ? "No Work Order matches." : "No Work Order is ready yet.") + '</p>') + '</section>';
   const cur = bpMon >= bpD.now, cor = bpCorRows(true).filter(r => bpMonOf(r.at) === bpMon);
   const cM = '<section class="xcd ov4" id="bpMt"><div class="xhd ovmh"><h2>' + (cur ? "This month" : "Month") + '</h2><div class="ovmn">' + xBtn("", "", "left", 'data-mv="-1"' + (bpMon <= bpFirst() ? " disabled" : ""), "Previous month") + '<b>' + esc(monthName(bpMon)) + '</b>' + xBtn("", "", "right", 'data-mv="1"' + (cur ? " disabled" : ""), "Next month") + '</div>' + xBtn("Report", "", "print", 'data-go="rp"') + '</div><div class="bpmo">' + ["sent","app","ret","dis"].map(k => '<button type="button" data-go="m:' + k + '"><span>' + { sent:"Sent", app:"Approved", ret:"Returned", dis:"Disagreed" }[k] + '</span><b>' + bpMonth(k).length + '</b></button>').join("") + '</div>' +
     xHead("Corrected by Head Office", cor.length ? xLink("View all " + cor.length, 'data-cor="' + bpMon + '"') : bpCorRows(true).length ? xLink("Earlier months", 'data-cor=""') : "") + (cor.slice(0, 3).map(bpCorRow).join("") || bpNone("No item was corrected.")) + '</section>';
@@ -14604,13 +14608,14 @@ function bpCard(p, tr, bls, wos){
 /* ---------- trade page: the Work Order's facts, tools and what the draft still needs ---------- */
 async function bpTradeTop(tr){
   const top = $("bpTop"), p = wsProject, { data } = await sb.from("work_orders").select("*").eq("project_id", p.id).eq("trade", tr); if(uStep !== "bills" || uRole !== "bill" || bpTrade !== tr) return;
+  await ntLoad(); if(uStep !== "bills" || uRole !== "bill" || bpTrade !== tr) return;
   const raw = (data || [])[0], d = bpDesk(p, tr, raw, bpTradeAll || []), w = d.wo, f = (a, v) => '<div><small>' + a + '</small><b>' + v + '</b></div>';
   top.innerHTML = !w ? '<section class="xcd">' + xRow("warn", "No approved Work Order", raw && !raw.draft ? RC_LBL[raw.rate_status] || "Waiting for rate check" : "The Work Order Preparer has not submitted it yet") + '</section>' :
-    '<section class="xcd bpwo"><div class="xhd"><h2>' + esc(w.firm_name || "Work Order") + '</h2><div class="xacts">' + xBtn("Work Order", "", "docs", 'id="bpTw"') + xBtn("Item balance", "", "chart", 'id="bpTi"') + xBtn("Pending dues " + d.dn, "", "clock", 'id="bpTd"') + (d.sent.length && !d.fin ? xBtn("Final Bill check", "", "flag", 'id="bpTf"') : "") + '</div></div><div class="xfc">' +
+    '<section class="xcd bpwo"><div class="xhd"><h2>' + esc(w.firm_name || "Work Order") + '</h2><div class="xacts">' + xBtn("Work Order", "", "docs", 'id="bpTw"') + xBtn("Item balance", "", "chart", 'id="bpTi"') + xBtn("Pending dues " + d.dn, "", "clock", 'id="bpTd"') + (ntMiss ? "" : xBtn("Notes " + ntOf(d).length, "", "edit", 'id="bpTn"')) + (d.sent.length && !d.fin ? xBtn("Final Bill check", "", "flag", 'id="bpTf"') : "") + '</div></div><div class="xfc">' +
       f("W/O No.", esc(w.wo_no || "-")) + f("W/O Date", esc(dmy(w.wo_date))) + f("SD", (numEmpty(w.sd_pct) || Number(w.sd_pct) ? pctTxt(numEmpty(w.sd_pct) ? 10 : w.sd_pct) + "%" : "Not applicable") + (d.pr.lim != null ? " \u00B7 limit " + n0(d.pr.lim) : "")) + f(d.fin ? "Bills" : d.draft ? "Period starts" : "Next period starts", d.fin ? "Closed" : esc(dmy(d.draft && d.draft.is_final ? String(w.wo_date).slice(0, 10) : d.sq.pfRun))) +
       f("Work Order value", d.pr.val ? n2(d.pr.val) : "-") + f("Billed so far", n2(d.pr.billed)) + f("SD held", n2(d.pr.sdH)) + f("Progress", '<span class="bpbr"><i style="width:' + Math.min(100, d.pr.pct) + '%"></i></span>' + n2(d.pr.pct) + "%") + '</div></section>';
   const go = (k, f2) => { bpF = Object.assign(bpF0(), f2); showPrep(k, { k, b:k === "due" ? "" : "trade", m:bpMon, f:bpF }); };
-  if(w){ $("bpTw").onclick = () => bpWo(tr); $("bpTi").onclick = () => go("it:" + d.id); $("bpTd").onclick = () => go("due", { d:d.dues.length ? d.id : "" }); if($("bpTf")) $("bpTf").onclick = () => go("fn:" + d.id); }
+  if(w){ $("bpTw").onclick = () => bpWo(tr); $("bpTi").onclick = () => go("it:" + d.id); $("bpTd").onclick = () => go("due", { d:d.dues.length ? d.id : "" }); if($("bpTn")) $("bpTn").onclick = () => go("nt:" + d.id); if($("bpTf")) $("bpTf").onclick = () => go("fn:" + d.id); }
   const wr = document.querySelector("#ubList .drwrap"); if(d.draft && w && wr){ const r = bpReady(d), e = document.createElement("div"); e.className = "bpdc"; e.innerHTML = bpChips(r) + xBtn("Check", r.left ? "" : "dark", "check", 'id="bpDk"') + (r.left ? xBtn(r.next[1], "dark", "", 'id="bpDn"') : ""); wr.after(e); $("bpDk").onclick = () => go("ck:" + d.id); if($("bpDn")) $("bpDn").onclick = () => bpGoOn(d, r.next[0]); }
   await contactsPanel(p.id, $("uBills")).catch(() => {}); document.querySelectorAll("#uBills .contacts .urow").forEach(x => { const m = (x.querySelector("small").textContent.match(/^Contractor \u00B7 (.*)$/) || [])[1]; if(m && m !== tr) x.remove(); });
 }
@@ -14680,7 +14685,7 @@ function bpCheckPg(){
   const { r, W } = bpCheck(d), miss = r.st.filter(x => !x[2]);
   return xBanner({ back:["Back", 'id="bpBk"'], here:"Check before sending", t:"Check before sending", s:d.name + " \u00B7 " + billName(d.draft) + (r.say != null ? " \u00B7 Say " + n2(r.say) + " so far" : "") }) +
     '<section class="xcd">' + xHead("Must be filled", xPill(miss.length ? miss.length + " missing" : "Complete", miss.length ? "amb" : "grn")) + r.st.map(x => xRow(x[2] ? "check" : "clock", x[1], x[3], x[2] ? "" : xBtn(x[4], "", "", 'data-to="' + x[0] + '"'), x[2] ? "grn" : "amb")).join("") + '</section>' +
-    '<section class="xcd">' + xHead("Look again", W.length ? xPill(bpN(W.length, "warning"), "amb") : "") + (W.map(w => xRow("warn", w.h, w.t + ": " + w.x, w.due ? xBtn("Open dues", "", "", 'data-dop="' + esc(d.id) + '"') : w.k ? xBtn("Open item", "", "", 'data-ai="' + esc(d.id + "^" + w.k) + '"') : "", "amb")).join("") || bpNone("Nothing unusual was found.")) + '</section>' +
+    ntCheck(d) + '<section class="xcd">' + xHead("Look again", W.length ? xPill(bpN(W.length, "warning"), "amb") : "") + (W.map(w => xRow("warn", w.h, w.t + ": " + w.x, w.due ? xBtn("Open dues", "", "", 'data-dop="' + esc(d.id) + '"') : w.k ? xBtn("Open item", "", "", 'data-ai="' + esc(d.id + "^" + w.k) + '"') : "", "amb")).join("") || bpNone("Nothing unusual was found.")) + '</section>' +
     '<div class="bpft end">' + xBtn("Open Labour Bill", miss.length ? "" : "dark", "bill", 'data-to="lb"') + '</div>';
 }
 
@@ -14764,7 +14769,7 @@ function bpReportPg(){
 }
 
 /* ---------- which page a key opens, and its buttons ---------- */
-const BP_PG = { fix:bpFixPg, mb:bpMbPg, cor:bpCorPg, rp:bpReportPg, "ck:":bpCheckPg, "vs:":bpVisitPg, "fn:":bpFinalPg };
+const BP_PG = { fix:bpFixPg, mb:bpMbPg, cor:bpCorPg, rp:bpReportPg, nt:ntPg, "nt:":ntPg, "ck:":bpCheckPg, "vs:":bpVisitPg, "fn:":bpFinalPg };
 const bpPg = k => BP_PG[k] || BP_PG[k.slice(0, 3)];
 function bpWire2(on){
   const cut = v => { const i = v.indexOf("^"); return [v.slice(0, i), v.slice(i + 1)]; };
@@ -14776,10 +14781,89 @@ function bpWire2(on){
   if($("bpSt")) $("bpSt").onchange = () => { bpF.t = $("bpSt").value; bpMax = 40; bpPaint(); };
 }
 function bpTable2(){
+  if(bpKey.slice(0, 2) === "nt") return ntTable();
   if(bpKey === "fix") return { t:"To Fix", f:"to-fix", r:[["Project","Trade","Bill","From","Date","Note","Item","Description","Floor","What is wrong","In the bill","Unit","MB","State"]].concat(bpFixRows().flatMap(({ x, f }) => { const h = [x.d.p.name, x.d.tr, billName(x.b), f.ho ? "Head Office" : "Contractor", f.at ? ovDay(f.at) : "", f.note]; return f.items.length ? f.items.map(i => h.concat([i.code, i.desc, i.floor, i.why, i.gone ? "Not in the bill" : nq(i.q), i.unit, i.mb, i.done ? "Changed" : "To fix"])) : [h.concat(["","","","","","","",""])]; })) };
   if(bpKey === "mb") return { t:"MB Register", f:"mb-register", r:[["Project","Trade","MB#","Page","Item","Description","Floor","Bill","Total quantity","Unit","Same page also in"]].concat(bpMbRows().sort((a, b) => a.d.name.localeCompare(b.d.name) || bpCmp(a.no, b.no) || bpCmp(a.pg, b.pg)).map(x => [x.d.p.name, x.d.tr, x.no, x.pg, x.s.code, x.s.desc, x.s.floor || "", billName(x.b) + (x.b.status === "draft" ? ", draft" : ""), nq(x.t), x.s.unit || "", x.two.map(n => ordinal(n) + " R/A").join(", ")])) };
   if(bpKey === "cor") return { t:"My corrections", f:"my-corrections", r:[["Project","Trade","Bill","Checked on","Item","Description","Floor","Sent quantity","Checked quantity","Unit","Reason"]].concat(bpCorRows().map(r => [r.d.p.name, r.d.tr, billName(r.b), ovDay(r.at), r.f.s.code, r.f.s.desc, r.f.s.floor || "", nq(r.f.o), nq(r.f.n), r.f.s.unit || "", r.f.why])) };
 }
+
+/* ================= Bill Preparer, second round, part 7: Next bill notes (claude/bill-preparer-2-plan.md; table prep_notes, db/b7_prep_notes.sql).
+   His own reminders for a later bill, per item or for the whole Work Order. Seen only by the Bill Preparers of that project (the server's rule).
+   A note never touches, blocks or changes a bill: no calculation, sheet or bill step reads it ================= */
+let ntL = [], ntDone = null, ntMiss = false, ntBad = "";   /* open notes, done notes (read only when looked at), no table on the server yet, could not load */
+const NT_WAIT = "Notes cannot be saved yet: the update is not on the server. Please tell the Administrator.", NT_MAX = 500;
+const ntErr = e => noTable(e) ? NT_WAIT : /row-level security/i.test(e.message || "") ? "This is not one of your projects." : "Could not save: " + e.message;
+/* a problem with the notes never stops the other pages */
+async function ntLoad(){
+  let r; try{ r = await sb.from("prep_notes").select("*").eq("status", "open").order("id", { ascending:false }); }catch(e){ r = { error:e }; }
+  ntMiss = noTable(r.error); ntBad = r.error && !ntMiss ? r.error.message || "no connection" : ""; if(!r.error) ntL = r.data || []; else if(ntMiss) ntL = [];
+}
+async function ntLoadDone(){ const r = await sb.from("prep_notes").select("*").eq("status", "done").order("id", { ascending:false }).limit(300); if(r.error) throw new Error(r.error.message); ntDone = r.data || []; }
+const ntId = n => n.project_id + "|" + n.trade, ntOf = (d, k) => ntL.filter(n => ntId(n) === d.id && (k == null || n.wo_row === k));
+/* the notes that count for the bill he makes now (or starts next); after the Final Bill there is none */
+const ntNow = d => d.fin ? [] : ntOf(d).filter(n => n.for_ra <= (d.draft ? d.draft.ra_no : d.next));
+const ntAll = () => bpD.T.filter(d => !d.fin).reduce((a, d) => a + ntOf(d).length, 0);
+/* the bills a new note can be for: the draft in hand, the bill after it */
+const ntFor = d => d.fin ? [] : !d.draft ? [d.next] : d.draft.is_final ? [d.draft.ra_no] : [d.draft.ra_no, d.draft.ra_no + 1];
+const ntName = n => n.wo_row ? n.item : "Whole Work Order";
+const ntRow = (n, bare) => '<div class="ntr">' + '<div><p class="nm"><b>' + esc(ntName(n)) + '</b>' + (n.floor ? ' <span>' + esc(n.floor) + '</span>' : '') + '</p><p class="tx">' + esc(n.text) + '</p><small>' + esc(["For the " + ordinal(n.for_ra) + " R/A", n.created_by === me.id ? "" : n.created_by_name || "", n.status === "done" ? "Done " + ovDay(n.done_at) + (n.done_by === me.id ? "" : " by " + (n.done_by_name || "?")) : ovDay(n.created_at)].filter(Boolean).join(" \u00B7 ")) + '</small></div><div class="ntb">' +
+  (n.status === "done" ? xBtn("Open again", "", "", 'data-ntu="' + esc(n.id) + '"') : (n.created_by === me.id && !bare ? xBtn("", "soft", "edit", 'data-nte="' + esc(n.id) + '"', "Edit note") : "") + xBtn("Done", "", "check", 'data-ntd="' + esc(n.id) + '"')) + '</div></div>';
+
+/* ---------- the page: "nt" = every Work Order, "nt:<id>" = one ---------- */
+function ntRows(){
+  const one = bpKey.startsWith("nt:") ? bpKey.slice(3) : bpF.d;
+  return (bpF.kd === "done" ? ntDone || [] : ntL).filter(n => bpDeskOf(ntId(n)) && (!one || ntId(n) === one) && bpHit(bpDeskOf(ntId(n)).name, ntName(n), n.floor, n.text, n.created_by_name || "", ordinal(n.for_ra) + " R/A"));
+}
+function ntPg(){
+  const one = bpKey.startsWith("nt:") ? bpDeskOf(bpKey.slice(3)) : null, dn = bpF.kd === "done", L = ntRows(), G = new Map(); L.slice(0, bpMax).forEach(n => { const d = bpDeskOf(ntId(n)); if(!G.has(d)) G.set(d, []); G.get(d).push(n); });
+  if(dn && !ntDone) ntLoadDone().catch(e => { ntDone = []; ntBad = e.message || "no connection"; }).then(() => { if(uStep === "prep" && bpKey.slice(0, 2) === "nt") bpPaint(); });
+  const can = !ntMiss && (one ? ntFor(one).length : bpD.T.some(d => d.wo && ntFor(d).length)), top = xBanner({ back:[one && bpBack === "trade" ? one.tr + " Bills" : bpBack && !one ? "Back" : "Overview", 'id="bpBk"'], here:"Next bill notes", t:"Next bill notes", s:(one ? one.name + " \u00B7 " : "") + (ntMiss ? "Not on the server yet" : bpN(one ? ntOf(one).length : ntL.filter(n => bpDeskOf(ntId(n))).length, "open note")) });
+  if(ntMiss) return top + '<section class="xcd"><p class="xno">' + NT_WAIT + '</p></section>';
+  return top + (ntBad ? '<div class="warnbox">Could not load the notes: ' + esc(ntBad) + '</div>' : '') +
+    bpTools("Search note, item or project", (one ? "" : bpSel("bpSd", "Work Order", bpDL(), bpF.d)) + '<div class="xseg bpsg">' + [["","Open"],["done","Done"]].map(([k, t]) => '<button type="button" data-kd="' + k + '" class="' + (bpF.kd === k ? "on" : "") + '" aria-pressed="' + (bpF.kd === k) + '">' + t + '</button>').join("") + '</div>' + (can ? xBtn("New note", "dark", "plus", 'data-ntn="' + esc((one ? one.id : bpF.d) + "^") + '"') : "")) +
+    ([...G].map(([d, l]) => '<section class="xcd">' + xHead(d.name, d.fin ? xPill("Final Bill sent", "grn") : "", l.length) + l.map(n => ntRow(n)).join("") + '</section>').join("") || '<section class="xcd"><p class="xno">' + (dn && !ntDone ? "Loading..." : bpF.q || bpF.d ? "No note matches." : dn ? "No note is done yet." : "No open note.") + '</p></section>') +
+    (L.length > bpMax ? '<button type="button" class="xmore" data-more="1">Show more (' + (L.length - bpMax) + ')</button>' : '');
+}
+const ntTable = () => ({ t:"Next bill notes", f:"next-bill-notes", r:[["Project","Trade","Item","Floor","Note","For bill","Written by","Written on","Done by","Done on"]].concat(ntRows().map(n => [bpDeskOf(ntId(n)).p.name, n.trade, ntName(n), n.floor, n.text, ordinal(n.for_ra) + " R/A", n.created_by_name || "", ovDay(n.created_at), n.status === "done" ? n.done_by_name || "" : "", n.status === "done" ? ovDay(n.done_at) : ""])) });
+
+/* ---------- write, edit, done ---------- */
+/* n = an own note to edit; else a new one for desk d, item k ("" = the person chooses) */
+function ntForm(d, k, n){
+  const ds = d ? [d] : bpD.T.filter(x => x.wo && ntFor(x).length); if(!ds.length) return; d = d || ds[0];
+  const its = () => d.wo ? (d.wo.items || []).filter(r => String(r.desc || "").trim()) : [], nm = r => r.code + " " + r.desc, x = n ? null : its().find(r => r.id === k), fix = !!n || !!x; let ra = n ? n.for_ra : 0;
+  const itm = () => '<option value="">Whole Work Order</option>' + its().map(r => '<option value="' + esc(r.id) + '">' + esc(nm(r) + (r.floor ? " \u00B7 " + r.floor : "")) + '</option>').join("");
+  const ras = () => { const l = ntFor(d).slice(); if(n && !l.includes(n.for_ra)) l.unshift(n.for_ra); if(!l.includes(ra)) ra = l[l.length - 1]; return l.map(r => '<button type="button" data-ra="' + r + '" class="' + (r === ra ? "on" : "") + '" aria-pressed="' + (r === ra) + '">' + ordinal(r) + " R/A" + (d.draft && r === d.draft.ra_no ? " (draft)" : "") + '</button>').join(""); };
+  openPanel(n ? "Edit note" : "New note", (ds.length > 1 ? '<label class="asq" for="ntW">Work Order</label><select id="ntW" class="asi">' + ds.map(y => '<option value="' + esc(y.id) + '">' + esc(y.name) + '</option>').join("") + '</select>' : '<p class="asz">' + esc(d.name + (fix ? " \u00B7 " + (n ? ntName(n) + (n.floor ? " \u00B7 " + n.floor : "") : nm(x) + (x.floor ? " \u00B7 " + x.floor : "")) : "")) + '</p>') +
+    (fix ? "" : '<label class="asq" for="ntI">Item</label><select id="ntI" class="asi">' + itm() + '</select>') + '<h4 class="asq">For which bill</h4><div class="xseg" id="ntR">' + ras() + '</div><label class="asq" for="ntT">Note</label><textarea id="ntT" class="asi" rows="4" maxlength="' + NT_MAX + '"></textarea>' +
+    '<div class="asa">' + (n ? xBtn("Remove", "", "trash", 'id="ntX"') : xBtn("Cancel", "", "", 'id="ntNo"')) + xBtn("Save note", "dark", "check", 'id="ntOk"') + '</div>');
+  const wire = () => $("ntR").querySelectorAll("button").forEach(b => b.onclick = () => { ra = +b.dataset.ra; $("ntR").innerHTML = ras(); wire(); }); wire();
+  if(n) $("ntT").value = n.text; $("ntT").focus({ preventScroll:true });
+  if($("ntW")) $("ntW").onchange = () => { d = ds.find(y => y.id === $("ntW").value); ra = 0; $("ntI").innerHTML = itm(); $("ntR").innerHTML = ras(); wire(); };
+  if($("ntNo")) $("ntNo").onclick = closePanel;
+  if($("ntX")) $("ntX").onclick = async () => { if(await uiConfirm("Remove this note?", "Remove")) ntSet(n, "removed"); };
+  $("ntOk").onclick = async () => {
+    const t = $("ntT").value.trim(), ok = $("ntOk"), r = fix ? x : its().find(y => y.id === $("ntI").value); if(!t) return toast("Write the note"); ok.disabled = true;
+    try{
+      const { error } = n ? await sb.from("prep_notes").update({ text:t, for_ra:ra, edited_at:new Date().toISOString() }).eq("id", n.id)
+        : await sb.from("prep_notes").insert({ project_id:String(d.p.id), trade:d.tr, wo_row:r ? r.id : "", item:r ? nm(r) : "", floor:r ? String(r.floor || "") : "", for_ra:ra, text:t, status:"open", created_by:me.id, created_by_name:me.full_name, created_at:new Date().toISOString() });
+      if(error) return uiAlert(ntErr(error)); closePanel(); toast("\u2713 Note saved"); await ntAgain();
+    }catch(e){ uiAlert("Could not save: " + (e.message || "no connection")); }finally{ ok.disabled = false; }
+  };
+}
+async function ntSet(n, st){
+  const now = new Date().toISOString(), p = st === "done" ? { status:st, done_by:me.id, done_by_name:me.full_name, done_at:now } : st === "open" ? { status:st, done_by:null, done_by_name:null, done_at:null } : { status:st, removed_at:now };
+  try{ const { error } = await sb.from("prep_notes").update(p).eq("id", n.id); if(error) return uiAlert(ntErr(error)); }catch(e){ return uiAlert("Could not save: " + (e.message || "no connection")); }
+  closePanel(); toast("\u2713 Note " + { done:"done", open:"open again", removed:"removed" }[st]); await ntAgain();
+}
+async function ntAgain(){ ntDone = null; await ntLoad(); if(uStep === "prep") bpPaint(); }
+function ntWire(root){
+  const on = (a, f) => root.querySelectorAll("[data-" + a + "]").forEach(b => b.onclick = e => { e.stopPropagation(); f(b.dataset[a], b); }), by = v => ntL.concat(ntDone || []).find(n => String(n.id) === v);
+  on("ntn", v => { const i = v.indexOf("^"); ntForm(v.slice(0, i) ? bpDeskOf(v.slice(0, i)) : null, v.slice(i + 1)); }); on("nte", v => { const n = by(v); if(n) ntForm(bpDeskOf(ntId(n)), "", n); });
+  on("ntd", async (v, b) => { b.disabled = true; await ntSet(by(v), "done"); b.disabled = false; }); on("ntu", async (v, b) => { b.disabled = true; await ntSet(by(v), "open"); b.disabled = false; });
+}
+/* the notes inside an item's history (a panel) and on "Check before sending" */
+const ntItem = (d, k) => { const l = ntOf(d, k), add = !ntMiss && d.wo && ntFor(d).length && (d.wo.items || []).some(r => r.id === k); return l.length || add ? '<div class="nti">' + xHead("Next bill notes", add ? xBtn("New note", "", "plus", 'data-ntn="' + esc(d.id + "^" + k) + '"') : "", l.length || null) + l.map(n => ntRow(n)).join("") + '</div>' : ""; };
+const ntCheck = d => { const l = ntNow(d); return l.length ? '<section class="xcd">' + xHead("Notes for this bill", "", l.length) + l.map(n => ntRow(n)).join("") + '</section>' : ""; };
 
 /* ================= wiring of the new look (runs once, after the app's own wiring) ================= */
 function uiReset(){   /* a new sign-in starts with empty pages, never with the last person's */
