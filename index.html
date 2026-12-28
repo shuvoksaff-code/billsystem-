@@ -8487,7 +8487,7 @@ function lbModeUI(){
   if($("lbVisit")) $("lbVisit").onclick = setVisit;
   if($("lbChkDone")) $("lbChkDone").onclick = chkComplete;
   if($("lbRateDone")) $("lbRateDone").onclick = () => hoForward("rated", "rate_sign", "Rate checked. The bill went to the Approver.", "Confirm the rates of the " + billName(b) + " (" + b.trade + ") and send it to the Approver? Your name, ID and date go into \u201CRate Checked by\u201D.");
-  if($("lbApprove")) $("lbApprove").onclick = () => hoForward("approved", "apr_sign", "Approved. The contractor and the engineer were told. Print the bill for CF.", "Give final approval to the " + billName(b) + " (" + b.trade + ") of " + n2(d.say) + " taka? The contractor will be told to collect the payment from the office.");
+  if($("lbApprove")) $("lbApprove").onclick = () => hoForward("approved", "apr_sign", "Approved. The contractor and the engineer were told. Print the bill for CF.", "Give final approval to the " + billName(b) + " (" + b.trade + ") of " + n2(d.say) + " taka?" + (d.say > 0 ? " The contractor will be told to collect the payment from the office." : ""));
   if($("lbEditReq")) $("lbEditReq").onclick = editRequest;
   $("lbNote").querySelectorAll("[data-era]").forEach(x => x.onclick = () => decideReq(x.dataset.era, true));
   $("lbNote").querySelectorAll("[data-err]").forEach(x => x.onclick = () => decideReq(x.dataset.err, false));
@@ -8522,6 +8522,27 @@ function chkToolbar(){
   }
 }
 $("lbWarn").addEventListener("click", e => { const li = e.target.closest("li[data-pg]"); if(!li) return; const pg = $("lbPages").querySelectorAll(".lbp")[Number(li.dataset.pg)]; if(pg) pg.scrollIntoView({ behavior:"smooth", block:"start" }); });
+/* F-43: a Final bills the whole work at the rate of now. Before it goes on it says which earlier work had another rate (and what that adds or takes off), and when the Final is in minus. Only a question: no figure changes, nothing is blocked */
+function finRates(d, prev){
+  const out = [];
+  d.rows.forEach(r => { if(r.rate == null) return; const by = new Map();
+    prev.forEach(x => { const s = (x.summary || []).find(z => z.wo_row === r.k), w = ((x.wo_snap || {}).items || []).find(z => z.id === r.k), q = s ? billQty(s) : null;
+      if(!q || q.bad || !(q.v > 0) || !w || numEmpty(w.rate) || Number(w.rate) === r.rate) return;
+      const o = Number(w.rate), g = by.get(o) || { q:0, amt:0 }; g.q = qc(g.q + q.v); g.amt = c2(g.amt + c2(qc(q.v) * o)); by.set(o, g); });
+    by.forEach((g, o) => out.push({ code:r.code, unit:r.unit, q:g.q, o, n:r.rate, diff: c2(c2(g.q * r.rate) - g.amt) })); });
+  return out;
+}
+async function finWarn(b, d){
+  if(!d.fin) return true;
+  const { data, error } = await sb.from("bills").select("id,ra_no,status,summary,wo_snap").eq("project_id", b.project_id).eq("trade", b.trade);
+  if(error || !data){ await uiAlert("The earlier bills could not be loaded. Check the internet and try again."); return false; }
+  const L = finRates(d, data.filter(x => x.status !== "draft" && (x.ra_no || 0) < (b.ra_no || 0))), P = [], eff = v => v < 0 ? "takes off " + n2(-v) : "adds " + n2(v);
+  L.slice(0, 6).forEach(x => P.push(x.code + ": " + nq(x.q) + " " + x.unit + " was billed at " + nq(x.o) + ", the rate is now " + nq(x.n) + ". This Final " + eff(x.diff) + " for it."));
+  if(L.length > 6) P.push("And " + (L.length - 6) + " more.");
+  if(L.length > 1) P.push("In all, this Final " + eff(c2(L.reduce((a, x) => a + x.diff, 0))) + " for the earlier work.");
+  if(d.total < 0) P.push("The Final Bill Amount is in minus: " + n2(d.total) + " (Payable " + n2(d.net) + ", Say " + n2(d.say) + "). The earlier R/A bills come to more than the whole work.");
+  return !P.length || await uiConfirm(P.join("\n\n"), "Continue");
+}
 async function forwardBill(){
   const d = lbData, b = bwBill;
   if(stepTry === b.id){ const tr = bpTrade, vf = viewFrom; viewFrom = { label: tr + " Bills", back: () => openTradeBills(tr) }; if(await stepWas(b, "prep_sign", b.sent_before ? "resent" : "sent")) return; viewFrom = vf; }
@@ -8553,6 +8574,7 @@ async function forwardBill(){
   /* before sending: the preparer confirms the dues and the kind of bill (mistakes here are costly to undo) */
   const alsoInch = hasInch(wsProject.id), back = async () => { openBillSum(); };
   if(b.is_final){
+    if(!(await finWarn(b, d))) return;
     if(!(await uiConfirm("Are you sure all the work of this project is finished and this is the Final Bill (" + ordinal(b.ra_no) + " R/A & Final)? After it is sent, no more bills can be made for this Work Order." + (alsoInch ? " You are also the In-Charge of this project: switch to the Project In-Charge role to sign it." : ""), "Yes, send the Final Bill"))) return;
   } else {
     const v1 = await uiChoose("1 of 3 · Are you sure all the work billed here is complete? Any work that is not complete must be kept as Due for Incomplete.", [{ label:"Yes, it is complete", value:"go", pri:true }, { label:"No, go back to the Summary", value:"back" }]);
@@ -9014,8 +9036,9 @@ async function chkSendFR(inp){
   return true;
 }
 async function hoForward(status, sigKey, msg, ask){
-  const b = bwBill, tell = async () => { if(status !== "approved") return; await tellBill(b, ["bill","inch"], "Approved: " + billTag(b) + "."); await tellBill(b, ["con"], "Approved: " + billTag(b) + ". Please collect the payment from the office."); };
+  const b = bwBill, tell = async () => { if(status !== "approved") return; await tellBill(b, ["bill","inch"], "Approved: " + billTag(b) + "."); await tellBill(b, ["con"], "Approved: " + billTag(b) + "." + (Number((b.calc || {}).say) > 0 ? " Please collect the payment from the office." : "")); };
   if(await stepWas(b, sigKey, status, "", tell)) return;
+  if(!(await finWarn(b, lbData))) return;
   if(!(await uiConfirm(ask, status === "approved" ? "Approve" : "Confirm"))) return;
   if(!(await signFresh(b))) return;
   const upd = { status }; upd[sigKey] = mySig();
