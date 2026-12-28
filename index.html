@@ -4143,7 +4143,7 @@ async function enter(){
   ssSet(DEMO_K, DEMO ? me.login_id : null);
   sb.from("profiles").update({ last_login:new Date().toISOString() }).eq("id", me.id).then(() => {});
   await loadLists().catch(() => {});
-  guardDb(); ncList = []; dlgs = []; myOwnRoles = []; await loadDlgs().catch(() => {}); document.querySelectorAll(".ncount").forEach(x => x.remove());
+  guardDb(); ncList = []; ncOnce = ""; dlgs = []; myOwnRoles = []; await loadDlgs().catch(() => {}); document.querySelectorAll(".ncount").forEach(x => x.remove());
   show($("loginView"),false); show($("appView"),true);
   const isAdmin = isStaff();
   const initials = String(me.full_name||me.login_id).split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase();
@@ -4852,15 +4852,21 @@ async function homeDigest(keys){
     O.forms.forEach(f => add("inch", f.back || f.late ? "red" : "amb", f.back ? "Sent back" : "Fund budget", pn(f.pid) + " · " + monthName(f.m), f.back ? "\u201C" + f.back.back_note + "\u201D" : (f.late ? "Late, last date was " : "Last date ") + dmy(f.last), f.at, { go:"form|" + f.m + "|" + f.pid }));
     if(O.circ) add("sic", "amb", "To send", "Fund budget circular", monthName(O.circ), null, { go:"circ|" + O.circ });
     O.late.forEach(l => add("sic", "red", "Not received", l.n + (l.n === 1 ? " fund budget" : " fund budgets") + " · " + monthName(l.m), "Last date was " + dmy(l.last), l.last, { go:"fund|" + l.m })); }
-  if(keys.includes("inch")){ const ok = inPrj("inch"); B.filter(b => ok(b.project_id) && b.status === "inch").forEach(b => add("inch", "amb", "To sign", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), b.sent_at));
+  if(keys.includes("inch")){ const ok = inPrj("inch"); B.filter(b => ok(b.project_id) && b.status === "inch").forEach(b => add("inch", "amb", "To sign", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), b.sent_at, { bill:b.id }));
     B.filter(b => ok(b.project_id) && retWait(b) && !(keys.includes("bill") && inPrj("bill")(b.project_id))).forEach(b => add("inch", "red", "Returned by Head Office", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "\u201C" + (b.ret.note || "See the bill") + "\u201D", b.ret.at, { bill:b.id })); }
-  if(keys.includes("sic")){ const ok = inPrj("sic"); B.filter(b => ok(b.project_id) && b.status === "submitted" && !retWait(b) && !asgOf(b)).forEach(b => add("sic", "amb", "To assign", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), (b.con_sign || {}).at || b.submitted_at));
+  if(keys.includes("sic")){ const ok = inPrj("sic"); B.filter(b => ok(b.project_id) && b.status === "submitted" && !retWait(b) && !asgOf(b)).forEach(b => add("sic", "amb", "To assign", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), (b.con_sign || {}).at || b.submitted_at, { bill:b.id }));
     B.filter(b => ok(b.project_id) && cutWait(b).dis).forEach(b => add("sic", "red", "Cut dispute", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Decide: keep or undo the cut", cutWait(b).dat, { bill:b.id })); }
-  if(keys.includes("chk")) B.filter(b => b.status === "submitted" && !retWait(b) && chkMine(b)).forEach(b => add("chk", "amb", "To check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say) + (b.chk && b.chk.visit ? " · site visit " + dmy(b.chk.visit) : ""), (b.con_sign || {}).at || b.submitted_at));
-  if(keys.includes("rate")){ B.filter(b => b.status === "checked" && !givenAway("rate", b.project_id)).forEach(b => add("rate", "amb", "Bill rate check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), chkAt(b)));
-    const ok = inPrj("rate"); (rcs || []).filter(r => r.status === "pending" && ok(r.project_id)).forEach(r => add("rate", "blu", "Work Order", pn(r.project_id) + " · " + r.trade, "Waiting for your rate check", r.submitted_at)); }
+  if(keys.includes("sic")){ const ok = inPrj("sic"), t = b => pn(b.project_id) + " · " + b.trade + " · " + billName(b), L = B.filter(b => ok(b.project_id) && b.status === "submitted" && !retWait(b) && asgOf(b));   /* the same three as in ncPending */
+    L.filter(b => propOpen(b) && !chkStarted(b)).forEach(b => add("sic", "blu", "New date asked", t(b), propOpen(b).by_name + " asks for " + dmy(propOpen(b).date), propOpen(b).at, { bill:b.id }));
+    L.filter(b => !propOpen(b) && !chkStarted(b) && asgOf(b).date < todayStr()).forEach(b => add("sic", "red", "Check not started", t(b), "Programmed " + dmy(asgOf(b).date), asgOf(b).date, { bill:b.id }));
+    L.filter(b => !cutWait(b).dis && stuckDays(b) >= STUCK_DAYS).forEach(b => add("sic", "red", "Check stuck", t(b), "Started " + stuckDays(b) + " days ago", b.chk.started_at, { bill:b.id })); }
+  if(keys.includes("chk")){ B.filter(b => b.status === "submitted" && !retWait(b) && chkMine(b)).forEach(b => add("chk", "amb", chkReady(b) ? "FR pending" : "To check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say) + (b.chk && b.chk.visit ? " · site visit " + dmy(b.chk.visit) : ""), (b.con_sign || {}).at || b.submitted_at, { bill:b.id }));
+    const rq = B.filter(b => ["checked","rated"].includes(b.status) && reqOpen(b) && inPrj("chk")(b.project_id)); if(rq.length){ await reqRead(); if(!people.length) people = (await sb.from("profiles").select("*")).data || []; }
+    rq.filter(reqMine).forEach(b => add("chk", "blu", "Edit request", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "The engineer asked for an edit after your check", reqLast(b), { bill:b.id })); }
+  if(keys.includes("rate")){ B.filter(b => b.status === "checked" && !givenAway("rate", b.project_id)).forEach(b => add("rate", "amb", "Bill rate check", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), chkAt(b), { bill:b.id }));
+    const ok = inPrj("rate"); (rcs || []).filter(r => r.status === "pending" && ok(r.project_id)).forEach(r => add("rate", "blu", "Work Order", pn(r.project_id) + " · " + r.trade, "Waiting for your rate check", r.submitted_at, { rc:r.id })); }
   if(keys.includes("wo")){ const ok = inPrj("wo"); (rcs || []).filter(r => r.status === "returned" && !r.resolved && ok(r.project_id)).forEach(r => add("wo", "red", "Returned", pn(r.project_id) + " · " + r.trade + " Work Order", "The Rate Checker marked cells to fix", r.returned_at, { pid:r.project_id, trade:r.trade })); }
-  if(keys.includes("apr")) B.filter(b => b.status === "rated" && !givenAway("apr", b.project_id)).forEach(b => add("apr", "amb", "To approve", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), rateAt(b)));
+  if(keys.includes("apr")) B.filter(b => b.status === "rated" && !givenAway("apr", b.project_id)).forEach(b => add("apr", "amb", "To approve", pn(b.project_id) + " · " + b.trade + " · " + billName(b), "Say " + n2((b.calc || {}).say), rateAt(b), { bill:b.id }));
   items.sort((a, b) => String(a.when || "").localeCompare(String(b.when || "")));
   $("uHelloSub").textContent = items.length ? (items.length === 1 ? "1 thing needs you today." : items.length + " things need you today.") : "You are all caught up.";
   document.querySelectorAll("#uRoleGrid .rcard").forEach(c => { const n = cnt[c.dataset.role] || 0; let e = c.querySelector(".rcn"); if(!e){ e = document.createElement("i"); e.className = "rcn"; c.querySelector(".ri2").appendChild(e); } e.textContent = n; show(e, n > 0); });
@@ -4871,15 +4877,19 @@ async function homeDigest(keys){
   show(box, true);
   box.querySelectorAll("[data-tdi]").forEach(b => b.onclick = () => { const it = items[Number(b.dataset.tdi)], c = document.querySelector('#uRoleGrid .rcard[data-role="' + it.role + '"]'); if(c) c.click(); openNeed(it); });
 }
-/* One line of "Needs you" / the bell: go on from the role page to the bill or Work Order itself (roles with a waiting list stay on that list) */
+/* One line of "Needs you" / the bell: go on from the role page to the bill or Work Order itself; Back goes to the role's waiting list (F-54, 28-12-2026) */
 async function openNeed(n){
   const prj = pid => { const p = myProjects.find(x => String(x.id) === String(pid)); if(p){ curZone = p.zone; curStatus = p.status || "running"; } return p; };
   if(n.role === "wo" && n.trade){ const p = prj(n.pid); if(p) await openWsProject(p.id, n.trade); return !!p; }
   if(n.go) return goNeed(n);
   if(n.role === "sic" && uRole === "sic"){ if(!(n.bill && await sicOpen(n.bill))) await showHoPending(); return true; }
-  if(n.role === "inch" && n.bill && uRole === "inch"){
-    const { data } = await sb.from("bills").select("*").eq("id", n.bill), b = (data || [])[0]; if(!b || !retWait(b) || !prj(b.project_id)) return false;
-    await openBillView(b, { label:"Bills to Sign", back:() => showInchPending() }); return true;
+  if(n.acc && uRole === "con"){ if(!prj(n.pid)) return false; await openInchProject(n.pid); return true; }
+  if(n.rc && uRole === "rate"){ await openRateCheck(n.rc); return true; }
+  const wl = { inch:["Bills to Sign", () => showInchPending()], con:["Bills to Accept", () => showConPending()], chk:["Bills to Check", () => showHoPending()], rate:["Pending Rate Checks", () => showPending()], apr:["Bills to Approve", () => showHoPending()] }[n.role];
+  if(wl && n.bill && uRole === n.role){
+    const { data } = await sb.from("bills").select("*").eq("id", n.bill), b = (data || [])[0]; if(!b || b.status === "draft" || !prj(b.project_id) || (n.role === "con" && (b.status === "inch" || !conOwn(b)))) return false;
+    closePanel(); document.querySelectorAll("#roleTabs .tab").forEach(x => x.classList.remove("on"));
+    await openBillView(b, { label:wl[0], back:wl[1] }); return true;
   }
   if(n.role !== "bill" || !n.bill) return false;
   const { data } = await sb.from("bills").select("*").eq("id", n.bill), b = (data || [])[0], p = b && prj(b.project_id);
@@ -5322,7 +5332,7 @@ async function loadDueLedger(){
     const rows = data || [], maxRa = rows.reduce((m, x) => Math.max(m, x.ra_no || 0), 0);
     if(rows.some(x => x.is_final && x.status !== "draft")) return;
     const dr = rows.filter(x => x.status === "draft").sort(byRa), tgt = uRole === "bill" ? dr.find(x => (x.ra_no || 0) > cur) || dr[0] : rows.filter(x => x.status === "submitted" && (x.ra_no || 0) > cur).sort(byRa)[0];
-    if(uRole === "bill" || (tgt && chkMine(tgt) && !retWait(tgt) && !isPaused(tgt) && !chkReady(tgt))){
+    if(uRole === "bill" || (tgt && chkMine(tgt) && chkStarted(tgt) && !retWait(tgt) && !isPaused(tgt) && !chkReady(tgt))){
       const tRa = tgt ? tgt.ra_no : maxRa + 1, before = rows.filter(x => x.status !== "draft" && (!tgt || x.id !== tgt.id) && (x.ra_no || 0) < tRa).sort(byRa);
       const l0 = buildDueLedger(before), l1 = tgt ? buildDueLedger(before.concat([tgt])) : null, items = new Map();
       l0.forEach((list, k) => list.filter(x => x.ra === cur).forEach(d => { const left = r3(d.left); if(left <= 0) return; const d1 = l1 && (l1.get(k) || []).find(x => x.ra === cur && x.t === d.t); items.set(k + "|" + d.t, { k, t: d.t, left, added: !!(d1 && d1.given.some(g => g.ra === tRa)) }); }));
@@ -5618,6 +5628,8 @@ function sumAutoSave(){
   if(!sumAutoOn()) return;
   sumAutoT = setTimeout(async () => { if(!bsDirty || !sumOpen()) return; const okk = await saveSum(true); if(!okk){ sumFail = true; sumSaveState(); } if(okk){ $("ubsMsg").textContent = "✓ Saved automatically " + fmtHM(new Date()); sumLiveInfo(); } }, 1800);
 }
+/* the connection is back: what could not be saved is saved by itself (AutoSave on only) */
+function sumRetry(){ if(bsDirty && sumOpen()) sumAutoSave(); }
 /* Summary editor: items are grouped by their A4 page (same pages as the print). Each page has the Observation / Due for Final switches
    and "Mark this page as completed" (the page locks). Each item shows one line (This bill quantity) until a due is switched on. */
 const sbLbl = a => "SB# " + sbBk(a) + " Page " + pg6(sbPg(a));
@@ -8420,6 +8432,8 @@ function lbModeUI(){
   const cs = chkSummaryHTML(b, d); if(cs) $("lbNote").innerHTML += cs;
   const pr = (b.edit_reqs || []).filter(r => r.status === "pending");
   if(pr.length && (uRole === "chk" || uRole === "bill")) $("lbNote").innerHTML += '<div class="ereq"><b>&#9998; Edit request' + (pr.length > 1 ? "s" : "") + ' from the engineer</b>' + pr.map(r => '<div class="er"><span><b>' + esc(r.code + " " + r.desc + " · " + r.floor) + '</b>: Total ' + esc(r.total) + ', Due ' + esc(r.due === "" ? "0" : r.due) + (r.reason ? ' — \u201C' + esc(r.reason) + '\u201D' : '') + ' <small>(' + esc(r.by_name) + ', ' + esc(fmtDT(r.at)) + ')</small></span>' + (uRole === "chk" && reqMine(b) ? (reqLate(b.status) ? '<i>Passed by the Rate Checker: reject only</i>' : '<button type="button" class="ok" data-era="' + esc(r.id) + '">Approve</button>') + '<button type="button" data-err="' + esc(r.id) + '">Reject</button>' : '<i>Waiting for ' + (uRole === "chk" ? esc(((b.chk || {}).asg || {}).to_name || (b.chk_sign || {}).name || "") + ', who checked this bill' : 'the Bill Checking Officer') + '</i>') + '</div>').join("") + '</div>';
+  const er = uRole === "bill" && st !== "draft" && !pr.length && (b.edit_reqs || []).filter(r => r.decided_at).sort((x, y) => String(x.decided_at).localeCompare(String(y.decided_at))).pop();   /* the last answer */
+  if(er) $("lbNote").innerHTML += '<div class="ereq"><b>&#9998; Edit request ' + (er.status === "approved" ? "approved" : "rejected") + ' by ' + esc(er.decided_by || "") + '</b> (' + esc(fmtDT(er.decided_at)) + '): ' + esc(er.code + " " + er.desc + " \u00B7 " + er.floor) + (er.answer ? ' \u00B7 \u201C' + esc(er.answer) + '\u201D' : '') + '</div>';
   const rh = retHoldHTML(b); if(rh) $("lbNote").innerHTML += rh;
   const notes = b.notes || [];
   if(notes.length) $("lbNote").innerHTML += '<div class="bnotes">' + notes.map(n => '<div>&#9993; <b>' + esc(n.by_name) + '</b> (' + esc(fmtDT(n.at)) + '): \u201C' + esc(n.text) + '\u201D</div>').join("") + '</div>';
@@ -8510,6 +8524,7 @@ function chkToolbar(){
 $("lbWarn").addEventListener("click", e => { const li = e.target.closest("li[data-pg]"); if(!li) return; const pg = $("lbPages").querySelectorAll(".lbp")[Number(li.dataset.pg)]; if(pg) pg.scrollIntoView({ behavior:"smooth", block:"start" }); });
 async function forwardBill(){
   const d = lbData, b = bwBill;
+  if(stepTry === b.id){ const tr = bpTrade, vf = viewFrom; viewFrom = { label: tr + " Bills", back: () => openTradeBills(tr) }; if(await stepWas(b, "prep_sign", b.sent_before ? "resent" : "sent")) return; viewFrom = vf; }
   if(!(b.summary || []).length){ await uiAlert("The bill has no items yet. Add items from the Work Order first."); return; }
   if(d.noRate){ await uiAlert(d.noRate + (d.noRate === 1 ? " item has" : " items have") + " no rate in the Work Order. The Work Order Preparer must add it first."); return; }
   if((d.bad2 || []).length){ await uiAlert(MISMATCH_MSG + d.bad2.join("; ")); return; }
@@ -8557,7 +8572,7 @@ async function forwardBill(){
     wo_snap: woSnapOf(bwWO) };
   try{ await billQ; await draftRow(b); }catch(e){ $("lbMsg").textContent = "Not sent: " + e.message; return; }
   const res = await sb.from("bills").update(upd).eq("id", b.id);
-  if(res && res.error){ $("lbMsg").textContent = "Could not send: " + res.error.message; return; }
+  if(await stepFail(b, "prep_sign", res)){ $("lbMsg").textContent = "Could not send: " + res.error.message; return; }
   Object.assign(b, upd); await signBack(b, "prep_sign");
   await logBillEv(b, again ? "resent" : "sent");
   const tr = bpTrade; viewFrom = { label: tr + " Bills", back: () => openTradeBills(tr) };
@@ -8601,15 +8616,31 @@ async function signFresh(b){
   if(viewFrom && viewFrom.back) await viewFrom.back(); else showUser("projects");
   return false;
 }
+/* a step was saved, only the answer got lost on the way (the internet went away): the bill has moved on and carries my own signature that this page does not know yet */
+let stepTry = "";
+async function stepSaved(b, k){
+  const { data } = await soft(sb.from("bills").select("id,status," + k).eq("id", b.id)), n = (data || [])[0], g = n && n[k];
+  if(!g || n.status === b.status || upId(g.id) !== upId(me.login_id) || sameAt(g.at, (b[k] || {}).at)) return false;
+  b.status = n.status; b[k] = g; return true;
+}
+/* the button is tapped again after a try that failed: if the first one did arrive, nothing is sent twice; the history line and the messages that were still missing are made now */
+async function stepWas(b, k, type, note, tell){
+  if(stepTry !== b.id || !(await stepSaved(b, k))) return false; stepTry = "";
+  const { data } = await soft(sb.from("bill_events").select("type,by,at").eq("bill_id", b.id));
+  if(data && !data.some(e => e.type === type && e.by === me.id && +new Date(e.at) >= +new Date(b[k].at) - 2000)){ await logBillEv(b, type, note); if(tell) await tell(); }
+  await reloadBillView(b); $("lbMsg").textContent = "✓ It was already sent."; return true;
+}
+const stepFail = async (b, k, res) => { if(!res || !res.error) return false; if(await stepSaved(b, k)) return false; stepTry = b.id; return true; };   /* true = really not saved, or nobody can tell yet */
 /* the date, name and designation of a signature are written by the server (db/c9_full_check.sql): the saved one comes back into the page */
 async function signBack(b, k){ if(DEMO) return; const { data } = await soft(sb.from("bills").select("id," + k).eq("id", b.id)), n = (data || [])[0]; if(n && n[k]) b[k] = n[k]; }
 async function inchSign(){
   const b = bwBill, firm = bwWO.firm_name || "the contractor";
+  if(await stepWas(b, "inch_sign", "signed")) return;
   if(!(await uiConfirm("Sign the " + billName(b) + " (" + b.trade + ")? Your name, ID and today's date go into \u201CChecked by Project In-Charge\u201D, and the bill goes to the contractor " + firm + ". After this the bill can't be changed unless the contractor disagrees.", "Sign & Forward"))) return;
   if(!(await signFresh(b))) return;
   const upd = { status:"contractor", inch_sign: mySig() };
   const res = await sb.from("bills").update(upd).eq("id", b.id);
-  if(res && res.error){ $("lbMsg").textContent = "Could not sign: " + res.error.message; return; }
+  if(await stepFail(b, "inch_sign", res)){ $("lbMsg").textContent = "Could not sign: " + res.error.message; return; }
   Object.assign(b, upd); await signBack(b, "inch_sign"); await logBillEv(b, "signed");
   await loadInch(); await openLabourBill("view");
   $("lbMsg").textContent = "✓ Signed. The bill went to the contractor " + firm + ".";
@@ -8707,7 +8738,7 @@ let sumChk = false, sumHist = {}, rateCmp = null, hoBills = [], hoWait = 0;
 const HO_ST = { chk:"submitted", sic:"submitted", rate:"checked", apr:"rated" };
 async function loadHo(cols){
   const { data } = await sb.from("bills").select(cols || "*"); hoBills = data || [];
-  const st = HO_ST[uRole]; let n = uRole === "sic" ? sicBills().filter(toAssign).length : hoBills.filter(b => hoMine(b, st)).length;
+  const st = HO_ST[uRole]; let n = uRole === "sic" ? sicBills().filter(toAssign).length : hoBills.filter(b => hoMine(b, st) && !(uRole === "chk" && retWait(b))).length;
   if(uRole === "chk" && hoBills.some(reqOpen)){ await reqRead(); n += hoBills.filter(b => reqOpen(b) && reqMine(b)).length; }
   hoWait = n;
   if(uRole === "rate") updRcBadge(); else [$("nBadge"), $("pBadge")].forEach(x => { x.textContent = String(n); show(x, n > 0); });
@@ -8970,26 +9001,28 @@ async function chkBackToCheck(){
   await openLabourBill("view");
 }
 async function chkSendFR(inp){
-  const b = bwBill, d = lbData, ck = b.chk || {}, n = Object.keys(ck.orig || {}).length, eng = (ck.eng_calc || b.calc || {}).say;
+  const b = bwBill, d = lbData, ck = b.chk || {}, n = Object.keys(ck.orig || {}).length, eng = (ck.eng_calc || b.calc || {}).say, said = n ? n + " item(s) corrected, Say " + n2(eng) + " → " + n2(d.say) : "No correction";
   if(!chkReady(b) || b.status !== "submitted") return false;
+  if(await stepWas(b, "chk_sign", "checked", said)){ delete frDraft[b.id]; return true; }
   if((d.bad2 || []).length){ await uiAlert(MISMATCH_MSG + d.bad2.join("; ")); return false; }
   const fr = frBuild(b, d, inp), c = Object.assign({}, chkObj()); delete c.ready;
   const now0 = new Date().toISOString(), upd = { status:"checked", chk_sign: mySig(), chk: Object.assign(c, { done_at: now0, first_done_at: c.first_done_at || now0, reopened: false, fr }), calc: calcRec(d) };
   const res = await sb.from("bills").update(upd).eq("id", b.id);
-  if(res && res.error){ $("frMsg").textContent = "Could not send: " + res.error.message; return false; }
-  Object.assign(b, upd); await signBack(b, "chk_sign"); delete frDraft[b.id]; await logBillEv(b, "checked", n ? n + " item(s) corrected, Say " + n2(eng) + " → " + n2(d.say) : "No correction");
+  if(await stepFail(b, "chk_sign", res)){ $("frMsg").textContent = "Could not send: " + res.error.message; return false; }
+  Object.assign(b, upd); await signBack(b, "chk_sign"); delete frDraft[b.id]; await logBillEv(b, "checked", said);
   await loadHo(); await openLabourBill("view"); $("lbMsg").textContent = "✓ The bill went to the Rate Checker with its FR form.";
   return true;
 }
 async function hoForward(status, sigKey, msg, ask){
-  const b = bwBill; if(!(await uiConfirm(ask, status === "approved" ? "Approve" : "Confirm"))) return;
+  const b = bwBill, tell = async () => { if(status !== "approved") return; await tellBill(b, ["bill","inch"], "Approved: " + billTag(b) + "."); await tellBill(b, ["con"], "Approved: " + billTag(b) + ". Please collect the payment from the office."); };
+  if(await stepWas(b, sigKey, status, "", tell)) return;
+  if(!(await uiConfirm(ask, status === "approved" ? "Approve" : "Confirm"))) return;
   if(!(await signFresh(b))) return;
   const upd = { status }; upd[sigKey] = mySig();
   if(status === "approved") upd.lb_snap = Object.assign(JSON.parse(JSON.stringify(lbData)), { sig: Object.assign({}, lbData.sig, { apr: upd[sigKey] }) });   // every row and total, as the Approver saw them
   const res = await sb.from("bills").update(upd).eq("id", b.id);
-  if(res && res.error){ $("lbMsg").textContent = "Could not save: " + res.error.message; return; }
-  Object.assign(b, upd); await signBack(b, sigKey); await logBillEv(b, status);
-  if(status === "approved"){ await tellBill(b, ["bill","inch"], "Approved: " + billTag(b) + "."); await tellBill(b, ["con"], "Approved: " + billTag(b) + ". Please collect the payment from the office."); }
+  if(await stepFail(b, sigKey, res)){ $("lbMsg").textContent = "Could not save: " + res.error.message; return; }
+  Object.assign(b, upd); await signBack(b, sigKey); await logBillEv(b, status); await tell();
   await loadHo(); await openLabourBill("view"); $("lbMsg").textContent = "✓ " + msg;
 }
 async function editRequest(){
@@ -9033,6 +9066,7 @@ async function decideReq(id, yes){
   await logBillEv(b, yes ? "reqok" : "reqno", r.code + (note ? ": " + note : ""));
   await openLabourBill("view");
   if(yes){ const d = lbData, calc = { total: d.total, sd_pct: d.sdPct, sd: d.sd, net: d.net, say: d.say }; b.calc = calc; await sb.from("bills").update({ calc }).eq("id", b.id); }
+  if(r.by && r.by !== me.id) await notifyUser(r.by, "Edit request " + (yes ? "approved" : "rejected") + ": " + billTag(b) + " \u00B7 " + r.code + (yes ? ". New Say " + n2(lbData.say) + "." : note ? " \u00B7 \u201C" + note + "\u201D" : "."));
   await loadHo(); $("lbMsg").textContent = yes ? "✓ Edit approved and applied. New Say: " + n2(lbData.say) + "." : "Edit request rejected.";
 }
 /* ---------- 3C: Sectional In-Charge, Start checking, Return to Project, Hold ---------- */
@@ -9052,6 +9086,7 @@ const chkMine = b => { const a = asgOf(b); return !!a && !!me && a.to === me.id;
 /* an edit request is answered by the one who checked the bill. Is he no checker of this project any more (or his duty is with someone else now), any checker of it answers. The server has the same rule (private.req_mine) */
 const reqOpen = b => (b.edit_reqs || []).some(r => r.status === "pending"), reqWho = b => ((b.chk || {}).asg || {}).to || (people.find(p => chkBy(b, p)) || {}).id || "";
 const chkNow = (id, pid) => { const on = x => x.project_id === ALL_PRJ || String(x.project_id) === String(pid); return [...roleAll.values()].some(m => m.user_id === id && !m.removed_at && on(m)) && !dlgs.some(d => d.owner === id && d.role === "chk" && dlActive(d) && on(d)); };
+const reqLast = b => (b.edit_reqs || []).filter(r => r.status === "pending").map(r => r.at || "").sort().pop();
 const reqMine = b => { const id = reqWho(b); return !id || id === me.id || !chkNow(id, b.project_id); };
 const reqRead = () => Promise.all([readRoles(), loadDlgs()]);   /* who is a checker today: read before a request is shown or answered */
 /* which Head Office bills are this role's work: the checker only his assigned ones; the Sectional In-Charge those without a checker */
@@ -9107,13 +9142,14 @@ async function returnToProject(){
   await tellBill(b, ["bill","inch"], "Bill returned by Head Office: " + billTag(b) + " · “" + ret.note + "”. Open it and press Accept.");
   await tellBill(b, ["con"], "Returned by Head Office: " + billTag(b) + ".");
   if(uRole === "chk") await tellBill(b, ["sic"], "Bill returned to the project by " + me.full_name + ": " + billTag(b) + ".");
+  else if(asgOf(b) && asgOf(b).to !== me.id) await notifyUser(asgOf(b).to, "Bill returned to the project by " + me.full_name + ": " + billTag(b) + ".");
   await reloadBillView(b); toast("✓ Returned. Waiting for the project to accept.");
 }
 async function cancelReturn(){
   const b = bwBill; if(!retWait(b) || !(await uiConfirm("Cancel the return? The bill comes back to Head Office as it was.", "Cancel return"))) return;
   const rets = (b.rets || []).concat([Object.assign({}, b.ret, { state: "cancelled", off_at: new Date().toISOString() })]);
   if(!(await saveBillPatch(b, { ret: null, rets }, "retcancel"))) return;
-  await tellBill(b, ["bill","inch"], "Return cancelled by Head Office: " + billTag(b) + ".");
+  await tellBill(b, ["bill","inch","con"], "Return cancelled by Head Office: " + billTag(b) + ".");
   await reloadBillView(b);
 }
 async function acceptReturn(){
@@ -9361,7 +9397,8 @@ function chkHomePaint(act, pid){
   wire($("pdList").querySelector(".chkhome"));
   $("pdList").querySelectorAll("[data-cc]").forEach(x => x.onclick = () => { chkF.c = chkF.c === x.dataset.cc ? "" : x.dataset.cc; cards(); });
   $("cfQ").oninput = () => { chkF.q = $("cfQ").value; cards(); };
-  $("pdNote").textContent = act.length + (act.length === 1 ? " bill is" : " bills are") + " waiting for you.";
+  const wt = act.filter(b => !retWait(b)).length, rt = act.length - wt;
+  $("pdNote").textContent = wt + (wt === 1 ? " bill is" : " bills are") + " waiting for you." + (rt ? " " + rt + " returned, waiting for the project." : "");
   cards();
 }
 /* 5E: what the checker reads before going to site. Read-only; dues come from the due ledger */
@@ -9696,11 +9733,12 @@ function disputeHTML(d, n){
 }
 async function conAccept(){
   const b = bwBill;
+  if(await stepWas(b, "con_sign", "accepted")) return;
   if(!(await uiConfirm("Accept the " + billName(b) + " (" + b.trade + ") of " + n2(lbData && lbData.say != null ? lbData.say : (b.calc || {}).say) + " taka? Your name, ID and today's date go into \u201CSignature of Contractor\u201D and the bill goes to Head Office.", "Accept"))) return;
   if(!(await signFresh(b))) return;
   const upd = { status:"submitted", con_sign: mySig() };
   const res = await sb.from("bills").update(upd).eq("id", b.id);
-  if(res && res.error){ $("lbMsg").textContent = "Could not accept: " + res.error.message; return; }
+  if(await stepFail(b, "con_sign", res)){ $("lbMsg").textContent = "Could not accept: " + res.error.message; return; }
   Object.assign(b, upd); await signBack(b, "con_sign"); await logBillEv(b, "accepted");
   await loadCon(); await openLabourBill("view");
   $("lbMsg").textContent = "✓ Accepted. The bill went to Head Office.";
@@ -11149,8 +11187,9 @@ function renderLoc(){
       : '<p class="note">Add an In-Charge or Bill Preparer to request the location from them.</p>');
   const done = async (patch, msg) => { if(await saveProj(p, patch)){ logAct(msg + " " + p.name); renderLoc(); } };
   $("locSave").onclick = () => { const u = $("locIn").value.trim(); if(!isMapLink(u)) return uiAlert("Please paste a Google Maps link."); done({ loc_url:u, loc_req:null }, "Set the location of"); };
-  if(pend){ $("locOk").onclick = () => done({ loc_url:pend.url, loc_pending:null, loc_req:null }, "Approved the location of"); $("locNo").onclick = () => done({ loc_pending:null }, "Rejected a location for"); }
-  if($("locAsk")) $("locAsk").onclick = () => { const to = [...box.querySelectorAll(".locask input:checked")].map(x => x.value); if(!to.length) return uiAlert("Tick at least one person."); done({ loc_req:{ to, at:new Date().toISOString() } }, "Requested the location of"); };
+  if(pend){ $("locOk").onclick = () => done({ loc_url:pend.url, loc_pending:null, loc_req:null }, "Approved the location of"); $("locNo").onclick = async () => { const v = await uiPrompt("Why is this location rejected? (the person sees this)", ""); if(v === null) return; const why = String(v).trim(); if(!why) return uiAlert("Please write the reason.");
+    await done({ loc_pending:null }, "Rejected a location for"); if(!p.loc_pending && pend.by) await notifyUser(pend.by, "The location you sent for " + p.name + " was rejected: \u201C" + why + "\u201D"); }; }
+  if($("locAsk")) $("locAsk").onclick = () => { const to = [...box.querySelectorAll(".locask input:checked")].map(x => x.value); if(!to.length) return uiAlert("Tick at least one person."); done({ loc_req:{ to, at:new Date().toISOString() } }, "Requested the location of").then(async () => { if(p.loc_req !== req) for(const u of to) if(String(u) !== String(me.id)) await notifyUser(u, "Please send the location of " + p.name + "."); }); };
 }
 const canSendLoc = p => (uRole === "inch" || uRole === "bill") && !isHO(p);
 function locBtn(p){
@@ -11744,15 +11783,16 @@ const ageDays = s => s ? Math.floor((Date.now() - new Date(s)) / 864e5) : 0;
 const remT = (t, since) => "Reminder: " + t + " (" + ageDays(since) + " days)", dueAt = (since, d) => new Date(+new Date(since) + d * 864e5).toISOString();
 /* the read of every 20 seconds: no signature pictures, no sheets, no voice notes, no approved bills. A new field used in ncPending must be added here (Demo Mode reads everything and does not show a missing one, the live path does) */
 const NC_BILL = "id,project_id,trade,ra_no,is_final,status,sent_before,sent_at,submitted_at,updated_at,created_at,ret,hold,ret_0:rets->0->>at,dis_at:disputes->-1->>at,dis_by:disputes->-1->>by," +
-  "con_at:con_sign->>at,inch_at:inch_sign->>at,chk_at:chk_sign->>at,rate_at:rate_sign->>at,c_asg:chk->asg,c_hist:chk->asg_hist,c_ready:chk->ready,c_pause:chk->pause,c_start:chk->started_at,c_pms:chk->paused_ms,c_reop:chk->reopened,c_prop:chk->prop,c_cuts:chk->cuts";
+  "con_at:con_sign->>at,inch_at:inch_sign->>at,chk_at:chk_sign->>at,rate_at:rate_sign->>at,c_asg:chk->asg,c_hist:chk->asg_hist,c_ready:chk->ready,c_pause:chk->pause,c_start:chk->started_at,c_pms:chk->paused_ms,c_reop:chk->reopened,c_prop:chk->prop,c_cuts:chk->cuts,chk_id:chk_sign->>id,edit_reqs";
 /* cuts of a bill at the checker: sign = wait for the engineer's signature, dis = disputed, wait for the Sectional In-Charge */
 function cutWait(b){
   const L = b.status === "submitted" && !retWait(b) ? Object.values((b.chk || {}).cuts || {}) : [], sign = L.filter(c => c.sign === "eng" && !c.eng && !c.dispute), dis = L.filter(c => c.dispute && !c.dispute.decided);
   return { sign:sign.length, dis:dis.length, at:sign.map(c => c.at || "").sort()[0] || b.updated_at, dat:dis.map(c => c.dispute.at || "").sort()[0] };
 }
 const NC_RATE = "id,project_id,trade,status,resolved,submitted_at";
-const ncRow = b => !("c_asg" in b) ? b : Object.assign(b, { rets:b.ret_0 ? [{ at:b.ret_0 }] : [], disputes:b.dis_by || b.dis_at ? [{ at:b.dis_at }] : [], con_sign:{ at:b.con_at }, inch_sign:{ at:b.inch_at }, chk_sign:{ at:b.chk_at }, rate_sign:{ at:b.rate_at },
+const ncRow = b => !("c_asg" in b) ? b : Object.assign(b, { rets:b.ret_0 ? [{ at:b.ret_0 }] : [], disputes:b.dis_by || b.dis_at ? [{ at:b.dis_at }] : [], con_sign:{ at:b.con_at }, inch_sign:{ at:b.inch_at }, chk_sign:{ at:b.chk_at, id:b.chk_id }, rate_sign:{ at:b.rate_at },
   chk:{ asg:b.c_asg, asg_hist:b.c_hist, ready:b.c_ready, pause:b.c_pause, started_at:b.c_start, paused_ms:b.c_pms, reopened:b.c_reop, prop:b.c_prop, cuts:b.c_cuts } });
+const WAIT_ST = { inch:"inch", con:"contractor", rate:"checked", apr:"rated" };   /* the bills of the role's own waiting list: they make the number in the menu */
 let ncMine = "", rolesDrawn = "";
 const roleSig = l => l.map(m => [m.role, m.project_id, m.trade || "", m.from_date || "", m.to_date || ""].join("/")).sort().join("|") + "#" + dlgs.filter(d => (d.reliever === me.id || d.owner === me.id) && dlActive(d)).map(d => d.id).sort().join();
 /* the roles changed while the app is open: Home is drawn again by itself; on another page only a line says so (nothing moves under the person's hands) */
@@ -11774,7 +11814,9 @@ async function ncRead(){
   const all = () => Promise.all([get("bills", NC_BILL), get("rate_checks", NC_RATE), get("project_members"), get("projects")]);
   try{ return await all(); }catch(e){ if(e.net || ncFull) throw e; ncFull = true; console.warn("notices: short read refused", e.message); return all(); }   /* no answer = the lines on the screen stay as they are */
 }
+let conSet = "";
 async function ncPending(){
+  if(me.role === "con" && conSet !== me.id){ conSet = me.id; await loadSettings().catch(() => {}); }   /* the days of the access warning */
   const [B0, R, mem, prj] = await ncRead(), B = B0.map(ncRow); ncMine = roleSig(mem.filter(m => m.user_id === me.id && !m.removed_at));
   await loadDlgs();
   if(!people.length){ people = (await sb.from("profiles").select("*")).data || []; }
@@ -11782,9 +11824,9 @@ async function ncPending(){
   const out = [], mine = mem.filter(m => m.user_id === me.id && !m.removed_at).concat(actingMems());
   const pn = id => (prj.find(p => String(p.id) === String(id)) || { name:id }).name;
   const has = (role, pid) => mine.find(m => m.role === role && (m.project_id === ALL_PRJ || String(m.project_id) === String(pid))) && !givenAway(role, pid);
-  const add = (role, key, pid, title, sub, at, extra) => out.push(Object.assign({ role, key, pid, title, sub:pid ? pn(pid) + (sub ? " · " + sub : "") : sub || "", at:at || new Date().toISOString() }, extra || {}));
+  const add = (role, key, pid, title, sub, at, extra) => out.push(Object.assign({ role, key, pid, title, sub:pid ? pn(pid) + (sub ? " · " + sub : "") : sub || "", at:at || new Date().toISOString(), since:!!at }, extra || {}));
   const bill = (role, b, title, since, limit) => { const s = b.trade + " · " + billName(b), late = limit && ageDays(since) >= limit;   /* one bill = one line: overdue only changes its title */
-    add(role, role + ":" + b.id + ":" + b.status, b.project_id, late ? remT(title, since) : title, s, since, { bill:b.id, due:late ? dueAt(since, limit) : null }); };
+    add(role, role + ":" + b.id + ":" + b.status, b.project_id, late ? remT(title, since) : title, s, since, { bill:b.id, wait:WAIT_ST[role] === b.status, due:late ? dueAt(since, limit) : null }); };
   B.forEach(b => {
     const pid = b.project_id;
     if(b.status === "draft" && has("bill", pid)){ const dis = (b.disputes || []).length && b.sent_before;
@@ -11793,9 +11835,12 @@ async function ncPending(){
     if(b.status === "inch" && has("inch", pid)) bill("inch", b, "Bill to sign", b.sent_at, REMIND.inch);
     if(b.status === "contractor" && me.role === "con" && mem.some(m => m.user_id === me.id && !m.removed_at && String(m.project_id) === String(pid) && m.trade === b.trade && conActive(m))){ bill("con", b, "Bill to accept", (b.inch_sign || {}).at || b.sent_at, REMIND.contractor); }
     const asg = asgOf(b);
-    if(b.status === "submitted" && !retWait(b) && has("chk", pid) && asg && asg.to === me.id) bill("chk", b, chkReady(b) ? "Checked \u2013 FR pending" : isPaused(b) ? "Bill paused" : chkStarted(b) ? "Bill being checked" : "Bill assigned to you · " + dmy(asg.date), asg.at);
+    if(b.status === "submitted" && !retWait(b) && has("chk", pid) && asg && asg.to === me.id){ const wait = !chkStarted(b) && !propOpen(b) && asg.date, t = todayStr(), on = wait === t, over = !!wait && wait < t, day = d => new Date(d + "T00:00").toISOString();   /* the day of the visit and the day after it: the title changes, and it counts as new again */
+      add("chk", "chk:" + b.id + ":" + b.status, pid, chkReady(b) ? "Checked \u2013 FR pending" : isPaused(b) ? "Bill paused" : chkStarted(b) ? "Bill being checked" : on ? "Check visit today" : over ? "Reminder: check was due " + dmy(asg.date) : "Bill assigned to you · " + dmy(asg.date), b.trade + " · " + billName(b), asg.at, { bill:b.id, wait:true, due:on ? day(asg.date) : over ? day(isoAdd(asg.date, 1)) : null }); }
+    if(["checked","rated"].includes(b.status) && reqOpen(b) && has("chk", pid) && reqMine(b)){ const k = (b.edit_reqs || []).filter(r => r.status === "pending").length;
+      add("chk", "chk:" + b.id + ":req", pid, k === 1 ? "Edit request to answer" : "Edit requests to answer (" + k + ")", b.trade + " · " + billName(b), reqLast(b), { bill:b.id, wait:true }); }
     if(b.status === "submitted" && !retWait(b) && has("sic", pid) && !asg){ const since = (b.con_sign || {}).at || b.submitted_at, d = ageDays(since), o = +appSet.sic_orange || 7;
-      add("sic", "sic:" + b.id + ":" + b.status, pid, (b.chk || {}).asg ? "Assign again \u00B7 " + (tmpGone(b, b.chk.asg) ? "temporary checker left" : "the checker is away") : d > o ? "Unassigned for " + d + " days" : (b.rets || []).length ? "Returned bill back · assign again" : "New bill to assign", b.trade + " · " + billName(b), since, { bill:b.id, due:d > o ? dueAt(since, o + 1) : null }); }
+      add("sic", "sic:" + b.id + ":" + b.status, pid, (b.chk || {}).asg ? "Assign again \u00B7 " + (tmpGone(b, b.chk.asg) ? "temporary checker left" : "the checker is away") : d > o ? "Unassigned for " + d + " days" : (b.rets || []).length ? "Returned bill back · assign again" : "New bill to assign", b.trade + " · " + billName(b), since, { bill:b.id, wait:true, due:d > o ? dueAt(since, o + 1) : null }); }
     const cw = cutWait(b);
     if(cw.sign && has("bill", pid)) add("bill", "bill:cut:" + b.id, pid, cw.sign === 1 ? "Sign the cut" : "Sign the cuts (" + cw.sign + ")", b.trade + " · " + billName(b), cw.at, { bill:b.id });
     if(cw.dis && has("sic", pid)) add("sic", "sic:cut:" + b.id, pid, cw.dis === 1 ? "Cut dispute to decide" : "Cut disputes to decide (" + cw.dis + ")", b.trade + " · " + billName(b), cw.dat, { bill:b.id });
@@ -11803,7 +11848,7 @@ async function ncPending(){
     if(b.status === "submitted" && !retWait(b) && has("sic", pid)){   // §7: own keys, so they never merge with the notices above
       const info = b.trade + " · " + billName(b);
       if(asg && !propOpen(b) && !chkStarted(b) && asg.date < todayStr()) add("sic", "sic:late:" + b.id + ":" + asg.date, pid, "Check not started · programmed " + dmy(asg.date), info, asg.date, { bill:b.id });
-      if(asg && propOpen(b)) add("sic", "sic:prop:" + b.id + ":" + propOpen(b).date, pid, "New check date asked \u00b7 " + dmy(propOpen(b).date), info, propOpen(b).at, { bill:b.id });
+      if(asg && propOpen(b) && !chkStarted(b)) add("sic", "sic:prop:" + b.id + ":" + propOpen(b).date, pid, "New check date asked \u00b7 " + dmy(propOpen(b).date), info, propOpen(b).at, { bill:b.id });
     }
     if(retWait(b) && (has("bill", pid) || has("inch", pid))) bill(has("bill", pid) ? "bill" : "inch", b, "Returned by Head Office · press Accept", b.ret.at, 2);
     if(onHold(b) && b.status === "rated" && has("apr", pid) && ageDays(b.hold.at) >= 7) bill("apr", b, "Reminder: on hold for " + ageDays(b.hold.at) + " days", b.hold.at);
@@ -11812,9 +11857,11 @@ async function ncPending(){
   });
   R.forEach(r => {
     if(r.status === "pending" && has("rate", r.project_id)){ const late = ageDays(r.submitted_at) >= REMIND.wo, t = "Work Order to check";
-      add("rate", "wo:" + r.id, r.project_id, late ? remT(t, r.submitted_at) : t, r.trade, r.submitted_at, { due:late ? dueAt(r.submitted_at, REMIND.wo) : null }); }
+      add("rate", "wo:" + r.id, r.project_id, late ? remT(t, r.submitted_at) : t, r.trade, r.submitted_at, { rc:r.id, wait:true, due:late ? dueAt(r.submitted_at, REMIND.wo) : null }); }
     if(r.status === "returned" && !r.resolved && has("wo", r.project_id)) add("wo", "woret:" + r.id, r.project_id, "Work Order returned", r.trade, r.returned_at, { trade:r.trade });
   });
+  mem.filter(m => m.user_id === me.id && !m.removed_at && m.role === "con" && conActive(m) && m.to_date && m.to_date <= isoAdd(todayStr(), +appSet.access_days || 7)).forEach(m =>   /* the contractor himself too, not only the Admin */
+    add("con", "con:acc:" + m.id + ":" + m.to_date, m.project_id, "Your access to " + pn(m.project_id) + " ends on " + dmy(m.to_date), m.trade, isoAdd(m.to_date, -(+appSet.access_days || 7)), { acc:true }));
   if(!isStaff() || mine.some(m => m.role === "sic")) await shareNeeds(add, has, prj);
   await fundNeeds(add, has, prj);
   dlgs.filter(d => d.reliever === me.id && d.status === "requested" && d.to_date >= todayStr()).forEach(d => add("account", "dl:" + d.id, null, "Answer a transfer request from " + pNm(d.owner), dlRole(d), d.created_at, { xfer:true }));
@@ -11848,8 +11895,8 @@ async function syncNotices(){
   const have = r.data || [], keys = new Set(pend.map(x => x.key));
   for(const x of pend){ let n = have.find(h => h.key === x.key);
     if(!n){ const row = { user_id:me.id, key:x.key, role:x.role, title:x.title, sub:x.sub, at:x.at, pid:x.pid || null }; const ins = await sb.from("notices").insert(row).select(); n = Object.assign({}, row, (ins.data || [])[0]); have.push(n); }
-    else if(n.done_at){ await sb.from("notices").update({ done_at:null, seen_at:null }).eq("id", n.id); n.done_at = n.seen_at = null; }
-    Object.assign(n, { live:true, tab:x.tab, bill:x.bill, trade:x.trade, xfer:x.xfer, go:x.go, title:x.title });
+    else if(n.done_at || (x.since && +new Date(x.at) > +new Date(n.at))){ const up = { done_at:null, seen_at:null, at:x.at, title:x.title, sub:x.sub }; await sb.from("notices").update(up).eq("id", n.id); Object.assign(n, up); }   /* it came again: new, with the time of now */
+    Object.assign(n, { live:true, tab:x.tab, bill:x.bill, trade:x.trade, xfer:x.xfer, go:x.go, title:x.title, wait:x.wait, rc:x.rc, acc:x.acc });
     if(x.due && n.seen_at && +new Date(n.seen_at) < +new Date(x.due)) n.seen_at = null;   /* just became overdue: counts as new again */
   }
   for(const n of have) if(!n.info && !n.done_at && !keys.has(n.key)){ n.done_at = now; await sb.from("notices").update({ done_at:now }).eq("id", n.id); }
@@ -11863,11 +11910,19 @@ function paintCount(){
     c.textContent = unseen || ""; c.className = "ncount" + (unseen ? " num" : open ? " dotonly" : " hide");
   });
 }
-let ncBusy = null;
+/* the number beside "Bills to Sign" / "to Accept" / ... follows the list that was just read; without it only opening the page changed it */
+function paintWait(){
+  if(!["inch","con","chk","sic","rate","apr"].includes(uRole) || !vis("rtPend") || !vis("roleTabs")) return;
+  const L = ncList.filter(n => n.live && n.wait && n.role === uRole); let n = L.length;
+  if(uRole === "rate") hoWait = L.filter(x => x.bill).length;
+  if(uRole === "chk") n += hoBills.filter(b => b.status === "approved" && reqOpen(b) && reqMine(b)).length;
+  [$("nBadge"), $("pBadge")].forEach(x => { x.textContent = n > 99 ? "99+" : String(n); show(x, n > 0); });
+}
+let ncBusy = null, ncOnce = "";   /* ncOnce = whose list was read at least once: before that the column does not say "Nothing is waiting" */
 function refreshNc(){
   if(!me || !sb) return Promise.resolve();
   const who = me.id;
-  return ncBusy || (ncBusy = syncNotices().then(l => { if(me && me.id === who){ ncList = l; paintCount(); } }).catch(e => console.warn("notices", e)).finally(() => ncBusy = null));
+  return ncBusy || (ncBusy = syncNotices().then(l => { if(me && me.id === who){ ncList = l; paintCount(); paintWait(); if(ncOnce !== who){ ncOnce = who; if(!adminMode()) paintCol(); } } }).catch(e => console.warn("notices", e)).finally(() => ncBusy = null));
 }
 const NC_NAME = r => r === "account" ? "Account" : r === "admin" ? "Admin" : r === "con" ? "Contractor" : PROJ_ROLE[r] || r;
 async function openCenter(){
@@ -11900,7 +11955,7 @@ async function openTask(n){
     if(n.tab === "projects"){ await openList(); return openTeam(n.pid); }
     openTab(n.tab); if(n.tab === "requests") toggleReqNav(true); return;
   }
-  if(n.role === "con"){ await loadMyRoles(); return; }
+  if(n.role === "con"){ await loadMyRoles(); await openNeed(n); return; }
   if(wsEstimate && !$("uEst").classList.contains("hide") && !(await leaveEstimate())) return;
   if(isStaff()){ show($("adminTabs"), false); show($("adminView"), false); }
   await loadMyRoles();
@@ -12028,7 +12083,7 @@ function wireGeneral(){
   $("avatar").before(lg);
   lg.onclick = async () => { if(isStaff()){ $("navHome").click(); return; } if(me.role === "con" || conMem.length && !myRoles.length) return conHome(); if(!$("uEst").classList.contains("hide") && !(await leaveEstimate())) return; await loadMyRoles(); afterHome(); };
   const off = document.createElement("div"); off.id = "offBar"; document.body.appendChild(off);
-  window.addEventListener("online", () => { netBar(); if(me) ncTick(); }); window.addEventListener("offline", netBar); netBar();
+  window.addEventListener("online", () => { netBar(); if(me){ ncTick(); sumRetry(); } }); window.addEventListener("offline", netBar); netBar();
   const nb = document.createElement("button"); nb.className = "subbtn"; nb.dataset.tool = "backup"; nb.type = "button"; nb.innerHTML = "<span>Backup &amp; reports</span>";
   document.querySelector('#toolNav [data-tool="create"]').before(nb);
   const ot = openTool; openTool = async name => { await ot(name); if(name === "backup") await backupTool($("toolBody")); };
@@ -12263,7 +12318,7 @@ const ncState = () => me.id + "|" + ncList.filter(ncOpen).map(n => n.key).sort()
 async function ncTick(){
   const h = netB.hit; ncRun = true;
   try{ await flushNotices(); await meFresh().catch(() => {}); await refreshNc(); }finally{ ncRun = false; }
-  if(netB.bg && netB.hit === h){ netB.bg = false; netBar(); }
+  if(netB.bg && netB.hit === h){ netB.bg = false; netBar(); sumRetry(); }
   await rolesFresh();
   if(!me || ncSig === ncState()) return;
   if(isStaff() && adminMode()){ const one = vis("rqDetail"); await admLoad(); if(!me) return; if(one && vis("rqDetail")) reqBanner(true); }
@@ -12306,7 +12361,7 @@ function paintRoleCol(){
   if(c.parentElement !== (slot || pg)) (slot || pg).append(c);
   const list = roleNeeds(), max = slot && !ncAll ? 3 : 0;
   c.innerHTML = '<section class="xcd xnc"><div class="xnh">' + ico("bell", 22) + '<h2>Notifications</h2>' + (list.length ? '<i>' + list.length + '</i>' : '') + '</div><div class="xseg"><button type="button" data-nt="page" class="' + (ncTab !== "all" ? "on" : "") + '">Pending ' + list.length + '</button><button type="button" data-nt="all" class="' + (ncTab === "all" ? "on" : "") + '">Earlier</button></div>' +
-    (ncTab === "all" ? histHtml(30) : xNotes(list, max, [["stop","Urgent"],["ap","Waiting for you"]]) || '<p class="xno">' + ico("check", 18) + 'Nothing is waiting for you.</p>') + (ncTab !== "all" && max && list.length > max ? '<button type="button" class="xmore" id="ncMore">View all ' + list.length + '</button>' : '') + '</section>';
+    (ncTab === "all" ? histHtml(30) : xNotes(list, max, [["stop","Urgent"],["ap","Waiting for you"]]) || (ncOnce === me.id ? '<p class="xno">' + ico("check", 18) + 'Nothing is waiting for you.</p>' : '<p class="xno">Loading...</p>')) + (ncTab !== "all" && max && list.length > max ? '<button type="button" class="xmore" id="ncMore">View all ' + list.length + '</button>' : '') + '</section>';
   if($("ncMore")) $("ncMore").onclick = () => { ncAll = true; paintCol(); };
   xWire(c, list); c.querySelectorAll("[data-nt]").forEach(b => b.onclick = () => { ncTab = b.dataset.nt; paintCol(); });
 }
@@ -12491,7 +12546,8 @@ function admNeeds(){
   L.filter(m => m.role === "con" && m.to_date && !isHO(prjInfo(m.project_id))).forEach(m => { const d = daysTo(m.to_date), t = tradeOf(m);
     if(d >= 0 && d <= lim) add("fix", "clock", "Access ending: " + idOf(m.user_id), t + " \u00B7 " + pn(m.project_id) + " \u00B7 " + fmtDate(m.to_date), "Extend", ["projects","accounts","trades"], () => goExtend(m.user_id, m.project_id), { pids:[String(m.project_id)], uid:m.user_id, tr:t });
     else if(d < 0 && !out.some(x => x.uid === m.user_id && x.pids.includes(String(m.project_id)))) add("fix", "clock", "Access ended: " + idOf(m.user_id), t + " \u00B7 " + pn(m.project_id), "Extend", ["accounts"], () => goExtend(m.user_id, m.project_id), { pids:[String(m.project_id)], uid:m.user_id, tr:t }); });
-  const nr = noRoleList().filter(p => isEmp(p) && !isOff(p)); if(nr.length) add("fix", "user", nr.length + (nr.length === 1 ? " staff ID has no role" : " staff IDs have no role"), nr.slice(0, 2).map(p => upId(p.login_id)).join(", ") + (nr.length > 2 ? " +" + (nr.length - 2) : ""), nr.length === 1 ? "Add role" : "Open", ["accounts"], () => nr.length === 1 ? addRoleTo(nr[0].id) : openAccFilter("norole"));
+  const nr = accMembers.length ? noRoleList().filter(p => isEmp(p) && !isOff(p)) : [];   /* the roles are not read yet: no line */
+  if(nr.length) add("fix", "user", nr.length + (nr.length === 1 ? " staff ID has no role" : " staff IDs have no role"), nr.slice(0, 2).map(p => upId(p.login_id)).join(", ") + (nr.length > 2 ? " +" + (nr.length - 2) : ""), nr.length === 1 ? "Add role" : "Open", ["accounts"], () => nr.length === 1 ? addRoleTo(nr[0].id) : openAccFilter("norole"));
   many("fix", "code", "Project code pending", run.filter(p => !p.code), "Add code", ["projects"], async p => { await openList(); openProjForm("edit", prjById(p.id)); $("pcode").focus(); }, () => openPrjFilter("code"));
   const seenP = lsGet("bms_prbSeen", []); prbs.filter(x => !seenP.includes(x.id)).forEach(x => add("fix", "msg", "Problem report", "From " + upId(x.from_id) + " \u00B7 " + ago(x.at), "Open", [], () => { lsSet("bms_prbSeen", [...seenP, x.id].slice(-300)); goView("home"); openTab("tools"); openTool("backup"); }));
   if(isSuper() && Date.now() - lsGet("bms_backup", 0) > 7 * 864e5) add("fix", "save", "Weekly backup is due", lsGet("bms_backup", 0) ? "Last: " + fmtD(new Date(lsGet("bms_backup", 0))) : "None on this device yet", "Backup", [], () => runBackup().then(() => { toast("Backup downloaded"); paintCol(); }));
@@ -12734,7 +12790,7 @@ async function moveRoles(p){
     if(!rolesOf(to).some(x => x.role === m.role && x.project_id === m.project_id)){ const r = await sb.from("project_members").insert({ project_id:m.project_id, user_id:to.id, role:m.role, added_at:now, removed_at:null }); if(r.error){ await uiAlert("Stopped: " + r.error.message); break; } }
     const e = await sb.from("project_members").update({ removed_at:now }).eq("id", m.id); if(e.error){ await uiAlert("Stopped: " + e.error.message); break; } n++;
   }
-  logAct("Moved " + n + " role(s) of " + p.full_name + " to " + to.full_name); await notifyUser(to.id, "You have " + n + " new project role(s), moved from " + p.full_name + ".");
+  logAct("Moved " + n + " role(s) of " + p.full_name + " to " + to.full_name); await notifyUser(to.id, "You have " + n + " new project role(s), moved from " + p.full_name + "."); if(n && p.id !== me.id) await notifyUser(p.id, "Your " + n + (n === 1 ? " project role was" : " project roles were") + " moved to " + to.full_name + ".");
   toast(n + " role(s) moved"); await loadAccData(); openAccount(p.id, true);
 }
 async function newAccount(con){
@@ -12910,9 +12966,9 @@ async function trdApprove(t, name){
   const v = name != null ? name : await uiPrompt("Approve this trade (correct the spelling if needed)", t.name); if(v === null) return; const n = await cleanTrade(v, t.id); if(!n) return;
   if(await trdUpd(t, { name:n, status:"ok" }, "Approved trade " + n)) if(t.requested_by) notifyUser(t.requested_by, "Your new trade \u201C" + n + "\u201D is approved. You can use it now.");
 }
-async function trdReject(t, reason){
+async function trdReject(t, reason, say){
   if(reason == null){ const v = await uiForm("Reject " + t.name, [{ k:"q", label:"Quick reason", type:"select", options:[["","Write my own"],["Already in the list","Already in the list"],["Not a trade","Not a trade"],["Not needed","Not needed"]] }, { k:"r", label:"Reason (the person sees it)" }], "Reject"); if(!v) return; reason = v.r || v.q; }
-  if(!reason.trim()) return uiAlert("Please write the reason."); trdUpd(t, { status:"rejected", reason:reason.trim() }, "Rejected trade " + t.name + ": " + reason.trim());
+  if(!reason.trim()) return uiAlert("Please write the reason."); if(await trdUpd(t, { status:"rejected", reason:reason.trim() }, "Rejected trade " + t.name + ": " + reason.trim())) if(t.requested_by) notifyUser(t.requested_by, say || "Your new trade \u201C" + t.name + "\u201D was rejected: \u201C" + reason.trim() + "\u201D");
 }
 function trdReqPage(){
   const pend = tradeRows.filter(t => t.status === "pending").sort((a, b) => String(a.requested_at).localeCompare(String(b.requested_at))), done = tradeRows.filter(t => t.requested_by && (t.status === "rejected" || t.status === "ok" || t.status === "hidden"));
@@ -12923,7 +12979,7 @@ function trdReqPage(){
   $("trdBk").onclick = () => openTrades("list");
   $("tradeBody").querySelectorAll("[data-r]").forEach(s => { const t = tradeRows.find(x => String(x.id) === s.dataset.r), inp = s.querySelector("input"), say = s.querySelector(".xsay");
     const chk = () => { const n = inp.value.trim(), c = tkey(n).length > 1 ? tradeClash(n, t.id) : {}; say.className = "xsay " + (c.same ? "bad" : c.near ? "warn" : "good"); say.innerHTML = ico(c.same || c.near ? "warn" : "check", 18) + '<span>' + (tkey(n).length < 2 ? "Write the trade name." : c.same ? "\u201C" + esc(c.same.name) + "\u201D already exists." : c.near ? "A similar trade exists: " + esc(c.near.name) + (trdPrj(c.near.name).length ? " (used in " + trdPrj(c.near.name).length + " projects)" : "") + "." : "\u201C" + esc(n) + "\u201D is free.") + '</span>'; };
-    inp.oninput = chk; chk(); s.querySelector("[data-ok]").onclick = () => trdApprove(t, inp.value); s.querySelector("[data-no]").onclick = () => trdReject(t); const us = s.querySelector("[data-use]"); if(us) us.onclick = async () => { if(await uiConfirm("Reject \u201C" + t.name + "\u201D and tell " + (t.requested_name || "the person") + " to use " + us.dataset.use + "?", "Send")){ trdReject(t, "Already in the list: use " + us.dataset.use); if(t.requested_by) notifyUser(t.requested_by, "Your trade request \u201C" + t.name + "\u201D: please use \u201C" + us.dataset.use + "\u201D, it is already in the list."); } }; });
+    inp.oninput = chk; chk(); s.querySelector("[data-ok]").onclick = () => trdApprove(t, inp.value); s.querySelector("[data-no]").onclick = () => trdReject(t); const us = s.querySelector("[data-use]"); if(us) us.onclick = async () => { if(await uiConfirm("Reject \u201C" + t.name + "\u201D and tell " + (t.requested_name || "the person") + " to use " + us.dataset.use + "?", "Send"))trdReject(t, "Already in the list: use " + us.dataset.use, "Your trade request \u201C" + t.name + "\u201D: please use \u201C" + us.dataset.use + "\u201D, it is already in the list."); }; });
 }
 function trdPage(t){
   const u = trdUse[t.name], pj = trdPrj(t.name), c = trdCon(t.name), l = okTrades(), stop = c.exp.length + c.miss.length, wo = p => woLite.find(w => samePrj(w, p.id) && w.trade === t.name);
@@ -13131,7 +13187,7 @@ function tidyTrades(){
 }
 /* how many things wait for this person in a project, on its card */
 function markWaiting(){
-  const n = {}; ncList.filter(x => !x.done_at && !x.info && x.pid && x.role === uRole && !/^rem:/.test(x.key || "")).forEach(x => { n[x.pid] = (n[x.pid] || 0) + 1; });
+  const n = {}; ncList.filter(x => !x.done_at && !x.info && x.pid && !x.acc && x.role === uRole && !/^rem:/.test(x.key || "")).forEach(x => { n[x.pid] = (n[x.pid] || 0) + 1; });
   $("uFeed").querySelectorAll(".pcard").forEach(c => { const k = n[c.dataset.pid], o = c.querySelector(".xwt"); if(o) o.remove(); if(k) c.querySelector(".pn").insertAdjacentHTML("beforeend", '<span class="xpl stop xwt">' + k + ' waiting</span>'); });
 }
 /* search for everybody else: his projects in every role he has */
@@ -14485,7 +14541,7 @@ async function fundTodo(prj, has){
     open.filter(([pid]) => has("inch", pid)).forEach(([pid, r]) => O.forms.push({ pid, m:x.month, last:x.last_date, late, back:r.status === "back" ? r : null, at:r.status === "back" ? r.back_at : x.created_at }));
     const n = open.filter(([pid]) => has("sic", pid)).length; if(late && n) O.late.push({ m:x.month, n, last:x.last_date });
   });
-  const next = monthShift(now, 1); if(S && +t.slice(8) >= 25){ const nx = (c.data || []).find(x => x.month === next), mine = prj.filter(p => has("sic", p.id) && (p.status || "running") === "running"); if(!nx || mine.length && !mine.some(p => (nx.project_ids || []).map(String).includes(String(p.id)))) O.circ = next; }
+  const dd = +t.slice(8), m = dd >= 25 ? monthShift(now, 1) : dd <= 10 ? now : ""; if(S && m){ const nx = (c.data || []).find(x => x.month === m), mine = prj.filter(p => has("sic", p.id) && (p.status || "running") === "running"); if(!nx || mine.length && !mine.some(p => (nx.project_ids || []).map(String).includes(String(p.id)))) O.circ = m; }   /* the coming month from the 25th; not sent by then: this month until the 10th */
   fuWait = O.forms.length; return O;
 }
 async function fundNeeds(add, has, prj){
