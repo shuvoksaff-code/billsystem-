@@ -1769,7 +1769,7 @@ table.sumt.card #sumRows tr.sgap td{display:none}
 .mychart{width:100%;max-width:560px;height:auto}.mychart g{cursor:pointer}.mychart .hit{fill:transparent}.mychart .bar{fill:#3b82f6}.mychart g.on .bar{fill:#f59e0b}.mychart text{fill:currentColor;font-size:10px;text-anchor:middle}
 .trep .myrep{min-width:0}.trep .myrep td.l{white-space:normal}
 @media (max-width:420px){.mytiles{grid-template-columns:repeat(2,1fr)}}
-@media print{#printArea.hrep .mychart{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{#printArea.hrep .mychart{print-color-adjust:exact;-webkit-print-color-adjust:exact;width:100%;height:auto;page-break-after:auto;break-after:auto}}
 
 /* Summary Book editor: first quantity line on the heading row; Sub Total / B/F of a long item */
 table.sumt tr.si.mg td.r{text-align:right;padding:3px 6px;vertical-align:middle}
@@ -2453,16 +2453,16 @@ body.insum.sumtw #appView .sbt .tosum{white-space:normal;width:min-content;line-
 body.insum.sumwr #appView .gbar{height:auto}body.insum.sumwr #appView .hdr{height:auto;padding-top:6px;padding-bottom:6px}body.insum.sumwr #appView .hdr .me,body.insum.sumwr #hLogo{display:none}
 body.insum.sumwr #appView .hdr>.sbt{flex-wrap:wrap;gap:5px}body.insum.sumwr #appView .sbt .topbtns{display:contents}body.insum.sumwr #appView .sbt :is(.tosum,.astog.xl,.back){flex:1 1 auto;margin:0;min-height:52px}body.insum.sumwr #appView .hdr>.sbt .back{flex:none}
 /* ---------- Home banner (ui/home.js; look approved 25-12-2026, home-banner-mockup-v6) ---------- */
-.hb{position:relative;height:220px;box-sizing:border-box;border-radius:18px;overflow:hidden;color-scheme:only light;forced-color-adjust:none;isolation:isolate}
+div.hb{position:relative;height:220px;box-sizing:border-box;border-radius:18px;overflow:hidden;color-scheme:only light;forced-color-adjust:none;isolation:isolate}
 .hbs,.hbo{position:absolute;inset:0;overflow:hidden}.hbo.nw{animation:hbfi .9s ease-out both}@keyframes hbfi{from{opacity:0}}
 .hbt{position:relative;display:flex;justify-content:space-between;gap:10px;padding:16px 18px;transition:color 1.4s;text-align:left}
 .hbl{display:flex;gap:12px;align-items:center;min-width:0;align-self:flex-start}.hbx{min-width:0}
 .hba{width:84px;height:84px;flex:none;box-sizing:border-box;border-radius:50%;padding:2.2px;background:radial-gradient(closest-side,#3F4246 calc(100% - 2.4px),transparent calc(100% - 2px)),conic-gradient(from 210deg,#C8161D,#FF5A4F,#fff,#C9CDD3,#C8161D);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,.28)}.hba img{display:block;width:100%;height:100%;min-width:0;min-height:0;border-radius:50%;object-fit:cover}
 #appView .hbg{margin:0;font-family:var(--hbf);font-size:18px;font-weight:800;line-height:1.25;color:inherit;overflow-wrap:anywhere}#appView .hbu{margin:3px 0 0;font-family:var(--hbf);font-weight:500;font-size:12.5px;line-height:1.3;color:inherit;min-height:1.3em}
-.hb{--hbf:Montserrat,var(--font)}.hbr{text-align:right;flex:none}.hbd{font-family:var(--hbf);font-weight:700;font-size:12px;letter-spacing:.22em;margin:0 -.22em 2px 0}.hbn{font-family:var(--hbf);font-size:20px;font-weight:800;line-height:1.1;white-space:nowrap}
+div.hb{--hbf:Montserrat,var(--font)}.hbr{text-align:right;flex:none}.hbd{font-family:var(--hbf);font-weight:700;font-size:12px;letter-spacing:.22em;margin:0 -.22em 2px 0}.hbn{font-family:var(--hbf);font-size:20px;font-weight:800;line-height:1.1;white-space:nowrap}
 .hbw{font-family:var(--hbf);font-size:16px;font-weight:700;margin-top:4px;line-height:1.2;display:flex;justify-content:flex-end;align-items:center;gap:5px}.hbc{font-family:var(--hbf);font-weight:500;font-size:12px;line-height:1.3}
 #uRoles>.hb,#conHb{margin:0 0 14px}@media (min-width:1180px){#adHome>.hero{border-color:transparent}}
-@media (max-width:560px){.hb{height:272px}#appView .hbg{font-size:13.5px}.hbn{font-size:15px}.hba{width:68px;height:68px;font-size:20px}.hbt{padding:16px 14px;gap:8px}.hbl{gap:10px}.hbc{max-width:112px;margin-left:auto}}
+@media (max-width:560px){div.hb{height:272px}#appView .hbg{font-size:13.5px}.hbn{font-size:15px}.hba{width:68px;height:68px;font-size:20px}.hbt{padding:16px 14px;gap:8px}.hbl{gap:10px}.hbc{max-width:112px;margin-left:auto}}
 @media (prefers-reduced-motion:reduce){.hbo.nw{animation:none}.hbt{transition:none}}
 
 @media (max-width:699px){body.insum.sumwr #appView .hdr{padding-left:8px;padding-right:8px}body.insum.sumwr #appView .hdr>.sbt{gap:4px}body.insum.sumwr #appView .hdr>.sbt .back{width:34px}body.insum.sumwr #appView .sbt :is(.tosum,.astog.xl){padding:0 2px!important;min-width:44px}}
@@ -3985,7 +3985,7 @@ function demoClient(loginId){
           db.profiles.push(np);
           if(np.role) db.role_log.push({ id:nextId++, at:now(), actor:demoUid, target:np.id, old_role:null, new_role:np.role });
         }
-        if(a === "approve" && r.kind === "reset" && (body.new_password || r.password)){ (db.demo_pw || (db.demo_pw = {}))[r.login_id] = body.new_password || r.password; }
+        if(a === "approve" && r.kind === "reset" && (body.new_password || r.password)){ (db.demo_pw || (db.demo_pw = {}))[r.login_id] = body.new_password || r.password; const u = db.profiles.find(p => p.login_id === r.login_id); if(u && body.new_password) u.must_change_pw = true; }
         r.status = a === "approve" ? "approved" : "rejected"; r.password = null; r.reason = body.reason || null; r.handled_at = now();
         return { data:{ ok:true }, error:null };
       }
@@ -4006,8 +4006,9 @@ const show = (el,on) => el.classList.toggle("hide", !on);
 /* Dates are always shown as dd-mm-yyyy (and dd-mm-yyyy, HH:MM with a time) */
 const p2 = n => String(n).padStart(2, "0");
 const isoDay = s => /^\d{4}-\d{2}-\d{2}$/.test(String(s || ""));
-function fmtD(s){ if(!s) return ""; if(isoDay(s)){ const [y, m, d] = String(s).split("-"); return d + "-" + m + "-" + y; } const d = s instanceof Date ? s : new Date(s); return isNaN(d) ? String(s) : p2(d.getDate()) + "-" + p2(d.getMonth() + 1) + "-" + d.getFullYear(); }
-function fmtDT(s){ if(!s) return ""; const d = s instanceof Date ? s : new Date(s); return isNaN(d) ? String(s) : fmtD(d) + ", " + p2(d.getHours()) + ":" + p2(d.getMinutes()); }
+const dkAt = d => new Date(d.getTime() + 6 * 36e5), fmtHM = d => { const z = dkAt(d); return p2(z.getUTCHours()) + ":" + p2(z.getUTCMinutes()); };   /* a saved time is written by the clock of Dhaka, the same on every phone */
+function fmtD(s){ if(!s) return ""; if(isoDay(s)){ const [y, m, d] = String(s).split("-"); return d + "-" + m + "-" + y; } const d = s instanceof Date ? s : new Date(s); if(isNaN(d)) return String(s); const z = dkAt(d); return p2(z.getUTCDate()) + "-" + p2(z.getUTCMonth() + 1) + "-" + z.getUTCFullYear(); }
+function fmtDT(s){ if(!s) return ""; const d = s instanceof Date ? s : new Date(s); return isNaN(d) ? String(s) : fmtD(d) + ", " + fmtHM(d); }
 /* dd-mm-yyyy date box: the real <input type=date> stays (hidden) and keeps yyyy-mm-dd for the code; people type dd-mm-yyyy or use the calendar button */
 const _valD = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value"), _disD = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "disabled");
 function parseDMY(s, from = 1990){
@@ -4350,7 +4351,7 @@ function bindVerify(onApprove){
     const err = await callFn({ action:"reject", request_id:curReq.id, reason:v.r });
     if(err){ note($("rqMsg"), "Could not reject: " + err, false); return; }
     if(curReq.kind === "reset"){ const { data } = await sb.from("profiles").select("*").eq("login_id", curReq.login_id), u = (data || [])[0]; if(u) await notifyUser(u.id, "Your password request was rejected: \u201C" + v.r + "\u201D. Your old password stays."); }
-    await finishReq("Request rejected.");
+    await finishReq((curReq.kind === "reset" ? "Password" : "Sign up") + " request of " + upId(curReq.login_id) + " rejected: " + v.r);
   };
 }
 async function finishReq(msg){
@@ -4427,7 +4428,7 @@ function renderSignupReq(){
 
 function renderResetReq(){
   const r = curReq, p = people.find(x => x.login_id === r.login_id);
-  const info = p ? [upId(p.login_id), p.designation || p.firm_name, p.department || p.trade_type, p.role ? ROLES[p.role] : "No role"].filter(Boolean) : [upId(r.login_id)];
+  const info = p ? [upId(p.login_id), p.designation || p.firm_name, p.department || p.trade_type, isEmp(p) ? rolesOf(p).map(m => PROJ_ROLE[m.role] + " (" + prjInfo(m.project_id).name + ")").join(", ") || "No role" : p.role ? ROLES[p.role] : "No role"].filter(Boolean) : [upId(r.login_id)];
   $("rqForm").innerHTML =
     '<div class="rqhead"><h2>Password Reset Request</h2></div>' +
     '<div class="rqmeta">Requested ' + fmtDT(r.requested_at) + '</div>' +
@@ -4775,7 +4776,8 @@ function openAccount(uid, keepSel){
     });
     if($("rmPrj")) $("rmPrj").onclick = async () => {
       const ms = cur.filter(m => m.project_id === accSel);
-      if(!(await uiConfirm("Remove " + p.full_name + " from " + prjInfo(accSel).name + "? All " + ms.length + " role(s) there will end. Past bills and signatures stay on record.", "Remove"))) return;
+      const wait = await roleWarn(p, ms.map(m => m.role), accSel, true);
+      if(!(await uiConfirm("Remove " + p.full_name + " from " + prjInfo(accSel).name + "? All " + ms.length + " role(s) there will end. Past bills and signatures stay on record." + wait, "Remove"))) return;
       for(const m of ms) await sb.from("project_members").update({ removed_at:new Date().toISOString() }).eq("id", m.id);
       logAct("Removed " + p.full_name + " from " + prjInfo(accSel).name);
       accPending = accPending.filter(x => x !== accSel); accSel = null;
@@ -5003,7 +5005,7 @@ async function openTradeBills(tr){
   $("ubList").innerHTML = (uRole === "bill" ? drafts.map((d, i) => draftRow(d, i).replace('</span></span><span class="ar">', '</span>' + noteTxt(d) + disTxt(d) + '</span><span class="ar">')).join("") : '') + (bpBills.length ? bpBills.map((b, i) => {
     const [l, c] = uRole === "con" && ["draft","inch"].includes(b.status) ? ["Being fixed by the engineer", "exp"] : uRole === "con" && b.status === "contractor" ? ["Waiting for you", "up"] : BILL_ST[b.status] || [b.status, "up"];
     return '<button type="button" class="blrow" data-i="' + i + '"><span class="bn">' + esc(ordinal(b.ra_no)) + '</span><span class="bi2"><b>' + esc(billName(b)) + '<span class="chip ' + c + '">' + esc(l) + '</span></b><span>Sent ' + esc(dshort(b.submitted_at)) + (b.submitted_by_name ? ' by ' + esc(b.submitted_by_name) : '') + (b.inch_sign ? ' · In-Charge signed ' + esc(dshort(b.inch_sign.at)) : '') + (b.chk_sign ? ' · HO checked ' + esc(dshort(b.chk_sign.at)) : '') + '</span>' + (uRole === "bill" ? noteTxt(b) : '') + '</span><span class="ar">View &rsaquo;</span></button>';
-  }).join("") : (draft ? '' : '<div class="empty" style="padding:26px 10px"><div class="ico">&#129534;</div><h3>No ' + esc(tr) + ' bills yet</h3><p class="muted">Tap <b>&#65291; Create a New Bill</b> at the top right to prepare the first bill.</p></div>'));
+  }).join("") : (draft ? '' : '<div class="empty" style="padding:26px 10px"><div class="ico">&#129534;</div><h3>No ' + esc(tr) + ' bills yet</h3>' + (uRole === "bill" ? '<p class="muted">Tap <b>&#65291; Create a New Bill</b> at the top right to prepare the first bill.</p>' : '') + '</div>'));
   $("ubList").querySelectorAll(".blrow[data-i]").forEach(r => r.onclick = () => { const b = bpBills[Number(r.dataset.i)];
     if(uRole === "con" && ["draft","inch"].includes(b.status)){ uiAlert("The engineer is fixing this bill after your Disagree. It will come back to you when it is ready."); return; }
     openBillView(b, { label: tr + " Bills", back: () => openTradeBills(tr) }); });
@@ -5572,9 +5574,14 @@ function sumFilter(){
   $("sumQ").classList.toggle("nohit", !!q && !n);
   if(selOn) renderSelBar();
 }
+function sumFoot(){
+  const sum = bwBill.summary || [], done = sum.filter(s => !isE(s.total)).length;
+  $("ubsFoot").innerHTML = esc(sum.length + (sum.length === 1 ? " item" : " items") + " · " + done + (bwBill.is_final ? " with Completed work entered" : " with a quantity entered"));
+}
 function sumLiveInfo(){
   const el = $("sumLive"); if(!el || !bwBill) return;
   const sum = bwBill.summary || [], { filled } = sumLiveAmt(sum, bwWO.items);
+  sumFoot();
   el.innerHTML = '<span><b>' + filled + '</b> of ' + sum.length + ' items filled</span>' + (bsDirty ? '<span class="unsv">Unsaved</span>' : '<span class="svd">&#10003; Saved</span>');
 }
 let sumAutoT = null;
@@ -5609,7 +5616,7 @@ $("ubsEdit").onclick = () => { sumFrozen = false; renderSumRows(); sumLock(); $(
 function sumAutoSave(){
   clearTimeout(sumAutoT); sumSaveState();
   if(!sumAutoOn()) return;
-  sumAutoT = setTimeout(async () => { if(!bsDirty || !sumOpen()) return; const okk = await saveSum(true); if(!okk){ sumFail = true; sumSaveState(); } if(okk){ $("ubsMsg").textContent = "✓ Saved automatically " + new Date().toTimeString().slice(0, 5); sumLiveInfo(); } }, 1800);
+  sumAutoT = setTimeout(async () => { if(!bsDirty || !sumOpen()) return; const okk = await saveSum(true); if(!okk){ sumFail = true; sumSaveState(); } if(okk){ $("ubsMsg").textContent = "✓ Saved automatically " + fmtHM(new Date()); sumLiveInfo(); } }, 1800);
 }
 /* Summary editor: items are grouped by their A4 page (same pages as the print). Each page has the Observation / Due for Final switches
    and "Mark this page as completed" (the page locks). Each item shows one line (This bill quantity) until a due is switched on. */
@@ -5735,8 +5742,7 @@ function renderSumRows(){
     bsDirty = true; renderSumRows(); sumLock(); sumAutoSave(); $("ubsMsg").textContent = "Removed." + (sumAutoOn() && !sumChk ? "" : " Press Save to keep this change.");
   });
   renderDueBar();
-  const done = sum.filter(s => !isE(s.total)).length;
-  $("ubsFoot").innerHTML = esc(sum.length + (sum.length === 1 ? " item" : " items") + " · " + done + (fin ? " with Completed work entered" : " with a quantity entered"));
+  sumFoot();
   sumSaveState();
 }
 let sumPgCache = null;
@@ -6979,7 +6985,7 @@ let autoOn = (() => { try{ const v = localStorage.getItem(AS_KEY); return v === 
 function renderAS(){
   const b = $("eAS"); if(!b || !wsEstimate) return;
   $("eAuto").checked = autoOn; $("eAutoTxt").textContent = autoOn ? "ON" : "OFF"; $("eAutoTxt").classList.toggle("off", !autoOn);
-  const hm = d => d.toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit" });
+  const hm = d => fmtHM(d);
   let txt, cls;
   if(asBusy){ txt = "Saving..."; cls = "busy"; }
   else if(lastErr){ txt = "⚠ Save failed. Tap to retry"; cls = "err"; }
@@ -6995,7 +7001,7 @@ async function doAutoSave(force){
   asBusy = true; renderAS();
   const err = await persist("auto");
   asBusy = false;
-  if(err){ lastErr = err; lastErrAt = Date.now(); } else { lastErr = null; lastSavedAt = new Date(); }
+  if(err){ lastErr = err; lastErrAt = Date.now(); } else { lastErr = null; lastSavedAt = new Date(); $("eSaved").textContent = "Last saved " + fmtDT(lastSavedAt) + " by " + me.full_name; }
   renderAS();
 }
 setInterval(() => {
@@ -7137,8 +7143,15 @@ $("eHist").onclick = openHistory;
 const HR=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],HB=[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584];
 const A4 = { W:595.28, H:841.89, ML:36, MR:36, FS:9, LH:11, PADV:3.5, PADH:4, HEADH:18, TOP1:150, TOPN:56, BOTTOM:841.89 - 44,
   COLS:[{ k:"code", w:54, t:"Item Code" }, { k:"desc", w:212.28, t:"Description of Work" }, { k:"floor", w:76, t:"Floor" }, { k:"unit", w:42, t:"Unit" }, { k:"qty", w:70, t:"Estimated Qty", r:true }, { k:"rate", w:69, t:"Rate", r:true }] };
-function pdfText(s){ return String(s == null ? "" : s).replace(/[‘’′]/g, "'").replace(/[“”″]/g, '"').replace(/[–—−]/g, "-").replace(/×/g, "x").replace(/·/g, "-").replace(/[^\x20-\x7E]/g, "?"); }
-function tw(str, bold, size){ let w = 0; const a = bold ? HB : HR; for(let i = 0; i < str.length; i++){ const c = str.charCodeAt(i); w += c >= 32 && c <= 126 ? a[c - 32] : 556; } return w * size / 1000; }
+/* what the PDF font (WinAnsi) has is printed as it is; what it has not is written in readable letters */
+const PDF_HI = "\u20AC.\u201A\u0192\u201E\u2026\u2020\u2021\u02C6\u2030\u0160\u2039\u0152.\u017D..\u2018\u2019\u201C\u201D\u2022\u2013\u2014\u02DC\u2122\u0161\u203A\u0153.\u017E\u0178";   /* bytes 0x80 to 0x9F */
+const PDF_ALT = { "\u2300":"dia ", "\u2205":"dia ", "\u2264":"<=", "\u2265":">=", "\u2260":"!=", "\u2248":"~", "\u221A":"sqrt ", "\u03C0":"pi", "\u0394":"delta ", "\u03A3":"sum ", "\u03A9":"ohm", "\u03B1":"alpha", "\u03B2":"beta", "\u03B8":"theta", "\u2192":"->", "\u2190":"<-", "\u09F3":"Tk ", "\u2212":"-", "\u2032":"'", "\u2033":"\"", "\u2153":"1/3", "\u2154":"2/3", "\u215B":"1/8", "\u2082":"2", "\u2083":"3", "\u2074":"^4" };
+const pdfHas = c => (c >= 32 && c <= 126) || (c >= 160 && c <= 255) || (c !== 46 && PDF_HI.indexOf(String.fromCharCode(c)) >= 0);
+function pdfText(s){ return String(s == null ? "" : s).replace(/\u00B7/g, "-").replace(/[^\x20-\x7E]/g, ch => pdfHas(ch.charCodeAt(0)) ? ch : PDF_ALT[ch] ?? "?"); }
+const pdfByte = c => { if(c < 256) return c; const i = PDF_HI.indexOf(String.fromCharCode(c)); return i < 0 ? 63 : 128 + i; };
+/* width of those letters in 1/1000 of the size: [plain, bold]; a letter not listed counts 556 */
+const PDF_W = { 160:[278,278], 169:[737,737], 174:[737,737], 176:[400,400], 177:[584,584], 178:[333,333], 179:[333,333], 181:[556,611], 188:[834,834], 189:[834,834], 190:[834,834], 215:[584,584], 216:[778,778], 247:[584,584], 248:[611,611], 8216:[222,278], 8217:[222,278], 8220:[333,500], 8221:[333,500], 8226:[350,350], 8211:[556,556], 8212:[1000,1000], 8230:[1000,1000], 8482:[1000,1000] };
+function tw(str, bold, size){ let w = 0; const a = bold ? HB : HR; for(let i = 0; i < str.length; i++){ const c = str.charCodeAt(i); w += c >= 32 && c <= 126 ? a[c - 32] : (PDF_W[c] || [556, 556])[bold ? 1 : 0]; } return w * size / 1000; }
 function wrapText(str, maxW, bold, size){
   str = pdfText(str); if(!str) return [""];
   const out = []; let line = "";
@@ -7157,7 +7170,7 @@ function fitLine(str, maxW){   // one line per cell, like the sheet: shrink a li
   return { s, fs };
 }
 function pageLayout(){
-  const items = wsEstimate.items, N = pageCount(), pages = [];
+  const items = wsEstimate.items, N = Math.min(pageCount(), pgOf(Math.max(0, lastFilled())) + 1), pages = [];   /* paper: up to the last written row, no empty page */
   for(let k = 0; k < N; k++){
     const top = k ? A4.TOPN : A4.TOP1, rows = [];
     for(let i = pgStart(k); i < pgEnd(k); i++){
@@ -7226,7 +7239,7 @@ function buildPdf(pages){
   const xref = out.length;
   out += "xref\n0 " + objs.length + "\n0000000000 65535 f \n" + off.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("");
   out += "trailer\n<< /Size " + objs.length + " /Root 1 0 R /Info 5 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
-  const bytes = new Uint8Array(out.length); for(let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  const bytes = new Uint8Array(out.length); for(let i = 0; i < out.length; i++) bytes[i] = pdfByte(out.charCodeAt(i));
   return bytes;
 }
 function svgPage(pages, pi){
@@ -7882,8 +7895,9 @@ $("eDraft").onclick = async () => {
   asBusy = false; $("eDraft").disabled = false;
   if(err){ lastErr = err; renderAS(); $("eMsg").textContent = "Could not save the draft: " + err; return; }
   lastErr = null; lastSavedAt = new Date(); renderAS();
-  const its = wsEstimate.items.filter(isFilled), rated = its.filter(r => r.qty !== "" && r.qty != null).length;
-  $("eMsg").textContent = "Draft saved (" + rated + " of " + its.length + " rates entered). The request stays Pending until you press Submit Work Order.";
+  const its = wsEstimate.items.filter(isFilled), rated = its.filter(r => r.rate !== "" && r.rate != null).length;
+  $("eSaved").textContent = "Last saved " + fmtDT(lastSavedAt) + " by " + me.full_name;
+  $("eMsg").textContent = "Draft saved (" + rated + " of " + its.length + " rates entered). Press Submit Work Order when it is finished.";
 };
 /* ================= END REQUESTS ================= */
 
@@ -8075,7 +8089,7 @@ function opsPdf(pagesOps, W, H, title){
   const xref = out.length;
   out += "xref\n0 " + objs.length + "\n0000000000 65535 f \n" + off.slice(1).map(o => String(o).padStart(10, "0") + " 00000 n \n").join("");
   out += "trailer\n<< /Size " + objs.length + " /Root 1 0 R /Info 5 0 R >>\nstartxref\n" + xref + "\n%%EOF\n";
-  const bytes = new Uint8Array(out.length); for(let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+  const bytes = new Uint8Array(out.length); for(let i = 0; i < out.length; i++) bytes[i] = pdfByte(out.charCodeAt(i));
   return bytes;
 }
 async function savePdfFile(bytes, fname, msgEl){
@@ -8123,19 +8137,19 @@ function renderSrn(){
     if(mode === "chk"){ const ck = chkObj(); if(!ck.srn_orig) ck.srn_orig = { no: ov.no || "", date: ov.date || "" }; if((ck.srn_orig.no || "") === nv.no && (ck.srn_orig.date || "") === nv.date) delete ck.srn_orig; upd.chk = Object.assign({}, ck); }
     const res = await sb.from("bills").update(upd).eq("id", b.id);
     if(res && res.error){ $("srnSt").textContent = "Could not save: " + res.error.message; return; }
-    Object.assign(b, upd); lbData = await buildLabourData(); renderLabour(); toast("SRN saved");
+    Object.assign(b, upd); lbData = await buildLabourData(); renderLabour(); lbModeUI(); toast("SRN saved");
   };
   if($("srnUndo")) $("srnUndo").onclick = async () => {
     const ck = chkObj(), o = ck.srn_orig || { no: "", date: "" }; delete ck.srn_orig; const nv = { no: o.no || "", date: o.date || "" };
     const res = await sb.from("bills").update({ srn: nv, chk: Object.assign({}, ck) }).eq("id", b.id);
     if(res && res.error){ $("srnSt").textContent = "Could not save: " + res.error.message; return; }
-    Object.assign(b, { srn: nv, chk: ck }); lbData = await buildLabourData(); renderLabour(); toast("SRN put back");
+    Object.assign(b, { srn: nv, chk: ck }); lbData = await buildLabourData(); renderLabour(); lbModeUI(); toast("SRN put back");
   };
   ["srnNo", "srnDt"].forEach(id => { const el = $(id); el.addEventListener("change", save); el.addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); if(id === "srnNo") $("srnDt").focus(); else el.blur(); } }); });
   if($("srnTk")) $("srnTk").onclick = async () => {
     const ck = chkObj(); ck.ticks = Object.assign({}, ck.ticks || {}); if(ck.ticks.__srn) delete ck.ticks.__srn; else ck.ticks.__srn = { at: new Date().toISOString() };
     const { data } = await sb.from("bills").select("*").eq("id", b.id); const dbc = Object.assign({}, ((data || [])[0] || {}).chk || {}); dbc.ticks = ck.ticks; await sb.from("bills").update({ chk: dbc }).eq("id", b.id);
-    lbData.srnTick = !!ck.ticks.__srn; renderLabour();
+    lbData.srnTick = !!ck.ticks.__srn; renderLabour(); renderSrn(); lbModeUI();
   };
 }
 function renderLabour(){
@@ -8265,7 +8279,7 @@ async function chkSetPeriodEnd(iso, undo){
   }
   const newEnd = undo ? ((ck.hdr_orig || {}).period_to || cur) : iso;
   const plan = await nextFollow(b, newEnd, cur);
-  if(plan.err){ await uiAlert(plan.err); return false; }
+  if(plan.err){ hotClose(); await uiAlert(plan.err); return false; }
   const o = ck.hdr_orig || null, pto = undo ? (o ? o.period_to : cur) : iso;
   let orig = o || (undo ? null : { period_to: cur });
   if(orig && orig.period_to === pto) orig = null;
@@ -8426,7 +8440,7 @@ function lbModeUI(){
   if(rateTurn) h += '<button type="button" class="pbtn gry" id="lbNoteB">&#9993; Send a note to ' + prepN + '</button><button type="button" class="pbtn grn" id="lbRateDone">&#9997; Rate Checked &amp; Forward to Approver</button>';
   if(aprTurn) h += onHold(b) ? '<button type="button" class="pbtn grn" id="lbUnhold">&#9654; Release hold</button>' : '<button type="button" class="pbtn gry" id="lbNoteB">&#9993; Send a note to ' + prepN + '</button><button type="button" class="pbtn gry" id="lbHold">&#9208; Hold</button><button type="button" class="pbtn grn" id="lbApprove">&#10004; Approve Bill</button>';
   if(uRole === "bill" && st === "checked") h += '<button type="button" class="pbtn gry" id="lbEditReq">&#9998; Request an Edit</button>';
-  if(conTurn && !conCan) h += '<span class="muted">' + (conM.length ? 'Access expired ' + esc(dmy(conM.map(m => m.to_date || "").sort().pop())) + ' · ' : '') + 'view only</span>';
+  if(conTurn && !conCan) h += '<span class="muted">' + (conM.length ? (conM.every(m => accessState(m)[0] === "up") ? 'Access starts ' + esc(dmy(conM.map(m => m.from_date).sort()[0])) : 'Access expired ' + esc(dmy(conM.map(m => m.to_date || "").sort().pop()))) + ' · ' : '') + 'view only</span>';
   if(conCan) h += '<button type="button" class="pbtn red" id="lbDis">&#10005; Disagree</button><button type="button" class="pbtn grn" id="lbAcc">&#10004; Accept</button>';
   if(prepDraft) h += '<button type="button" class="pbtn grn" id="lbFwd">&#10004; Complete &amp; Forward to In-Charge</button>';
   else if(uRole === "bill" && st === "inch") h += '<button type="button" class="pbtn gry" id="lbTake">&#8617; Take back to edit</button>';
@@ -8899,7 +8913,7 @@ function openFR(edit, seen){
     '<div class="st2" id="frMsg"></div><div class="dgrow" style="margin-top:10px"><button type="button" class="pnbtn" id="frClose">Close</button><button type="button" class="pnbtn" id="frPrintB">&#128424; Print (Legal)</button><button type="button" class="pnbtn pri" id="frOk">Send to Rate Checker</button></div></div>');
   const val = n => { const r = $("pnBody").querySelector('input[name="' + n + '"]:checked'); return r ? r.value : ""; };
   const inp = () => { const pv = $("frPages").value.trim(), ok = /^[1-9]\d{0,2}$/.test(pv); return { more: val("frMore") === "1", docs: [1, 2, 3, 4].map(i => $("frDoc" + i).value.trim()), pages: ok ? Number(pv) : "", nat: st.nat, cq: st.cq, ed: st.ed }; };
-  const draw = () => { const x = inp(); frDraft[b.id] = { more: x.more, docs: x.docs, pages: { n: x.pages }, nat: st.nat, cq: st.cq, ed: st.ed }; $("frPw").textContent = x.pages ? frWords(x.pages) : ""; $("frPrev").innerHTML = frSheet(frBuild(b, d, x), mySignImg(), st.need); };
+  const draw = () => { const fm = $("frMsg"); if(fm) fm.textContent = ""; const x = inp(); frDraft[b.id] = { more: x.more, docs: x.docs, pages: { n: x.pages }, nat: st.nat, cq: st.cq, ed: st.ed }; $("frPw").textContent = x.pages ? frWords(x.pages) : ""; $("frPrev").innerHTML = frSheet(frBuild(b, d, x), mySignImg(), st.need); };
   let ek = null;
   const edClose = () => { ek = null; $("frEd").hidden = true; };
   $("frPrev").onclick = e => { const h = e.target.closest("[data-k],[data-n],[data-c]"); if(!h) return;
@@ -9223,6 +9237,7 @@ async function proposeDate(b, after){
   const a = asgOf(b); if(!a) return;
   const iso = await askDate("Propose a visit date (dd-mm-yyyy) for the " + billTag(b) + ". Programmed now: " + dmy(a.date) + ".", a.date); if(!iso) return;
   if(iso === a.date){ toast("Same as the programmed date"); return; }
+  if(iso < todayStr()){ await uiAlert("Pick today or a later date."); return; }
   const n = await uiPrompt("Reason (optional):", ""); if(n === null) return;
   const prop = { date: iso, note: String(n).trim(), by: me.id, by_name: me.full_name, at: new Date().toISOString(), state: "open" };
   if(!(await saveBillPatch(b, { chk: Object.assign({}, b.chk || {}, { prop }) }, "visit_proposed", dmy(iso)))) return;
@@ -9559,7 +9574,8 @@ async function addRateBills(){
   await loadHo();
   const bl = hoBills.filter(b => b.status === "checked");
   $("pdTitle").textContent = "Pending Rate Checks";
-  const head = (txt, n) => '<h3 style="grid-column:1/-1;margin:6px 0 0;font-size:15px">' + txt + ' (' + n + ')</h3>';
+  if($("pdList").querySelector(".rbh")) return;   /* opened twice quickly: the headings are there already */
+  const head = (txt, n) => '<h3 class="rbh" style="grid-column:1/-1;margin:6px 0 0;font-size:15px">' + txt + ' (' + n + ')</h3>';
   /* §2 a bill the checker reopened shows greyed, not openable, until Check complete again */
   const reop = hoBills.filter(b => b.status === "submitted" && (b.chk || {}).reopened && roleProjectsFor(uRole).some(p => String(p.id) === String(b.project_id)));
   const reopHtml = reop.map(b => '<div class="pdcard" style="opacity:.55"><div class="pdh"><b>' + esc(prjName(b.project_id)) + '</b><span class="rqchip">Reopened by checker</span></div><div class="pdt">' + esc(b.trade) + ' · ' + esc(billName(b)) + '</div><div class="pdm"><span>Checked by HO</span><b>' + esc((b.chk_sign || {}).name || "") + '</b></div><p class="muted" style="margin:6px 0">The checker is correcting it. It comes back here after Check complete.</p></div>').join("");
@@ -9611,7 +9627,7 @@ function conRenderFeed(){
   const list = [...byP.values()].filter(x => !q || String(x.p.name).toLowerCase().includes(q) || String(x.p.code || "").toLowerCase().includes(q)).sort((a, b) => String(a.p.name).localeCompare(String(b.p.name)));
   $("uCount").textContent = list.length + (list.length === 1 ? " project" : " projects") + (DEMO ? " · sample data" : "");
   $("uFeed").innerHTML = list.length ? list.map(({ p, ms }) => '<article class="pcard" tabindex="0" role="button" data-pid="' + esc(p.id) + '"><div class="pn">' + esc(p.name) + ' <small>(' + esc(pcode(p)) + ')</small></div><div class="pa">' + esc(addrLine(p) || "-") + '</div>' +
-    ms.map(m => '<div class="pl"><span>Trade: <b>' + esc(m.trade || "-") + '</b></span><span class="tag">' + esc(zoneName(p.zone)) + '</span></div><div class="cacc ' + (conActive(m) ? "ok" : "exp") + '">' + (conActive(m) ? "Access till " + esc(dmy(m.to_date) || "open") : "Access expired " + esc(dmy(m.to_date)) + " · view only") + '</div>').join("") + '</article>').join("")
+    ms.map(m => '<div class="pl"><span>Trade: <b>' + esc(m.trade || "-") + '</b></span><span class="tag">' + esc(zoneName(p.zone)) + '</span></div><div class="cacc ' + (conActive(m) ? "ok" : "exp") + '">' + (conActive(m) ? "Access till " + esc(dmy(m.to_date) || "open") : accessState(m)[0] === "up" ? "Access starts " + esc(dmy(m.from_date)) : "Access expired " + esc(dmy(m.to_date)) + " · view only") + '</div>').join("") + '</article>').join("")
     : '<div class="gpanel" style="grid-column:1/-1"><div class="empty" style="padding:30px 10px"><div class="ico">&#127959;</div><h3>No projects</h3><p class="muted">No project has been given to you yet. Please contact the Administrator.</p></div></div>';
 }
 async function loadCon(){
@@ -10653,7 +10669,8 @@ $("conBtn").onclick = async () => {
 };
 async function removeMember(id){
   const m = members.find(x => x.id === id); if(!m) return;
-  if(!(await uiConfirm("Remove " + personOf(m.user_id).full_name + " from this project? Their past bills and signatures stay on record.", "Remove"))) return;
+  const wait = await roleWarn(personOf(m.user_id), m.role, m.project_id, true);
+  if(!(await uiConfirm("Remove " + personOf(m.user_id).full_name + " from this project? Their past bills and signatures stay on record." + wait, "Remove"))) return;
   const { error } = await sb.from("project_members").update({ removed_at:new Date().toISOString() }).eq("id", id);
   if(error) await uiAlert("Could not remove: " + error.message);
   else logAct("Removed " + personOf(m.user_id).full_name + " from " + curProj.name);
@@ -10718,6 +10735,8 @@ const avIn = (p, nm) => p && p.photo ? '<img src="' + esc(p.photo) + '" alt="">'
 function paintMe(){
   if(!me) return;
   $("avatar").innerHTML = avIn(me);
+  $("meName").textContent = me.full_name || me.login_id;
+  if(!isStaff()) $("meDesg").textContent = me.designation || (me.role === "con" ? me.firm_name || "Contractor" : "Employee");
   const dh = $("dMe"); if(dh) dh.innerHTML = '<div class="dav">' + avIn(me) + '</div><div class="dmi"><b>' + esc(me.full_name || upId(me.login_id)) + '</b><span>' + esc(me.designation || me.firm_name || "") + '</span><small>' + esc(upId(me.login_id)) + '</small></div>';
 }
 const signOk = p => !!(p && p.sign_img && p.sign_status === "approved");
@@ -11258,7 +11277,8 @@ function uiForm(title, fields, okText){
 function download(name, text, type){
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
-const csv = rows => "﻿" + rows.map(r => r.map(v => { let s = String(v ?? ""); if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }).join(",")).join("\r\n");
+const xlText = s => /^0\d*$/.test(String(s ?? "")) ? Object.assign(new String(s), { xl:true }) : s;   /* digits with a leading zero stay text in a spreadsheet */
+const csv = rows => "﻿" + rows.map(r => r.map(v => { let s = String(v ?? ""); if(v && v.xl) return '"=""' + s + '"""'; if(/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }).join(",")).join("\r\n");
 function printTable(title, rows){
   const w = window.open("", "_blank"); if(!w) return uiAlert("Allow pop-ups to print.");
   w.document.write('<!doctype html><title>' + esc(title) + '</title><style>body{font:12px Arial;margin:14mm}table{border-collapse:collapse;width:100%}td,th{border:1px solid #444;padding:5px 7px;text-align:left}</style><h3>' + esc(title) + '</h3><table>' + rows.map((r,i) => '<tr>' + r.map(v => (i ? '<td>' : '<th>') + esc(v) + (i ? '</td>' : '</th>')).join("") + '</tr>').join("") + '</table>');
@@ -11361,19 +11381,22 @@ async function bulkRole(){
   const v = await uiForm("Give a role to " + accSelSet.size + " people", [{ k:"p", label:"Project", type:"select", options:prjOpts() }, { k:"r", label:"Role", type:"select", options:EMP_ROLES.map(r => [r[0], r[1]]) }], "Give role");
   if(!v) return;
   if(v.p === ALL_PRJ && SITE_ONLY.includes(v.r)) return uiAlert("This role must be given per project.");
-  let n = 0;
-  for(const id of accSelSet){ const p = people.find(q => q.id === id); if(!p || !isEmp(p) || isOff(p) || rolesOf(p).some(m => m.project_id === v.p && m.role === v.r)) continue;
-    const r = await sb.from("project_members").insert({ project_id:v.p, user_id:id, role:v.r, added_at:new Date().toISOString(), removed_at:null }); if(!r.error) n++; }
-  logAct("Gave " + PROJ_ROLE[v.r] + " role to " + n + " people on " + prjInfo(v.p).name); toast(n + " role(s) given"); await loadAccData(); renderAccFeed();
+  let n = 0; const to = [...accSelSet].map(id => people.find(q => q.id === id)).filter(p => p && isEmp(p) && !isOff(p) && !rolesOf(p).some(m => m.project_id === v.p && m.role === v.r)), warn = [], who = [];
+  for(const p of to){ const w = await roleWarn(p, v.r, v.p); if(w) warn.push(w); }
+  if(warn.length && !(await uiConfirm(warn.join("\n\n") + "\n\nGive the role anyway?", "Give role"))) return;
+  for(const p of to){ const id = p.id;
+    const r = await sb.from("project_members").insert({ project_id:v.p, user_id:id, role:v.r, added_at:new Date().toISOString(), removed_at:null }); if(!r.error){ n++; who.push(upId(p.login_id)); } }
+  logAct("Gave " + PROJ_ROLE[v.r] + " role to " + n + " people on " + prjInfo(v.p).name + (n ? ": " + who.join(", ") : "")); toast(n + " role(s) given"); await loadAccData(); renderAccFeed();
 }
 async function bulkRemove(){
   const v = await uiForm("Remove " + accSelSet.size + " people from a project", [{ k:"p", label:"Project", type:"select", options:prjOpts() }], "Remove");
   if(!v) return;
   const ms = liveM().filter(m => accSelSet.has(m.user_id) && m.project_id === v.p);
   if(!ms.length) return uiAlert("None of them has a role on this project.");
-  if(!(await uiConfirm("End " + ms.length + " role(s) on " + prjInfo(v.p).name + "? Past bills and signatures stay on record.", "Remove"))) return;
+  const wait = await roleWarn(null, ms.map(m => m.role), v.p, true), who = [...new Set(ms.map(m => upId(personOf(m.user_id).login_id)))].join(", ");
+  if(!(await uiConfirm("End " + ms.length + " role(s) on " + prjInfo(v.p).name + "? Past bills and signatures stay on record." + wait, "Remove"))) return;
   for(const m of ms) await sb.from("project_members").update({ removed_at:new Date().toISOString() }).eq("id", m.id);
-  logAct("Removed " + ms.length + " role(s) on " + prjInfo(v.p).name); await loadAccData(); renderAccFeed();
+  logAct("Removed " + ms.length + " role(s) on " + prjInfo(v.p).name + ": " + who); await loadAccData(); renderAccFeed();
 }
 async function extendAccess(ids, pid){
   const ms = liveM().filter(m => ids.includes(m.user_id) && m.role === "con" && (!pid || String(m.project_id) === String(pid)));
@@ -11444,7 +11467,7 @@ async function roleWarn(p, role, pid, removing){
   const { data } = await sb.from("bills").select("*");
   const bs = (data || []).filter(b => (pid === ALL_PRJ || String(b.project_id) === String(pid)) && b.status !== "approved");
   if(removing){
-    const need = { bill:["draft"], inch:["inch"], chk:["submitted"], sic:["submitted"], rate:["checked"], apr:["rated"] }[role] || [];
+    const at = { bill:["draft"], inch:["inch"], chk:["submitted"], sic:["submitted"], rate:["checked"], apr:["rated"] }, need = [].concat(role).flatMap(r => at[r] || []);
     const n = bs.filter(b => need.includes(b.status)).length;
     return n ? "\n\n" + n + " bill(s) are waiting for this role." : "";
   }
@@ -11469,9 +11492,9 @@ function reqWarns(r){
 }
 async function bulkApprove(list){
   if(!(await uiConfirm("Approve " + list.length + " request(s) that have no warning? Make sure you have confirmed each person.", "Approve all"))) return;
-  let n = 0;
-  for(const r of list){ const err = await callFn({ action:"approve", request_id:r.id, edits:{ login_id:r.login_id, full_name:r.full_name, department:r.department, designation:r.designation, firm_name:r.firm_name, trade_type:r.trade_type }, role:isConId(r.login_id) ? "con" : null }); if(!err){ n++; logAct("Account " + upId(r.login_id) + " created."); } }
-  await loadRequests(); await loadAdmin(); renderReqList(); note($("rqDone"), n + " account(s) created.", true);
+  let n = 0; const bad = [];
+  for(const r of list){ const err = await callFn({ action:"approve", request_id:r.id, edits:{ login_id:r.login_id, full_name:r.full_name, department:r.department, designation:r.designation, firm_name:r.firm_name, trade_type:r.trade_type }, role:isConId(r.login_id) ? "con" : null }); if(!err){ n++; logAct("Account " + upId(r.login_id) + " created."); } else bad.push(upId(r.login_id) + " (" + err + ")"); }
+  await loadRequests(); await loadAdmin(); renderReqList(); note($("rqDone"), n + " account(s) created." + (bad.length ? " Not created: " + bad.join(", ") + "." : ""), !bad.length);
 }
 
 /* ---------- global search (Ctrl+K) ---------- */
@@ -12028,7 +12051,7 @@ function statDefs(B, R){
   const HO = ["submitted","checked","rated"], dis = b => b.status === "draft" && (b.disputes || []).length && b.sent_before;
   const all = {
     bill:[["Drafts", bills("bill", b => b.status === "draft" && !dis(b))], ["With In-Charge", bills("bill", b => b.status === "inch")], ["With Contractor", bills("bill", b => b.status === "contractor")], ["Disagreed", bills("bill", dis), "red"], ["At Head Office", bills("bill", b => HO.includes(b.status))], ["Approved", bills("bill", b => b.status === "approved")]],
-    wo:[["Returned", rcs("wo", r => r.status === "returned" && !r.resolved), "red"], ["Waiting for rate check", rcs("wo", r => r.status === "pending")], ["Approved", rcs("wo", r => r.status === "approved")]],
+    wo:[["Returned", rcs("wo", r => r.status === "returned" && !r.resolved), "red"], ["Waiting for rate check", rcs("wo", r => r.status === "pending")], ["Approved", [...new Map(rcs("wo", r => r.status === "approved").map(x => [x.pid + "|" + x.title, x])).values()]]],
     rate:[["Work Orders to check", rcs("rate", r => r.status === "pending")], ["Bills to overview", bills("rate", b => b.status === "checked")]],
     inch:[["Bills to sign", bills("inch", b => b.status === "inch")]],
     apr:[["Bills to approve", bills("apr", b => b.status === "rated").sort((a,b) => (b.final - a.final) || (b.days - a.days))]]
@@ -12170,6 +12193,7 @@ function paintSide(){
   document.body.classList.toggle("inrole", (!!cur || con) && vis("roleTabs"));
   $("rtPend").dataset.s = PEND_SHORT[uRole] || "Pending";
   $("rtTeam").dataset.s = uRole === "chk" ? "My work" : "Team";
+  const gl = document.querySelector("#gsBtn span"); if(gl) gl.textContent = isStaff() ? "Search ID, name or project" : "Search project";
   $("meDesg").textContent = isStaff() ? ROLES[me.role] : con ? me.firm_name || "Contractor" : me.designation || "Employee";
 }
 
@@ -12749,7 +12773,7 @@ const signCard = p => '<div class="sgreq"><div class="sgh"><div class="av">' + a
   '<figure><figcaption>On the bill</figcaption><div class="pfsig bill"><img src="' + esc(p.sign_pending) + '" alt=""><i></i><b>' + esc(p.full_name) + '</b><span>' + esc(p.designation || p.firm_name || "") + '</span></div></figure></div>' +
   '<div class="xacts r"><button class="xbt rl" type="button" data-sgno="' + esc(p.id) + '">Reject</button><button class="xbt dark" type="button" data-sgok="' + esc(p.id) + '">Approve signature</button></div></div>';
 function renderReqList(){
-  const k = reqKind || "all"; reqBanner(false); document.querySelectorAll("#reqNav .subbtn").forEach(b => b.classList.toggle("on", b.dataset.kind === k));
+  const k = reqKind || "all"; reqBanner(vis("rqDetail")); document.querySelectorAll("#reqNav .subbtn").forEach(b => b.classList.toggle("on", b.dataset.kind === k));
   if(k === "done") return showDoneReqs();
   const list = reqs.filter(r => !expired(r) && (k === "all" || r.kind === k)).map(r => ({ at:r.requested_at, r })).concat(k === "all" || k === "sign" ? sigReqs.map(p => ({ at:p.sign_req_at, p })) : [], k === "all" || k === "info" ? infoReqs.map(q => ({ at:q.info_req_at, q })) : []).sort((a, b) => String(a.at).localeCompare(String(b.at)));
   const clean = k === "all" || k === "signup" ? reqs.filter(r => r.kind === "signup" && !reqWarns(r).length) : [];
@@ -13419,7 +13443,7 @@ async function asgPanel(sel, after, o){
   const ppl = ids.map(id => (pr || []).find(p => p.id === id)).filter(p => p && p.id !== o.not), one = free.length === 1, G = asGroups(free), here = new Set(free.map(b => String(b.project_id)));
   if(!ppl.length){ await uiAlert(o.not ? "No other Bill Checking Officer is given for " + (G.length === 1 ? "this project" : "all these projects. Use Reassign on each bill") + "." : G.length === 1 ? "No Bill Checking Officer is given for this project yet. Ask the Administrator to give the role." : "No Bill Checking Officer is given for all the selected projects. Select bills of one project, or ask the Administrator to give the role."); return; }
   const hand = id => all.filter(b => ovOpen(b) && asgOf(b).to === id), was = p => all.some(x => here.has(String(x.project_id)) && chkBy(x, p));
-  const cur = free.every(asgOf) ? asgOf(free[0]) : null, hist = one ? ((free[0].chk || {}).asg_hist || []) : [], prev = cur || hist[hist.length - 1], next = frFundDate(new Date());
+  const cur = free.every(asgOf) ? asgOf(free[0]) : null, hist = one ? ((free[0].chk || {}).asg_hist || []) : [], prev = cur || hist[hist.length - 1], next = frFundDate(new Date(dkDay() + "T12:00"));
   let date = o.date || (cur && cur.date >= todayStr() ? cur.date : next), hed = false, to = "", other = false;
   const own = [...new Set(G.map(g => prjOwner(g.pid)))], boss = own.length === 1 && ppl.some(p => p.id === own[0]) ? own[0] : "", self = p => free.map(b => ownBill(b, p)).find(Boolean) || "";   /* boss = the checker of this project; self = he prepared or signed a bill of these */
   const best = () => ppl.slice().sort((x, y) => (leaveOf(x.id, date) ? 1 : 0) - (leaveOf(y.id, date) ? 1 : 0) || (self(x) ? 1 : 0) - (self(y) ? 1 : 0) || hand(x.id).length - hand(y.id).length || (was(y) ? 1 : 0) - (was(x) ? 1 : 0))[0].id;
@@ -14828,7 +14852,7 @@ function bpItemPg(){
 }
 /* ---------- Excel / print: exactly the lines on the screen ---------- */
 function bpTable(){
-  if(bpKey === "all") return { t:"All Bills", f:"bills", r:[["Project","Code","Trade","Bill","Kind","Period from","Period to","Sent","Where","Days there","Bill amount","SD","Net payable","Say","Approved"]].concat(bpAllRows().map(({ b, d }) => { const h = b.header || {}, c = b.status === "draft" ? {} : b.calc || {}, m = v => v == null ? "" : n2(v); return [d.p.name, pcode(d.p), d.tr, billName(b), b.is_final ? "Final" : "Running", dmy(h.period_from), dmy(h.period_to), b.status === "draft" ? "" : ovDay(b.submitted_at), bpState(b)[0], b.status === "approved" ? "" : ageDays(bpSince(b)), m(c.total), m(c.sd), m(c.net), m(c.say), b.status === "approved" ? ovDay((b.apr_sign || {}).at || b.updated_at) : ""]; })) };
+  if(bpKey === "all") return { t:"All Bills", f:"bills", r:[["Project","Code","Trade","Bill","Kind","Period from","Period to","Sent","Where","Days there","Bill amount","SD","Net payable","Say","Approved"]].concat(bpAllRows().map(({ b, d }) => { const h = b.header || {}, c = b.status === "draft" ? { say:bpReady(d).say } : b.calc || {}, m = v => v == null ? "" : n2(v); return [d.p.name, pcode(d.p), d.tr, billName(b), b.is_final ? "Final" : "Running", dmy(h.period_from), dmy(h.period_to), b.status === "draft" ? "" : ovDay(b.submitted_at), bpState(b)[0], b.status === "approved" ? "" : ageDays(bpSince(b)), m(c.total), m(c.sd), m(c.net), m(c.say), b.status === "approved" ? ovDay((b.apr_sign || {}).at || b.updated_at) : ""]; })) };
   if(bpKey === "due") return { t:"Pending Dues", f:"pending-dues", r:[["Project","Trade","Item","Description","Floor","Kind of due","Kept in","Kept on","Kept quantity","In the draft","Still pending","Unit"]].concat(bpDueRows(bpF.t).map(x => [x.d.p.name, x.d.tr, x.s.code, x.s.desc, x.s.floor || "", BP_DUE.find(y => y[0] === x.t)[1], ordinal(x.ra) + " R/A", ovDay(x.at), nq(x.q), x.here ? nq(x.here) : "", nq(x.left), x.s.unit || ""])) };
   const t2 = bpTable2(); if(t2) return t2;
   const d = bpDeskOf(bpKey.slice(3)); return { t:"Item balance \u00B7 " + d.name, f:"item-balance-" + d.p.id + "-" + d.tr.replace(/\W+/g, "-"), r:[["Item","Description","Floor","Unit","Estimated","Billed","In the draft","Left","Progress %","Pending due"]].concat(bpItemRows(d).map(x => [x.code, x.desc, x.floor || "", x.unit || "", x.est == null ? "" : nq(x.est), nq(x.done), x.now == null ? "" : nq(x.now), x.left == null ? "" : x.left < 0 ? "Over " + nq(-x.left) : nq(x.left), x.pct == null ? "" : n2(x.pct), x.due ? nq(x.due) : ""])) };
@@ -15020,7 +15044,7 @@ function bpWire2(on){
 function bpTable2(){
   if(bpKey.slice(0, 2) === "nt") return ntTable();
   if(bpKey === "fix") return { t:"To Fix", f:"to-fix", r:[["Project","Trade","Bill","From","Date","Note","Item","Description","Floor","What is wrong","In the bill","Unit","MB","State"]].concat(bpFixRows().flatMap(({ x, f }) => { const h = [x.d.p.name, x.d.tr, billName(x.b), f.ho ? "Head Office" : "Contractor", f.at ? ovDay(f.at) : "", f.note]; return f.items.length ? f.items.map(i => h.concat([i.code, i.desc, i.floor, i.why, i.gone ? "Not in the bill" : nq(i.q), i.unit, i.mb, i.done ? "Changed" : "To fix"])) : [h.concat(["","","","","","","",""])]; })) };
-  if(bpKey === "mb") return { t:"MB Register", f:"mb-register", r:[["Project","Trade","MB#","Page","Item","Description","Floor","Bill","Total quantity","Unit","Same page also in"]].concat(bpMbRows().sort((a, b) => a.d.name.localeCompare(b.d.name) || bpCmp(a.no, b.no) || bpCmp(a.pg, b.pg)).map(x => [x.d.p.name, x.d.tr, x.no, x.pg, x.s.code, x.s.desc, x.s.floor || "", billName(x.b) + (x.b.status === "draft" ? ", draft" : ""), nq(x.t), x.s.unit || "", x.two.map(n => ordinal(n) + " R/A").join(", ")])) };
+  if(bpKey === "mb") return { t:"MB Register", f:"mb-register", r:[["Project","Trade","MB#","Page","Item","Description","Floor","Bill","Total quantity","Unit","Same page also in"]].concat(bpMbRows().sort((a, b) => a.d.name.localeCompare(b.d.name) || bpCmp(a.no, b.no) || bpCmp(a.pg, b.pg)).map(x => [x.d.p.name, x.d.tr, xlText(x.no), xlText(x.pg), x.s.code, x.s.desc, x.s.floor || "", billName(x.b) + (x.b.status === "draft" ? ", draft" : ""), nq(x.t), x.s.unit || "", x.two.map(n => ordinal(n) + " R/A").join(", ")])) };
   if(bpKey === "cor") return { t:"My corrections", f:"my-corrections", r:[["Project","Trade","Bill","Checked on","Item","Description","Floor","Sent quantity","Checked quantity","Unit","Reason"]].concat(bpCorRows().map(r => [r.d.p.name, r.d.tr, billName(r.b), ovDay(r.at), r.f.s.code, r.f.s.desc, r.f.s.floor || "", nq(r.f.o), nq(r.f.n), r.f.s.unit || "", r.f.why])) };
 }
 
