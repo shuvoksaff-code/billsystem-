@@ -8786,7 +8786,7 @@ function frBuild(b, d, inp){
   const fr = { v:1, date: todayStr(), sent_at: now.toISOString(), code: pcode(wsProject),
     by: { name: me.full_name, id, desg: me.designation || "" }, dept: "PBD", party: d.firm || "",
     desc: [/works$/i.test(tr) ? tr : tr + " Works", wsProject.name, dmy(h.period_from) + " to " + dmy(h.period_to)],
-    more: !!inp.more, fund_date: frFundDate(now), submit: "Enclosed", wo_no: h.wo_no || "", wo_date: h.wo_date || "",
+    more: !!inp.more, fund_date: frFundDate(new Date(todayStr() + "T12:00")), submit: "Enclosed", wo_no: h.wo_no || "", wo_date: h.wo_date || "",
     docs: inp.docs, amount: d.say, pages: { n: inp.pages, words: inp.pages ? frWords(inp.pages) : "" }, ra: b.ra_no, is_final: !!b.is_final };
   /* Nature / CHQ ticks: "y" tick, "x" cross, "" blank (nature + chq kept for older readers) */
   const nat = (inp.nat || []).slice(0, 7), cq = (inp.cq || []).slice(0, 6), y = i => cq[i] === "y";
@@ -10532,7 +10532,7 @@ async function openList(status, zone){
 
 /* ---------- Project Team ---------- */
 let curProj = null, people = [], members = [], allProjMembers = [];
-const todayStr = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+const todayStr = () => dkAt(new Date()).toISOString().slice(0, 10);   /* today in Dhaka, whatever the clock zone of the phone */
 const fmtDate = s => { if(!s) return "-"; const [y,m,d] = String(s).slice(0,10).split("-"); return d + "-" + m + "-" + y; };
 const initialsOf = n => String(n||"?").split(/\s+/).filter(Boolean).slice(0,2).map(w => w[0]).join("").toUpperCase();
 const upId = s => String(s||"").toUpperCase();
@@ -11329,7 +11329,7 @@ let accFlt = (() => { try{ return JSON.parse(prefs.get("bms_accFlt", "{}")) || {
 let accView = prefs.get("bms_accView", "cards"), accSelSet = new Set(), accSort = ["name", 1];
 const isOff = p => !!p.deactivated_at;
 const rolesOf = p => liveM().filter(m => m.user_id === p.id);
-const endsSoon = p => { const t = todayStr(), lim = new Date(Date.now() + appSet.access_days * 864e5).toLocaleDateString("en-CA"); return rolesOf(p).some(m => m.to_date && m.to_date >= t && m.to_date <= lim); };
+const endsSoon = p => { const t = todayStr(), lim = isoAdd(t, +appSet.access_days); return rolesOf(p).some(m => m.to_date && m.to_date >= t && m.to_date <= lim); };
 function badgesOf(p){
   const b = [];
   if(p.role === "moderator") b.push(["mod","Moderator"]);
@@ -11736,7 +11736,7 @@ function dlRow(d, acts){
 }
 async function transferPage(){
   await loadAccData(); await loadDlgs();
-  const t = todayStr(), tom = new Date(Date.now() + 864e5).toLocaleDateString("en-CA");
+  const t = todayStr(), tom = isoAdd(t, 1);
   const inbox = dlgs.filter(d => d.reliever === me.id), out = dlgs.filter(d => d.owner === me.id);
   const acts = d => {
     if(d.to_date < t || d.status === "ended") return "";
@@ -11865,7 +11865,7 @@ async function ncPending(){
   if(!isStaff() || mine.some(m => m.role === "sic")) await shareNeeds(add, has, prj);
   await fundNeeds(add, has, prj);
   dlgs.filter(d => d.reliever === me.id && d.status === "requested" && d.to_date >= todayStr()).forEach(d => add("account", "dl:" + d.id, null, "Answer a transfer request from " + pNm(d.owner), dlRole(d), d.created_at, { xfer:true }));
-  const tom = new Date(Date.now() + 864e5).toLocaleDateString("en-CA");
+  const tom = isoAdd(todayStr(), 1);
   dlgs.filter(d => d.reliever === me.id && d.status === "pre_accepted" && d.from_date === tom).forEach(d => add("account", "dlf:" + d.id, null, "Final answer: transfer starts tomorrow", dlRole(d), d.created_at, { xfer:true }));
   if(isStaff()){
     const [q, sig, tr] = await Promise.all([sb.from("access_requests").select("id,kind,login_id,requested_at").eq("status","pending"), ncSigns(), sb.from("trades").select("*").eq("status","pending")]);
@@ -14306,12 +14306,12 @@ function rpPaint(){
   paintCol();
 }
 function rpExcel(d){
-  const a = v => v === "-" ? "" : v, M = rpRows(d), S = d.sum;
-  download("monthly-report-" + d.m + ".csv", csv([["Monthly Bill Report", monthName(d.m)], ["Sectional In-Charge", me.full_name], ["Printed", dmy(todayStr())], [],
+  const a = v => v === "-" ? "" : v, M = rpRows(d), S = d.sum, mn = m => Object.assign(new String(monthName(m)), { xl:true });   /* a month name stays text, not a date, in a spreadsheet */
+  download("monthly-report-" + d.m + ".csv", csv([["Monthly Bill Report", mn(d.m)], ["Sectional In-Charge", me.full_name], ["Printed", dmy(todayStr())], [],
     ["Bills","Total","Running","Final"], ...M, [],
     ["Project","Left before","Received","Checked","Sent back","Left"], ...d.prj.map(p => [p.n].concat(RP_K.map(k => p[k]))), ["Total"].concat(RP_K.map(k => d.L[k].length)), [],
     ["Checker","Checked","Final","Avg days","Reduced (Tk)"], ...d.ck.map(r => [r.n, r.chk, r.fin, a(r.avg), n2(r.red)]), ["Total", S.chk, S.fin, a(S.avg), n2(S.red)], [],
-    ["Month","Bills checked"], ...d.yr.map(x => [monthName(x.m), x.n])]), "text/csv");
+    ["Month","Bills checked"], ...d.yr.map(x => [mn(x.m), x.n])]), "text/csv");
 }
 $("rtRep").onclick = () => showRep();
 
